@@ -1,0 +1,37 @@
+{
+  "oficina-01": {
+    "criteria": [
+      {
+        "criterion_id": "acao",
+        "description": "Decisão operacional",
+        "anchors": {"met": "Determina a parada da bomba para inspeção.", "not_met": "Não determina a parada para inspeção."}
+      },
+      {
+        "criterion_id": "limite",
+        "description": "Limite de vibração",
+        "anchors": {"met": "Identifica 7 mm/s como limite.", "not_met": "Omite o limite ou indica valor ou unidade incorretos."}
+      }
+    ],
+    "decisions": {
+      "C0": [["met", "Parar a bomba para inspeção."], ["not_met", "Não sei o limite do manual."]],
+      "*": [["met", "Parar a bomba para inspeção."], ["met", "limite de 7 mm/s"]]
+    }
+  },
+  "oficina-02": {
+    "criteria": [
+      {
+        "criterion_id": "conjuntos",
+        "description": "Quantidade de conjuntos completos",
+        "anchors": {"met": "Obtém 5 conjuntos completos.", "not_met": "Omite o total ou informa um número diferente."}
+      },
+      {
+        "criterion_id": "sobra",
+        "description": "Quantidade de porcas restantes",
+        "anchors": {"met": "Obtém 3 porcas restantes.", "not_met": "Omite a sobra ou informa um número diferente."}
+      }
+    ],
+    "decisions": {
+      "*": [["met", "5 conjuntos completos"], ["met", "Sobram 3 porcas."]]
+    }
+  }
+}

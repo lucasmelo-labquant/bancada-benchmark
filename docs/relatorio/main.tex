@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,microtype,amsmath,graphicx,booktabs,tabularx,array,caption}
+\usepackage{parskip,setspace,xcolor,xurl,hyperref}
+\usepackage[section]{placeins}
+\usepackage[margin=2.65cm]{geometry}
+\definecolor{navy}{HTML}{193B50}
+\definecolor{teal}{HTML}{246B62}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=navy,
+  hypertexnames=false,pdftitle={Avaliação de modelos de linguagem no mercado financeiro brasileiro},
+  pdfauthor={Eric Kouki Yamauchi; José Vitor Feitosa de Andrade; Lucas Melo Rocha}}
+\setstretch{1.07}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\graphicspath{{figures/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{data/numbers.tex}
+\newcommand{\EnglishDecimal}[1]{\expandafter\EnglishDecimalParts#1\relax}
+\def\EnglishDecimalParts#1,#2\relax{#1.#2}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  {\large Universidade de São Paulo\par}
+  {\large Escola Politécnica\par}
+  \vspace{2.7cm}
+  {\Large Trabalho de Conclusão de Curso\par}
+  \vspace{0.8cm}
+  {\huge\bfseries Avaliação de modelos de linguagem no mercado financeiro brasileiro\par}
+  \vspace{0.55cm}
+  {\large Conjunto de tarefas, protocolo experimental e infraestrutura de avaliação\par}
+  \vspace{2cm}
+  {\large Eric Kouki Yamauchi (13680525)\par}
+  {\large José Vitor Feitosa de Andrade (13682041)\par}
+  {\large Lucas Melo Rocha (13680400)\par}
+  \vspace{0.85cm}
+  Orientador: Prof. Dr. Felipe Miguel Pait\par
+  \vfill
+  São Paulo\par
+  2026
+\end{titlepage}
+
+\begin{abstract}
+Este trabalho compara o desempenho e o custo de modelos de linguagem em tarefas do mercado financeiro brasileiro a partir de um conjunto de \BenchCount{} questões distribuídas em sete competências, das quais \BenchArtifacts{} exigem a entrega de código Python, resultados estruturados e memória de cálculo. Com os mesmos dados de caso e acesso a Python para todos os perfis, foram comparadas três condições de execução: sem referências externas, com passagens selecionadas e com busca automática.
+A seleção de passagens elevou a nota média de todos os perfis, e, mesmo sem referências, as duas maiores médias foram \BenchSolZeroMean\% para o GPT-6.1 Sol e \BenchOpusZeroMean\% para o Claude Opus 5.5.
+\ifdefined\BenchGlmZeroMean
+Entre os perfis executados pela Fireworks, o GLM 5.3 Flash teve menor custo, enquanto o DeepSeek V4.1 Flash 1017 obteve maior pontuação nas três condições.
+\fi
+O projeto também entrega uma bancada reutilizável para executar e corrigir benchmarks em outros domínios.
+\end{abstract}
+\noindent\textbf{Palavras-chave:} modelos de linguagem; mercado financeiro brasileiro; avaliação experimental; recuperação documental.
+\clearpage
+\begingroup
+\renewcommand{\abstractname}{Abstract}
+\hyphenpenalty=10000
+\emergencystretch=2em
+\begin{abstract}
+This study compares the performance and inference costs of large language models on tasks from the Brazilian financial market using a benchmark of \BenchCount{} items across seven competency areas, including \BenchArtifacts{} tasks that require Python code, structured results, and documentation of the calculations. With the same case data and access to Python, \ifdefined\BenchGlmZeroMean six\else\ifdefined\BenchDeepseekZeroMean five\else four\fi\fi{} model configurations were evaluated under three conditions: no external references, preselected passages, and automated document retrieval. Preselected passages yielded the highest mean score for every configuration, and even without external references, GPT-6.1 Sol and Claude Opus 5.5 achieved the two highest mean scores, at \EnglishDecimal{\BenchSolZeroMean}\% and \EnglishDecimal{\BenchOpusZeroMean}\%, respectively.
+\ifdefined\BenchGlmZeroMean
+Among the configurations run through Fireworks, GLM 5.3 Flash had lower inference costs, and DeepSeek V4.1 Flash 1017 achieved higher scores across all three conditions.
+\fi
+The study also provides a reusable workbench for running and scoring benchmarks in other domains.
+\end{abstract}
+\raggedright\noindent\textbf{Keywords:} large language models; Brazilian financial market; experimental evaluation; document retrieval.\par
+\endgroup
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
+\section{Introdução}
+\label{sec:intro}
+O projeto começou com a análise de sistemas especialistas de baixo custo para equipes acadêmicas, pequenas empresas e startups, com a proposta de estudar o funcionamento dos modelos de linguagem, dimensionar o equipamento para executá-los e comparar o investimento local com a contratação do serviço. A aplicação inicialmente escolhida foi a precificação de ativos brasileiros: numa debênture indexada, por exemplo, o preço depende tanto da conta quanto da escolha do boletim e da data de referência previstos para aquela operação.
+
+Embora o estudo de implantação tenha mostrado que o acesso por API permitia testar modelos a um custo compatível com os recursos da equipe, antes de construir o sistema restava verificar quais modelos aplicavam as convenções locais e quanto o desempenho mudava com as referências fornecidas. Essa questão levou à elaboração de um benchmark com tarefas de precificação e de outras atividades financeiras, como apurar a retenção de imposto, calcular uma necessidade de caixa e resolver pendências de liquidação.
+
+O trabalho investiga como diferentes perfis de modelos executam essas tarefas, quanto custam e como o acesso a referências modifica seu desempenho. Para isso, foram elaboradas \BenchCount{} questões e tarefas sobre procedimentos do mercado financeiro brasileiro e desenvolvida uma bancada reutilizável que as executa com acesso a Python, preservando os insumos, as entregas e as evidências usadas na correção. Com essa infraestrutura, foram comparados \ifdefined\BenchGlmZeroMean seis\else\ifdefined\BenchDeepseekZeroMean cinco\else quatro\fi\fi{} perfis em três condições (sem referências, com passagens selecionadas e com busca automática), analisando-se o atendimento aos critérios e o custo de execução.
+
+\clearpage
+\input{chapters/etapas_anteriores.tex}
+\clearpage
+
+\section{Benchmark financeiro brasileiro}
+\label{sec:corpus}
+\subsection{Composição e elaboração das questões}
+As questões foram elaboradas para avaliar tarefas de produtos e precificação, risco, crédito, fundos, operações, adequação e tributação. Cada item especifica os dados de entrada, a entrega solicitada e os critérios de avaliação de casos sintéticos, construídos com valores e contratos próprios segundo convenções definidas nas fontes do mercado.
+
+Na elaboração de parte substancial do conjunto, foram usados exemplos dos benchmarks de referência como modelos de formulação, com apoio de IA para adaptá-los a instrumentos, convenções e procedimentos do mercado financeiro brasileiro. Nos casos quantitativos mais complexos, a concepção dos problemas coube à equipe do projeto, com base em manuais de operação, situações reais de trabalho e questões de provas de certificação. A IA foi utilizada na redação dos enunciados, e foram preparados gabaritos numéricos por script \cite{tccquarto}.
+
+De FinanceBench foi adotada a associação entre questão, resposta e passagem de evidência, enquanto os gabaritos de cálculo registram as operações, como em FinQA, e incluem resultados intermediários quando a resolução combina várias etapas, a exemplo de FinanceReasoning \cite{islam2023financebench,chen2021finqa,tang2025financereasoning}. Na revisão das questões brasileiras, reduziu-se a proporção de perguntas conceituais e foram introduzidas decisões baseadas em registros, contratos e dados de posição. As variantes usadas para identificar pistas nos enunciados e ambiguidades na correção ficaram separadas do conjunto principal.
+
+A Figura~\ref{fig:corpus} apresenta a distribuição por competência e dificuldade, cuja classificação foi feita antes das rodadas, com base nas exigências dos enunciados. As questões fundamentais verificam conhecimentos específicos, as aplicadas apresentam um caso a ser resolvido com os dados fornecidos e as complexas exigem conciliar cálculos, regras ou decisões em várias etapas.
+
+Em \BenchText{} questões, o modelo entrega uma resposta textual, enquanto nas outras \BenchArtifacts{} deve escrever um programa em Python e entregar os resultados em formato estruturado, acompanhados de uma memória de cálculo que registre os dados usados, as regras aplicadas e as etapas que levam aos resultados, para que outra pessoa possa refazer as contas.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{corpus.pdf}
+\caption{Composição das \BenchCount{} questões por competência e dificuldade planejada. Os totais à direita indicam a cobertura de cada competência. Fonte: inventário do conjunto congelado.}
+\label{fig:corpus}
+\end{figure}
+
+\subsection{Exemplos de questões e tarefas}
+\label{sec:exemplos-benchmark}
+O código de cada item combina uma letra da competência com dois algarismos que indicam sua posição no grupo. Os exemplos cobrem as sete competências e incluem casos retomados na análise dos resultados.
+
+\paragraph{P03 - Resgate de COE com barreira}
+O resgate de um Certificado de Operações Estruturadas (COE) fictício depende dos fechamentos do Ibovespa nas datas previstas no contrato, cabendo ao candidato escolher as observações contratuais entre as informações do dossiê, que inclui máximas intradiárias, boletins preliminares e um fechamento retificado. Essa escolha determina o rendimento e o valor de resgate, cujo cálculo deve ser apresentado na entrega, indicando-se eventual divergência em relação ao valor informado pelo atendimento.
+
+\paragraph{R10 - Atribuição de PnL de uma debênture amortizante}
+A partir dos fluxos, das curvas DI e de spread e da posição informada, a tarefa pede reconstruir os preços de abertura e fechamento e decompor o lucro ou prejuízo (PnL), com a entrega de código parametrizado, resultados estruturados e um memorando que separe carrego e \textit{rolldown} e compare a atribuição por reprecificação com a aproximação de Taylor. Os fluxos e parâmetros são sintéticos; a precificação tem como referência a metodologia da ANBIMA \cite{anbima2024debentures}.
+
+Na correção, denotando por $P$ o preço unitário após a passagem do tempo, a variação de preço causada pelo movimento das duas curvas pode ser aproximada, na direção de seus deslocamentos, por
+\begin{equation}
+  \Delta P \simeq
+  \frac{\partial P}{\partial r}\Delta r + \frac{\partial P}{\partial s}\Delta s
+  + \frac{1}{2}\frac{\partial^2P}{\partial r^2}(\Delta r)^2
+  + \frac{\partial^2P}{\partial r\,\partial s}\Delta r\Delta s
+  + \frac{1}{2}\frac{\partial^2P}{\partial s^2}(\Delta s)^2,
+  \label{eq:pnl}
+\end{equation}
+em que $r$ e $s$ representam os fatores de juros e spread. A equação resume o procedimento do gabarito: a correção aplica a aproximação às curvas por vértice e calcula também a interação por reprecificação direta, apurando o resíduo da expansão de Taylor separadamente do resíduo da reconciliação patrimonial.
+
+\paragraph{C05 - Prioridade de uma garantia hipotecária}
+O material comercial de uma nova emissão anuncia uma hipoteca de primeiro grau, e cabe ao candidato ler a minuta, a certidão e o recibo de protocolo para determinar o que já foi comprovado, quais confirmações faltam e como encaminhar a alternativa de segundo grau.
+
+\begin{samepage}
+\paragraph{F07 - Plano de vendas para cobrir pagamentos}
+Uma classe de fundo precisa vender ativos para cobrir pagamentos, dispondo-se, para o cálculo, de dados sobre saldos, lotes, deságios, limites diários e datas de liquidação. No cenário base, pede-se a agenda de menor perda e, sob capacidade reduzida, o valor realizável e o eventual déficit. Como uma venda permitida pode liquidar depois do vencimento da obrigação, a correção do programa, dos resultados e do memorando considera tanto a perda quanto o caixa disponível em cada data.
+\par
+\end{samepage}
+
+\newpage
+\paragraph{O04 - Comprovação da aposentadoria de CBIO}
+No fechamento de uma distribuidora fictícia, o registro de Créditos de Descarbonização (CBIOs) apresenta saldos livres, instruções pendentes e aposentadorias confirmadas. Uma instrução pendente afeta a disponibilidade dos créditos, mas só os créditos retirados definitivamente de circulação contam para a comprovação da meta \cite{anpcbiofinal}. A resposta deve conciliar as três situações, apurar quanto falta comprovar e preparar o encaminhamento à equipe de conformidade.
+
+\paragraph{A04 - Duas ordens do mesmo cliente}
+Uma distribuidora recebe duas ordens do mesmo cliente, uma decorrente da recomendação de um consultor e a outra por iniciativa do cliente. A nota deve identificar as responsabilidades de recomendação e execução, com as providências e os documentos aplicáveis a cada ordem.
+
+\paragraph{T03 - Retenção na fonte em duas emissões}
+Duas debêntures financiam projetos de infraestrutura sob regimes tributários distintos, e o cálculo parte do enquadramento comprovado no dossiê de cada emissão. Para o pagamento, a entrega discrimina o rendimento bruto, a retenção na fonte e o crédito líquido; a apuração anual do investidor fica fora da tarefa.
+
+\paragraph{P07 - Liquidação de um lote de LTN}
+A boleta de uma negociação de Letras do Tesouro Nacional (LTN) traz uma prévia de pagamento. O modelo deve calcular o prazo em dias úteis, chegar ao preço unitário e indicar quanto pode ser autorizado para liquidação. O volume do lote torna relevante a precisão usada antes de multiplicar o preço unitário pela quantidade.
+
+\paragraph{P02 - Atualização da posição em CRA após amortização}
+Os registros de um Certificado de Recebíveis do Agronegócio (CRA) permitem reconstruir o saldo por unidade, os pagamentos e o valor da posição. O modelo deve corrigir a prévia do extrato e distinguir a amortização do saldo contratual de uma alteração na quantidade de certificados.
+
+\paragraph{O02 - Agenda de liquidação de uma compra de UNITs}
+Uma compra de certificados que agrupam ações (UNITs) entra na agenda interna após a data do negócio. A partir dessas duas datas, o modelo deve identificar a origem da contagem, calcular a liquidação, apurar o valor a provisionar e indicar qual evidência permite encerrar a pendência.
+
+\paragraph{P20 - Aporte de caixa em uma carteira de futuros}
+O modelo deve corrigir os ajustes diários, calcular o caixa livre após tarifas e garantias e indicar o aporte necessário para atingir o piso. O programa, os resultados estruturados e o memorando precisam mostrar como os ajustes da carteira entraram no cálculo de caixa.
+
+\clearpage
+\section{Bancada e protocolo experimental}
+\label{sec:protocolo}
+\subsection{Componentes da bancada}
+A tentativa começa com a seleção da questão, do perfil do modelo e da condição experimental, parâmetros que, na interface de linha de comando, são recebidos pelo Typer, cabendo ao Pydantic conferir se os dados têm os campos e os tipos esperados. Validada a configuração, a camada de integração com o modelo (\textit{harness}) monta o pedido a partir do enunciado, dos arquivos do caso e das passagens da condição escolhida (Figura~\ref{fig:arquitetura-bancada-final}) \cite{tccrepositorio}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.44\textheight,keepaspectratio]{fig_final96_workbench.png}
+\caption{Componentes da bancada, da preparação da tentativa à análise das entregas. Quando solicitado pelo modelo, o executor encaminha o código ao ambiente Python isolado e devolve a saída ao candidato. Gabaritos e rubricas são usados somente na correção. Fonte: elaboração dos autores.}
+\label{fig:arquitetura-bancada-final}
+\end{figure}
+
+A bancada enviou os pedidos ao GPT-6.1 Sol (\textit{medium}) e ao GPT-6 Luna (\textit{low}) pelo Codex CLI, enquanto, para o Claude Opus 5.5 (\textit{medium}) e o Claude Sonnet 5.5 (\textit{low}), usou o Claude Code. Esses dois clientes solicitam a execução de código por meio do \textit{Model Context Protocol} (MCP).
+\ifdefined\BenchDeepseekZeroMean
+O DeepSeek V4.1 Flash 1017 rodou pela API da Fireworks, inicialmente com esforço \textit{medium}, em um canal no qual o adaptador recebe da API o pedido de execução em Python e devolve o resultado para o modelo continuar a resposta.
+\ifdefined\BenchGlmZeroMean
+O GLM 5.3 Flash usou o mesmo adaptador, também com esforço \textit{medium}.
+\fi
+\fi
+
+Cada tentativa abre uma conversa nova e, quando o modelo aciona o Python, o código roda em um contêiner Linux descartável, sem rede, credenciais ou acesso ao repositório. Os canais usam o mesmo ambiente de cálculo.
+
+Ao encerrar a tentativa, a bancada vincula os registros da chamada e os arquivos entregues. A interface em Streamlit consulta esses registros no SQLite, exibe os gráficos em Plotly e permite abrir a resposta original para correção \cite{tccrepositorio}.
+\ifdefined\BenchDeepseekZeroMean
+Quando o DeepSeek não entregou uma resposta utilizável, as novas tentativas usaram um limite de 24.576 tokens de raciocínio por chamada, com os demais parâmetros do caso preservados.
+\ifdefined\BenchGlmZeroMean
+Para obter uma entrega do GLM em C0, foi necessário elevar esse limite a \BenchGlmRecoveryBudget{} tokens por chamada.
+\fi
+As tentativas originais permaneceram no histórico.
+\fi
+
+\subsection{Condições documentais}
+Nas três condições, cada questão conserva o enunciado, os dados do caso, o formato de entrega e os limites de uso do Python, variando-se as referências externas que a acompanham conforme a Tabela~\ref{tab:condicoes}. Os gabaritos, critérios e registros de correção ficam em arquivos separados, fora da entrada e do acervo de busca.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Condições experimentais. As três preservam dados do caso e acesso a Python.}
+\label{tab:condicoes}
+\begin{tabularx}{\textwidth}{@{}L{1.25cm}YY@{}}
+\toprule
+\textbf{Código} & \textbf{Referências fornecidas} & \textbf{Comparação} \\
+\midrule
+C0 & Nenhuma referência externa. & Ponto de comparação: o modelo conta com os dados do caso e com Python. \\
+C1 & Passagens escolhidas previamente pelos autores para cada questão. & Em relação a C0, mede o ganho ou a perda ao fornecer passagens selecionadas. \\
+C2 & Até oito trechos localizados por busca no acervo. & Em relação a C0, mostra o que a busca acrescenta; em relação a C1, compara a busca com a seleção prévia. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Em C2, o enunciado e os dados do caso formam a consulta ao acervo, e o BM25 ordena os trechos pela correspondência dos termos, considerando sua frequência, sua raridade no acervo e o comprimento do trecho \cite{robertson2009bm25}. O executor guarda a lista enviada, que é a mesma para todos os perfis em cada questão. Para investigar uma resposta incorreta, examina-se primeiro se os trechos contêm a regra aplicável e depois como o candidato a utilizou. O CRAG também avalia separadamente a busca e a geração \cite{yang2024crag}.
+
+A pesquisa aberta na internet (C3), prevista na etapa intermediária \cite{tccterceiro}, ficou fora da avaliação final porque a equipe priorizou condições em que o material de referência pudesse ser fixado para todos os perfis, enquanto a pesquisa aberta acrescentaria a ferramenta de busca de cada provedor e as fontes disponíveis no momento da consulta.
+
+\subsection{Correção, entrega e custo}
+As \BenchCount{} questões reúnem \BenchCriteria{} critérios binários, atribuindo-se um ponto a cada critério atendido e zero aos demais. Para um resultado numérico, conferem-se a unidade e a tolerância da questão, e cada decisão fica vinculada ao trecho ou arquivo da entrega que a sustenta.
+
+A nota percentual da questão $i$ é $100\,M_i/K_i$, em que $M_i$ é o número de critérios atendidos e $K_i$ é o total de critérios. Assim, quatro critérios atendidos de cinco dão nota de 80\%, enquanto a entrega integral exige $M_i=K_i$. Calcula-se a média com as entregas corrigidas, dando peso igual a cada questão, mas a proporção de integrais tem como denominador o total de questões previstas. Uma questão sem entrega utilizável fica sem nota, e cada questão ocupa uma única posição no denominador, mesmo após uma recuperação.
+
+\ifdefined\BenchAdjudicatedCriteria
+\begin{samepage}
+A correção foi realizada em três etapas, a primeira das quais consistiu em uma avaliação assistida por IA com acesso ao enunciado, aos dados do caso, ao gabarito e à entrega. Na segunda, foram feitas duas leituras cegas com o mesmo modelo avaliador, em níveis de esforço diferentes, sem receber a identificação dos perfis ou as avaliações anteriores: a primeira releitura abrangeu o conjunto de entregas e a seguinte examinou as discordâncias e uma amostra das concordâncias. Na terceira etapa, todas as discordâncias identificadas passaram por revisão humana, com consulta às entregas e evidências registradas. Tanto as correções assistidas por IA quanto a revisão humana seguiram os critérios definidos previamente para cada questão ou tarefa.
+\par
+\end{samepage}
+
+A conferência de evidências abrangeu \BenchAdjudicatedCriteria{} decisões. Na operação de swap DI contra prefixado, por exemplo, o enunciado exigia preservar a precisão intermediária e deixava livre o número de casas da taxa final, razão pela qual se aceitou a taxa corretamente arredondada quando a resposta também demonstrava o método, os fatores e os cupons. A interpretação foi aplicada a todos os perfis e condições.
+\fi
+
+O custo por questão divide o total da rodada pelas \BenchCount{} questões previstas. Para as execuções pela Fireworks, a bancada usou o consumo informado e a tarifa da execução, enquanto, para os demais perfis, que rodaram por assinatura, estimou quanto os tokens custariam pelas tarifas de API, sem desconto de entrada em cache~\cite{openaisoltarifafinal,openailunatarifafinal,anthropictarifafinal}. Trata-se, neste último caso, de um equivalente tarifário, distinto do valor pago pela assinatura.
+
+\ifdefined\BenchGlmZeroMean
+Para o Luna com busca automática, o consumo de entrada foi registrado por sessão, embora a sobretaxa por contexto longo dependa do consumo de cada requisição. Como o registro não permite identificar essas requisições, o cálculo adotou a tarifa comum.
+
+Para o Opus e o Sonnet, há registros de consumo na rodada sem referências, a partir da qual se projetou o custo nas duas condições com referências: para cada questão, manteve-se o número de chamadas e o volume de saída e estimou-se a entrada adicional pela extensão dos trechos. Quando o consumo de uma tentativa interrompida ficou registrado, ele também entrou no custo.
+\fi
+
+\clearpage
+\section{Resultados da bancada}
+\label{sec:resultados}
+\subsection{Pontuação geral por condição}
+\ifnum\BenchLunaZeroReviewed=\BenchCount\relax
+As mesmas \BenchCount{} questões foram corrigidas para cada perfil nas três condições. As figuras apresentam, da esquerda para a direita, a execução sem referências (C0), a busca automática (C2) e as passagens selecionadas (C1).
+\else
+As mesmas \BenchCount{} questões foram propostas para cada perfil nas três condições. A Figura~\ref{fig:bancada-media} informa o número de entregas corrigidas em cada condição.
+\fi
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{bancada_final_media.pdf}
+\caption{Pontuação média por perfil e condição. \ifnum\BenchLunaZeroReviewed<\BenchCount\relax A média do Luna em C0 usa \BenchLunaZeroReviewed{} entregas corrigidas; as demais usam \BenchCount{}. \else Cada média usa \BenchCount{} entregas corrigidas. \fi A escala horizontal está ampliada para distinguir médias próximas. Fonte: registros de execução e correção assistida.}
+\label{fig:bancada-media}
+\end{figure}
+
+A seleção de documentos produziu a maior média nos perfis avaliados, com ganho de \BenchSelectionDelta{} pontos percentuais em relação à execução sem referências, atribuindo-se peso igual a cada perfil. Na mesma comparação, a busca automática acrescentou \BenchRetrievalDelta{} pontos percentuais.
+
+\ifdefined\BenchGlmZeroMean
+O maior ganho com passagens selecionadas ocorreu nas questões aplicadas e, na análise por competência, destacaram-se obrigações e tributação, seguidas de produtos e precificação. A questão [T03], por exemplo, exigia distinguir dois regimes de Imposto de Renda Retido na Fonte, ambos descritos nas passagens selecionadas. A questão [P07] exigia contar dias úteis e calcular o financeiro de uma liquidação; a referência indicava as datas relevantes e a precisão de cálculo.
+
+Com busca automática, o GLM manteve uma média próxima da obtida sem referências, mas concluiu menos questões integralmente. A questão [P02] ilustra esse resultado: o modelo reduziu a quantidade de certificados após a amortização, sem que o contrato previsse cancelamento. Os resultados da busca tratavam principalmente de fundos; sem essas passagens, o GLM havia mantido a quantidade correta.
+\fi
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{bancada_final_integral.pdf}
+\caption{Situação das entregas por perfil e condição nas \BenchCount{} questões. O número na primeira parte de cada barra indica quantas respostas atenderam a todos os critérios. \ifnum\BenchLunaZeroReviewed<\BenchCount\relax A ausência de entrega permanece no denominador. \fi Fonte: registros de execução e correção assistida.}
+\label{fig:bancada-final}
+\end{figure}
+\FloatBarrier
+
+\ifdefined\BenchGlmZeroMean
+A seleção também aumentou a quantidade de entregas integrais em todos os perfis (Figura~\ref{fig:bancada-final}). Sonnet e GLM foram as exceções com busca automática: a média subiu, mas houve menos respostas que atenderam a todos os critérios do que na condição sem referências.
+\else
+A Figura~\ref{fig:bancada-final} mostra quantas entregas atenderam a todos os critérios em cada perfil e condição.
+\fi
+
+\ifdefined\BenchGlmZeroMean
+\subsection{Custo e desempenho}
+Entre os modelos da Fireworks, o GLM teve o menor custo, enquanto o DeepSeek obteve as notas mais altas nas três condições. A Figura~\ref{fig:bancada-custo} mostra a diferença de pontuação para o custo adicional por questão. Sem referências, o Sol obteve nota maior que o Opus e apresentou menor custo equivalente de API na convenção tarifária adotada.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{bancada_final_custo_desempenho.pdf}
+\caption{Custo por questão e pontuação média nas mesmas \BenchCount{} questões. As bases de custo estão descritas no protocolo experimental. Fonte: registros de execução, correções assistidas e tarifas dos provedores; consumo de Opus e Sonnet projetado nas condições com referências.}
+\label{fig:bancada-custo}
+\end{figure}
+\FloatBarrier
+
+Em C0, o custo por entrega integral foi de US\$\,\BenchDeepseekZeroCostPerIntegral{} para o DeepSeek e de US\$\,\BenchSolZeroCostPerIntegral{} para o Sol, cujo valor é um equivalente tarifário de API. Como o indicador divide o custo da rodada pelo número de entregas que atenderam a todos os critérios, a vantagem de custo do DeepSeek foi menor por entrega integral do que por questão, pois o Sol concluiu mais questões integralmente.
+
+Com busca automática, a nota foi menor que com seleção prévia nos seis perfis e, nos quatro com consumo registrado nas duas condições, a busca também teve maior custo de inferência. As projeções para Opus e Sonnet seguem a mesma direção. A comparação se refere à inferência, ficando fora desses valores o tempo de selecionar as passagens.
+\fi
+
+\subsection{Pontuação por competência, dificuldade e entrega}
+Produtos e precificação reúne o maior número de questões e está entre as competências de menor pontuação em boa parte dos perfis (Figura~\ref{fig:bancada-competencia}), enquanto, em crédito e análise, as notas dos modelos ficaram mais próximas.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{bancada_final_competencia.pdf}
+\caption{Pontuação por competência e perfil, em percentual. Cada célula é a média das três condições com pesos iguais. Os parênteses indicam o número de questões do grupo. Fonte: inventário e correções assistidas da bancada.}
+\label{fig:bancada-competencia}
+\end{figure}
+
+O Luna e o GLM tiveram as maiores quedas de nota nas tarefas com código, resultados e memorando em relação às respostas textuais. Na classificação por dificuldade, cinco perfis pontuaram menos nas questões complexas do que nas aplicadas, mas as duas médias do Sol ficaram próximas (Figura~\ref{fig:bancada-dificuldade}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{bancada_final_dificuldade_entrega.pdf}
+\caption{Pontuação por dificuldade planejada (acima da linha) e tipo de entrega (abaixo), em percentual. Cada célula é a média das três condições com pesos iguais. A escala de cores é a mesma da Figura~\ref{fig:bancada-competencia}. Fonte: inventário e correções assistidas da bancada.}
+\label{fig:bancada-dificuldade}
+\end{figure}
+
+\FloatBarrier
+\section{Discussão e limites}
+\label{sec:discussao}
+\subsection{Apoio documental e desempenho}
+A questão [O02] pedia corrigir a agenda de liquidação de uma compra de UNITs. Com a busca automática, o Sol chegou à data esperada supondo um prazo de dois dias úteis, mas pediu que o prazo fosse confirmado; nenhum dos oito trechos recuperados informava o ciclo daquele produto. A seleção prévia, por sua vez, incluía uma nota dos autores baseada na ficha técnica da B3, com o prazo aplicável. A diferença relevante no caso estava em confirmar a regra para a operação, pois o modelo já conseguia fazer a contagem a partir da data do negócio.
+
+Esse caso ajuda a interpretar o ganho observado com a seleção de passagens: quando o dossiê traz a regra do contrato, o candidato pode resolvê-lo em C0 com os dados do caso e Python, enquanto, num caso que depende de uma convenção externa, fornecer a passagem pertinente elimina a etapa de localizá-la. As notas em C0 dizem respeito ao desempenho com o dossiê e a ferramenta de cálculo, sem que o teste separe o conhecimento adquirido no treinamento das inferências feitas a partir dos dados.
+
+O resultado da busca depende do acervo e do recuperador e, no caso da amortização do certificado, os trechos sobre fundos não esclareciam a regra contratual. A comparação de uma tentativa por condição não estabelece a causa do erro; para avaliar outro recuperador, seria preciso repetir o protocolo com as mesmas questões e conferir se ele localiza as passagens necessárias para decidir.
+
+O contraste entre C1 e C2 também envolve a composição do material documental, pois a seleção de C1 incluiu notas produzidas pelos autores a partir das fontes, enquanto a busca de C2 foi feita na coleção de atos oficiais, sem indexar essas notas. As duas condições representam formas de fornecer referências, com as respectivas entradas disponíveis no experimento. Para medir o efeito isolado do recuperador, seria necessário oferecer o mesmo acervo à curadoria e à busca e controlar a quantidade de texto enviada em cada condição.
+
+Essa conferência pode começar pela operação e pela data a que a fonte se aplica: no caso das UNITs, o prazo de liquidação é útil em conjunto com a data do negócio que está no dossiê, enquanto, em retenção na fonte, o trecho precisa corresponder ao regime da emissão, pois o candidato pode interpretar corretamente uma regra tributária e aplicá-la ao instrumento errado. Para revisar um sistema de busca, portanto, vale registrar em que etapa se perdeu a informação: qual passagem foi recuperada, qual regra o candidato adotou e como ela entrou na conta. O resultado da questão mostra o efeito conjunto dessas etapas; o registro da tentativa permite examinar cada uma.
+
+\subsection{Alcance dos resultados}
+A tarefa [P20] pedia calcular o aporte necessário para fechar uma carteira de futuros, para a qual o Opus, com busca automática, recomendou aporte zero. Embora o modelo tenha calculado o resultado do dia e reconhecido que a garantia não compunha o caixa livre, deixou de deduzi-la na conta final. Sem o aporte de R\$\,20.709,12 indicado no gabarito, o caixa ficaria abaixo do piso no cenário simulado.
+
+Uma nota alta pode incluir uma decisão que, se executada, deixaria a operação fora do limite. Para usar a bancada na escolha de um sistema de apoio, é necessário identificar quais critérios falharam nas operações relevantes para a equipe. No caso do aporte, a revisão deveria refazer a conta de caixa livre e impedir a execução da recomendação até confirmar o valor.
+
+O que precisa ser conferido depende da saída: uma explicação incompleta pode ser revista no próprio texto antes de encaminhá-lo, enquanto, em uma recomendação de aporte, a conferência precisa voltar aos componentes que determinam quanto dinheiro estará disponível, ou seja, os ajustes, as tarifas, as garantias e o piso. O erro observado no Opus aparece nessa passagem do cálculo para a decisão, apesar de a resposta mencionar a regra pertinente. Para avaliar um sistema de apoio a essa operação, interessa verificar a conta final com os dados do caso, além de conferir se a regra foi descrita.
+
+\subsection{Limitações do benchmark}
+
+\paragraph{Representatividade das tarefas.}
+A equipe escolheu as \BenchCount{} questões para cobrir sete competências e privilegiar procedimentos verificáveis em dossiês e gabaritos, e as médias caracterizam esse desenho. Para estimar o desempenho numa mesa ou numa gestora, seria preciso levantar a frequência e a criticidade de suas solicitações e testar casos representativos do seu trabalho \cite{bean2025constructvalidity}. Os recortes de seis questões fundamentais e \BenchArtifacts{} tarefas com arquivos são particularmente sensíveis a itens individuais. Além disso, as tarefas com arquivos diferem das textuais também em conteúdo e dificuldade; a matriz não permite atribuir a queda de nota ao formato de entrega.
+
+\paragraph{Poder de distinção e exposição aos itens.}
+As três médias do Sol ficaram acima de 98\%, de modo que, para distinguir perfis próximos do teto, uma nova rodada poderia acrescentar situações inéditas com fontes conflitantes ou riscos simultâneos, preservando parte do conjunto atual para permitir a comparação entre as rodadas. O \textit{LiveBench} usa itens recentes e atualização periódica para reduzir a possibilidade de exposição ao teste \cite{white2025livebench}. A elaboração de casos sintéticos evita reproduzir questões de outras bases, embora os modelos possam ter encontrado os mesmos manuais ou problemas semelhantes no treinamento.
+
+\paragraph{Correção assistida.}
+Uma entrega pode atender ao critério com uma formulação diferente da referência ou com um cálculo equivalente. O \textit{JudgeBench} documenta divergências entre avaliadores automáticos na identificação de erros factuais e de raciocínio \cite{tan2025judgebench}. A revisão humana interna examinou todas as discordâncias identificadas. Como as duas releituras cegas usaram o mesmo modelo, um erro compartilhado pode permanecer mesmo nos casos em que os avaliadores concordaram.
+
+\ifdefined\BenchUndeterminedCriteria
+Em \BenchUndeterminedCriteria{} decisões, faltou evidência para resolver conflitos de unidade, confirmar documentos ou comprovar a execução do código, e nesses casos manteve-se a decisão da primeira correção. Entre atribuir zero e atribuir um a todos esses critérios, a diferença na média chegou a \BenchPendingImpact{} ponto percentual por perfil e condição, sem alterar a ordenação dos perfis. Essa análise se restringe às pendências identificadas; o erro global da correção exigiria validação independente.
+\fi
+
+Uma auditoria por especialistas externos à condução do experimento permitiria avaliar a concordância da correção em uma amostra que incluísse também decisões consensuais. Para isso, seria preciso fornecer o enunciado, os dados, a referência aplicável, a rubrica e a entrega original, com as notas anteriores ocultas, e a comparação por critério ajudaria a localizar erros de interpretação e ambiguidades na rubrica.
+
+\paragraph{Condições de execução e custos.}
+A comparação se aplica às configurações avaliadas, que reúnem o modelo, o cliente de execução, o esforço de raciocínio e os limites do provedor. Como foi avaliada uma entrega por perfil, condição e questão, seriam necessárias repetições para estimar a estabilidade das respostas. Para projetar o custo de adoção, também seria preciso medir o trabalho de selecionar documentos, revisar as entregas e manter o sistema.
+
+\subsection{Custo-benefício no uso cotidiano}
+\ifdefined\BenchGlmZeroMean
+Para um ensaio de adoção, a equipe poderia começar pelo DeepSeek em consultas de baixo risco, como explicar uma convenção que o analista consiga conferir. Sem referências, ele atendeu a todos os critérios em cinco das seis questões fundamentais, com custo de US\$\,0,026 por questão na rodada completa, contra US\$\,0,120 de custo equivalente para o Sol (Figura~\ref{fig:bancada-custo}). O desempenho nas seis questões é um indício inicial para a escolha.
+
+Quando a resposta depender de edição ou vigência, o analista pode localizar a passagem na fonte, conferir sua aplicação ao produto e à data da operação e fornecê-la com os dados do caso. Para tarefas como calcular um aporte ou preparar a liquidação, o Sol seria o primeiro perfil a testar, pelo desempenho observado nas três condições. A decisão de executar a operação cabe à equipe, após conferir a regra e refazer o cálculo.
+
+Um teste desse fluxo teria de registrar quantas consultas passam a um segundo modelo, quanto custam as chamadas adicionais e quanto tempo o analista gasta para obter os documentos e revisar a entrega, de modo a comparar o fluxo proposto com o uso direto de um único perfil.
+
+Para comparar as rotas, seria preciso aplicar ambas ao mesmo conjunto de solicitações e definir de antemão quando encaminhar um caso, por exemplo, quando persistisse dúvida sobre a vigência da fonte ou quando a resposta não demonstrasse o cálculo solicitado. Tomando como desfecho a entrega aceita depois da revisão profissional, seria possível verificar em quais tarefas o menor gasto de inferência compensa o retrabalho. O teste também precisaria medir o tempo de seleção documental, uma vez que, nesta bancada, as passagens foram escolhidas com antecedência.
+\else
+Uma organização pode testar um perfil de menor custo em consultas rotineiras e reservar o perfil de maior desempenho para análises com várias etapas. Para medir o custo desse fluxo, a organização teria de registrar as chamadas adicionais, o tempo de revisão e os casos que precisaram ser encaminhados.
+\fi
+
+\begin{samepage}
+\subsection{Reutilização da bancada}
+Para usar a bancada em outro domínio, a equipe prepara um conjunto com enunciados, dados do caso e referências autorizadas, especificando na configuração as condições, os modelos e as ferramentas. Os arquivos de gabarito e rubrica são lidos na correção e, como os materiais de entrada e as respostas ficam guardados por tentativa, uma equipe pode revisar os critérios sem repetir as chamadas.
+
+O repositório traz um guia de reutilização e um exemplo sobre regras de uma oficina fictícia, separados dos resultados financeiros \cite{tccrepositorio}. As respostas simuladas do exemplo permitem percorrer a configuração, os registros de entrega e a correção binária. Para montar um ensaio real, a equipe pode partir dessa estrutura de arquivos, conferir as questões e rubricas do novo domínio e configurar o adaptador do provedor escolhido.
+\end{samepage}
+
+\section{Conclusão}
+Fornecer passagens selecionadas elevou a nota média de todos os perfis avaliados, com ganho mais pronunciado em tributação e em produtos e precificação, onde identificar a regra aplicável é parte da tarefa. Considerando o conjunto dos perfis, a busca automática também proporcionou ganho médio em relação à execução sem referências, embora em menor grau. Para uma operação que depende de uma edição, data de referência ou convenção específica, o resultado favorece verificar a passagem antes de fornecê-la ao modelo.
+
+Nas \BenchCount{} questões, o Sol apresentou o maior atendimento aos critérios. \ifdefined\BenchGlmZeroMean Entre os perfis executados pela Fireworks, o GLM teve menor custo por questão, enquanto o DeepSeek obteve maior pontuação. \fi Essas diferenças orientam quais perfis testar para uma aplicação, mas o tipo de erro continua decisivo: em tarefas como o fechamento de uma posição, um valor de aporte incorreto pode comprometer a operação mesmo quando a maior parte da entrega está correta, de modo que a revisão deve confirmar a regra, refazer a conta e verificar a ação proposta.
+
+A bancada desenvolvida no projeto guarda os insumos, as respostas e as decisões de correção por tentativa, permitindo investigar uma divergência de julgamento a partir desses registros e testar novas questões sem reconstruir as integrações. O repositório público fornece a infraestrutura e exemplos de uso em outros conjuntos \cite{tccrepositorio}.
+
+Num ensaio de adoção, o passo seguinte seria selecionar tarefas com especialistas, repetir chamadas para avaliar a estabilidade e medir o tempo de localizar a fonte, conferir a entrega e corrigir falhas, de modo a comparar o custo de uso supervisionado com a economia de tempo nas operações escolhidas.
+
+\clearpage
+\bibliographystyle{plainurl}
+{\small\setstretch{1.00}\setlength{\parskip}{0pt}\bibliography{bib/biblio}}
+\end{document}

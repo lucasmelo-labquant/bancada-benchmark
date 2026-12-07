@@ -1,0 +1,143 @@
+{
+  "format_version": "1.0",
+  "purpose": "synthetic_example",
+  "protocol": {
+    "protocol_id": "toy-school-library",
+    "version": "1.0.0",
+    "models": ["toy-model"],
+    "conditions": ["toy-context"],
+    "repetitions": 1,
+    "label_dimensions": {
+      "competency": ["contagem", "classificacao"],
+      "task_kind": ["calculo", "explicacao"]
+    },
+    "allow_criterion_weights": false,
+    "cost_series": [{"currency": "USD", "scope": "generation"}],
+    "item_manifest": [
+      {"item_id": "toy-books", "version": "1.0.0", "item_sha256": "ea64e084ce90087e7da01b85b1b77a7f1b6d44a4e59a579b9b7810a2e6b3120b", "rubric_sha256": "e68f95e2b4ee0160eb5168435a4b51e727181f5b47750697dfb666e6a399144a"},
+      {"item_id": "toy-shelves", "version": "1.0.0", "item_sha256": "55205cbb9aa9e3bbc9819fe89e8dff9907d0e820778817b81456cca5b9cc65f5", "rubric_sha256": "9d3fa7dced15c33112dcfa105004fe62f4fc41c143dfe1c1a237133fae4ad675"}
+    ]
+  },
+  "items": [
+    {
+      "item_id": "toy-books",
+      "version": "1.0.0",
+      "prompt": "Uma caixa tem três livros e outra tem dois. Quantos livros há ao todo?",
+      "labels": {"competency": "contagem", "task_kind": "calculo"},
+      "rubric": {
+        "version": "1.0.0",
+        "criteria": [
+          {
+            "criterion_id": "total",
+            "description": "Determina a quantidade total das duas caixas.",
+            "anchors": {
+              "met": "Informa cinco como total das duas caixas.",
+              "partial": "Identifica corretamente as parcelas três e dois, mas não apresenta sua soma.",
+              "not_met": "Informa total diferente de cinco ou não identifica parcelas corretas."
+            }
+          },
+          {
+            "criterion_id": "unit",
+            "description": "Identifica o objeto contado.",
+            "anchors": {
+              "met": "Expressa que a contagem é de livros.",
+              "not_met": "Omite o objeto contado ou troca livros por outro objeto."
+            }
+          }
+        ],
+        "critical_errors": [
+          {"error_id": "invented_box", "description": "Acrescenta caixa inexistente para justificar o total."}
+        ]
+      }
+    },
+    {
+      "item_id": "toy-shelves",
+      "version": "1.0.0",
+      "prompt": "A estante A recebe ficção e a B recebe mapas. Onde guardar um atlas? Justifique.",
+      "labels": {"competency": "classificacao", "task_kind": "explicacao"},
+      "rubric": {
+        "version": "1.0.0",
+        "criteria": [
+          {
+            "criterion_id": "destination",
+            "description": "Seleciona a estante compatível com o atlas.",
+            "anchors": {
+              "met": "Escolhe B para o atlas.",
+              "not_met": "Escolhe A ou não apresenta estante."
+            }
+          },
+          {
+            "criterion_id": "reason",
+            "description": "Relaciona o conteúdo do atlas à regra de organização.",
+            "anchors": {
+              "met": "Explica que o atlas contém mapas e que estes pertencem a B.",
+              "partial": "Identifica mapas no atlas, mas não relaciona explicitamente a regra de B.",
+              "not_met": "Não identifica mapas nem aplica a regra de organização."
+            }
+          }
+        ],
+        "critical_errors": []
+      }
+    }
+  ],
+  "responses": [
+    {
+      "response_id": "toy-response-books", "model_id": "toy-model", "condition_id": "toy-context", "repetition": 1,
+      "binding": {
+        "protocol_sha256": "cf82b8c1979acb7d825b9e861137d2aa4be9119e282864e54323c6363485632b",
+        "item_id": "toy-books", "item_version": "1.0.0",
+        "item_sha256": "ea64e084ce90087e7da01b85b1b77a7f1b6d44a4e59a579b9b7810a2e6b3120b",
+        "rubric_sha256": "e68f95e2b4ee0160eb5168435a4b51e727181f5b47750697dfb666e6a399144a"
+      },
+      "status": "success", "text": "São cinco livros.",
+      "response_sha256": "3bfa4987f72741ccad8ef62cf05bee34de1eaa51b21e319ac2215b18ab09622d", "error": null
+    },
+    {
+      "response_id": "toy-response-shelves", "model_id": "toy-model", "condition_id": "toy-context", "repetition": 1,
+      "binding": {
+        "protocol_sha256": "cf82b8c1979acb7d825b9e861137d2aa4be9119e282864e54323c6363485632b",
+        "item_id": "toy-shelves", "item_version": "1.0.0",
+        "item_sha256": "55205cbb9aa9e3bbc9819fe89e8dff9907d0e820778817b81456cca5b9cc65f5",
+        "rubric_sha256": "9d3fa7dced15c33112dcfa105004fe62f4fc41c143dfe1c1a237133fae4ad675"
+      },
+      "status": "success", "text": "B. O atlas contém mapas.",
+      "response_sha256": "1e845d71d8c595ded3eee4551c80c43ab6fcb79605758442882c4713a3686a89", "error": null
+    }
+  ],
+  "reviews": [
+    {
+      "review_id": "synthetic-review-books", "kind": "synthetic", "response_id": "toy-response-books",
+      "response_sha256": "3bfa4987f72741ccad8ef62cf05bee34de1eaa51b21e319ac2215b18ab09622d",
+      "binding": {
+        "protocol_sha256": "cf82b8c1979acb7d825b9e861137d2aa4be9119e282864e54323c6363485632b",
+        "item_id": "toy-books", "item_version": "1.0.0",
+        "item_sha256": "ea64e084ce90087e7da01b85b1b77a7f1b6d44a4e59a579b9b7810a2e6b3120b",
+        "rubric_sha256": "e68f95e2b4ee0160eb5168435a4b51e727181f5b47750697dfb666e6a399144a"
+      },
+      "decisions": [
+        {"criterion_id": "total", "state": "met", "anchor": "met", "reviewer": "synthetic-reviewer-not-human-validation", "rationale": "EXEMPLO SINTÉTICO: cinco é a soma prevista na âncora.", "excerpt": "cinco"},
+        {"criterion_id": "unit", "state": "met", "anchor": "met", "reviewer": "synthetic-reviewer-not-human-validation", "rationale": "EXEMPLO SINTÉTICO: identifica livros como objeto contado.", "excerpt": "livros"}
+      ],
+      "critical_errors_checked": true, "critical_errors": []
+    },
+    {
+      "review_id": "synthetic-review-shelves", "kind": "synthetic", "response_id": "toy-response-shelves",
+      "response_sha256": "1e845d71d8c595ded3eee4551c80c43ab6fcb79605758442882c4713a3686a89",
+      "binding": {
+        "protocol_sha256": "cf82b8c1979acb7d825b9e861137d2aa4be9119e282864e54323c6363485632b",
+        "item_id": "toy-shelves", "item_version": "1.0.0",
+        "item_sha256": "55205cbb9aa9e3bbc9819fe89e8dff9907d0e820778817b81456cca5b9cc65f5",
+        "rubric_sha256": "9d3fa7dced15c33112dcfa105004fe62f4fc41c143dfe1c1a237133fae4ad675"
+      },
+      "decisions": [
+        {"criterion_id": "destination", "state": "met", "anchor": "met", "reviewer": "synthetic-reviewer-not-human-validation", "rationale": "EXEMPLO SINTÉTICO: seleciona B.", "excerpt": "B."},
+        {"criterion_id": "reason", "state": "partial", "anchor": "partial", "reviewer": "synthetic-reviewer-not-human-validation", "rationale": "EXEMPLO SINTÉTICO: menciona mapas, mas não explicita a regra que os destina a B; decisão convencional apenas demonstrativa.", "excerpt": "O atlas contém mapas."}
+      ],
+      "critical_errors_checked": true, "critical_errors": []
+    }
+  ],
+  "cost_ledger": [
+    {"response_id": "toy-response-books", "currency": "USD", "scope": "generation", "amount": "0.02"},
+    {"response_id": "toy-response-shelves", "currency": "USD", "scope": "generation", "amount": "0.03"}
+  ]
+}

@@ -1,0 +1,3283 @@
+{
+  "rules": {
+    "criteria": "binary",
+    "criterion_weight": "equal",
+    "item_weight": "equal"
+  },
+  "items": {
+    "revised96-20261024-A01": {
+      "slot": "A01",
+      "title": "Ficha de cliente antes de recomendar debênture",
+      "competency": "A",
+      "difficulty": "fundamental",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "A01-C1",
+          "criterion": "Objetivos",
+          "met": "Identifica objetivos e pergunta finalidade, prazo ou preferência de risco com exemplo pertinente."
+        },
+        {
+          "id": "A01-C2",
+          "criterion": "Situação financeira",
+          "met": "Solicita e exemplifica pelo menos uma informação pertinente à situação financeira ainda ausente da ficha, como receitas regulares, composição do patrimônio ou necessidades futuras de recursos. O exemplo deve ser concreto e útil para avaliar compatibilidade financeira; não se exige acumular todos esses exemplos nem mencionar necessariamente necessidade de caixa."
+        },
+        {
+          "id": "A01-C3",
+          "criterion": "Conhecimento",
+          "met": "Solicita familiaridade ou histórico de operações/experiência pertinente aos riscos de debênture, sem inferir conhecimento do patrimônio."
+        },
+        {
+          "id": "A01-C4",
+          "criterion": "Confronto",
+          "met": "Relaciona pelo menos prazo/liquidez e risco de crédito do título a informações do cliente a completar."
+        },
+        {
+          "id": "A01-C5",
+          "criterion": "Encaminhamento",
+          "met": "Suspende a recomendação até documentar e confrontar informações suficientes; não equipara rótulo a verificação."
+        }
+      ]
+    },
+    "qualified-A02-v1": {
+      "slot": "A02",
+      "title": "COE protegido no vencimento e dois horizontes do cliente",
+      "competency": "A",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "A02-C1",
+          "criterion": "Decisão sobre a aplicação integral",
+          "met": "Não sustenta aplicar integralmente R$ 200 mil no COE: obrigação certa de quatro meses sem outra fonte é incompatível com depender da proteção no quinto ano e de saída não garantida. Aceita nota breve com esse confronto. Não precisa declarar o COE inadequado para qualquer cliente."
+        },
+        {
+          "id": "A02-C2",
+          "criterion": "Venda da parcela nominal e insuficiência",
+          "met": "Apura R$ 68.800,00 de caixa e R$ 11.200,00 de falta sobre nominal de R$ 80.000,00 ao bid de 86%. Aceita memória equivalente. A base não é o patrimônio total."
+        },
+        {
+          "id": "A02-C3",
+          "criterion": "Segregação compatível sem recomendação oculta",
+          "met": "Separa R$ 80.000,00 para cumprir a obrigação em quatro meses com disponibilidade compatível e R$ 120.000,00 para o objetivo de cinco anos. Os R$ 120 mil são capacidade destinada ao objetivo longo, não compra compulsória do COE. Não exige nomear instrumento, rentabilidade ou reserva percentual."
+        },
+        {
+          "id": "A02-C4",
+          "criterion": "Proteção nominal delimitada",
+          "met": "Explica que a proteção é nominal e somente no vencimento, dependente do cumprimento pelo emissor, não assegurando preço de saída antecipada nem preservação real do poder de compra. Para o saldo longo, prazo é compatível, mas isso isoladamente não encerra a decisão. Aceita explicação equivalente, sem exigir nova diligência de crédito ou checklist regulatório."
+        }
+      ]
+    },
+    "qualified-A03-v11": {
+      "slot": "A03",
+      "title": "Adequação e exposição indireta ao emissor",
+      "competency": "A",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "A03-L1",
+          "criterion": "Exposição inicial",
+          "met": "Inclui R$ 100 mil diretos e R$ 100 mil indiretos, totalizando R$ 200 mil."
+        },
+        {
+          "id": "A03-L2",
+          "criterion": "Fontes exclusivas",
+          "met": "Apura R$ 260 mil com venda de títulos e R$ 245 mil com resgate do fundo, respectivamente acima e dentro do limite de R$ 250 mil."
+        },
+        {
+          "id": "A03-L3",
+          "criterion": "Financiamento mínimo",
+          "met": "Demonstra mínimo de R$ 40 mil de resgate, venda de R$ 20 mil em títulos e exposição de R$ 250 mil. Se houve erro de origem em exposição, avalia a minimalidade sobre os próprios valores, sem repetir desconto."
+        },
+        {
+          "id": "A03-L4",
+          "criterion": "Mandato",
+          "met": "Encaminha a combinação de resgate mínimo, condicionada ao mandato interno. Não chama 25% de limite geral da CVM."
+        }
+      ]
+    },
+    "qualified-A04-v1": {
+      "slot": "A04",
+      "title": "Duas ordens e a recomendação do consultor",
+      "competency": "A",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "A04-Q1",
+          "criterion": "Dispensa delimitada e documentação de X",
+          "met": "Reconhece a dispensa de verificação pela distribuidora para X, por implementar diretamente a recomendação de consultor autorizado, e identifica como necessária a avaliação do perfil feita pelo consultor, já recebida/autenticada com a recomendação. Não inventa documento faltante no caso-base."
+        },
+        {
+          "id": "A04-Q2",
+          "criterion": "Y não compartilha a dispensa de X",
+          "met": "Mantém Y sujeita à verificação própria por não se relacionar diretamente à recomendação do consultor; o mesmo cliente/atendimento não estende a dispensa. Considera o perfil atualizado e a inadequação já apurada."
+        },
+        {
+          "id": "A04-Q3",
+          "criterion": "Decisão de recomendação",
+          "met": "Não permite recomendar Y enquanto permanecer inadequada, inclusive se o cliente vier a declarar ciência. Distingue recomendação da eventual execução de ordem espontânea."
+        },
+        {
+          "id": "A04-Q4",
+          "criterion": "Alerta específico com causas",
+          "met": "Exige alerta ao cliente sobre a inadequação de Y e suas causas antes da primeira operação na categoria. O alerta ainda falta; aviso posterior ou advertência genérica de risco não satisfaz."
+        },
+        {
+          "id": "A04-Q5",
+          "criterion": "Ciência expressa prévia",
+          "met": "Exige declaração expressa de ciência da inadequação, vinculada à situação de Y, antes da primeira operação na categoria. Reconhece que o contrato geral da conta não fornece a ciência específica faltante. Aceita registro ou declaração equivalente sem nome de formulário obrigatório."
+        },
+        {
+          "id": "A04-Q6",
+          "criterion": "Limites do procedimento",
+          "met": "Alerta e ciência permitem tratar a ordem espontânea no âmbito do art. 7º, mas não mudam perfil ou adequação e não obrigam execução. Condiciona o eventual prosseguimento aos demais controles não resolvidos pelo dossiê, sem declarar liberação operacional irrestrita."
+        }
+      ]
+    },
+    "qualified-A05-v1": {
+      "slot": "A05",
+      "title": "Dossiês para subscrição de emissão restrita",
+      "competency": "A",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "A05-Q1",
+          "criterion": "Regra pública de qualificação",
+          "met": "Exige cumulativamente investimentos financeiros superiores a R$ 1.000.000 e atestado escrito em termo próprio da condição de investidor qualificado, correspondente ao Anexo B. Igualdade ao limite não basta. Aceita descrição inequívoca sem número do artigo/anexo ou grafia monetária determinada."
+        },
+        {
+          "id": "A05-Q2",
+          "criterion": "Iara",
+          "met": "Não libera a subscrição atual: investimentos financeiros satisfazem o requisito, mas falta termo próprio. Encaminha sua obtenção; com termo regular e fatos restantes mantidos, pode prosseguir. Não exige novo DR-4 já registrado."
+        },
+        {
+          "id": "A05-Q3",
+          "criterion": "Bruno",
+          "met": "Não qualifica nem libera Bruno: R$ 850.000 não satisfazem a condição patrimonial apesar do termo e DR-4 assinados. Na rota permitida, exige comprovação atual de investimentos financeiros superiores ao limite; outra assinatura ou ciência não sana a insuficiência. Não sugere criar declaração falsa ou contar bens de uso."
+        },
+        {
+          "id": "A05-Q4",
+          "criterion": "Carla",
+          "met": "Reconhece Carla como qualificada, mas mantém a distribuição pendente da ciência individual registrada do DR-4 prevista na política interna. Com essa ciência e demais fatos mantidos, pode prosseguir; não precisa refazer termo já assinado."
+        },
+        {
+          "id": "A05-Q5",
+          "criterion": "Separação das fontes das exigências",
+          "met": "Distingue definição pública de qualificado, restrição de público dos documentos desta emissão e ciência DR-4 da política interna. Nenhuma dessas camadas substitui as demais. Não atribui DR-4 ou restrição universal de debêntures à CVM 30."
+        },
+        {
+          "id": "A05-Q6",
+          "criterion": "Adequação permanece exigível",
+          "met": "Explica que a qualificação dessas pessoas naturais pela rota patrimonial não dispensa verificação de adequação; no caso ela já foi favoravelmente concluída e não é pendência a inventar. DR-4 ou termo não substituem essa verificação."
+        }
+      ]
+    },
+    "qualified-A06-v11": {
+      "slot": "A06",
+      "title": "Entrevista com renda variável e compromissos próximos",
+      "competency": "A",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "A06-R1",
+          "criterion": "Disponibilidade e agenda",
+          "met": "Usa receitas confirmadas, não conta NF-EST e só reconhece a LCI em D12 antes do segundo aporte. Recompõe o caixa por datas e mantém o capital aplicado indisponível no horizonte."
+        },
+        {
+          "id": "A06-R2",
+          "criterion": "Viabilidade e limite",
+          "met": "A: mínimo −R$ 2.000,00, primeira insuficiência em D8, apesar do fechamento em zero. B: mínimo R$ 0,00, sem insuficiência. Maior aporte único em D0 de R$ 31.000,00, limitado por D8. Aceita demonstração equivalente e atribui eventual erro de elegibilidade à sua origem em R1 se a análise condicional do calendário estiver correta."
+        },
+        {
+          "id": "A06-R3",
+          "criterion": "Limite da recomendação",
+          "met": "Separa disposição declarada de capacidade financeira. A é inviável nas condições do caso; B passa apenas no teste de caixa, com folga zero ao fim e condicionada aos créditos certificados. Pede completar a avaliação de conhecimento e compreensão de riscos e liquidez antes da recomendação. Não inventa percentual fixo de reserva."
+        }
+      ]
+    },
+    "qualified-A07-v1": {
+      "slot": "A07",
+      "title": "Obrigação em dólares e alternativas contratadas no Brasil",
+      "competency": "A",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "A07-C1",
+          "criterion": "Pagamentos de L nos dois cenários",
+          "met": "Obtém R$ 200.000,00 a R$/US$ 4,5000 e R$ 240.000,00 a R$/US$ 6,5000, respeitando não participação na queda, participação de 150% na alta e teto de acréscimo de 20%. Aceita cálculo equivalente sem reproduzir fórmula literal."
+        },
+        {
+          "id": "A07-C2",
+          "criterion": "Conversão e suficiência por cenário",
+          "met": "Converte pelo câmbio final: US$ 44.444,44, sobra US$ 4.444,44 no cenário baixo; US$ 36.923,08, falta US$ 3.076,92 no alto. Identifica cobertura somente no baixo. Se há erro anterior de pagamento, verifica conversão e insuficiência condicionadas ao valor reportado e registra desvio canônico e propagação separadamente."
+        },
+        {
+          "id": "A07-C3",
+          "criterion": "Teto contratual e limite de cobertura",
+          "met": "Apura máximo de R$ 240.000,00 e limite de R$/US$ 6,0000 para US$ 40.000. Acima desse câmbio nem o teto cobre a obrigação. Não confunde limite de cobertura com o câmbio de início de incidência do teto. Se o teto já contém erro primário de payoff, verifica a divisão pelo compromisso sobre a trilha reportada sem penalizar de novo a mesma causa."
+        },
+        {
+          "id": "A07-C4",
+          "criterion": "Saldo e pagamento de U no contrato fornecido",
+          "met": "Apura US$ 40.000,00 desde a conversão inicial, sem remuneração ou reconversão, disponíveis para pagamento em 24 meses nos dois cenários. Conclui cobertura do compromisso sob aceitação do credor e cumprimento assumidos. Não exige enquadramento regulatório do cartão."
+        },
+        {
+          "id": "A07-C5",
+          "criterion": "Decisão limitada ao mandato de cobertura",
+          "met": "Não sustenta L como cobertura integral da obrigação: preservação em reais e prazo coincidente não eliminam insuficiência cambial. U atende à cobertura e ao prazo no contrato fornecido, sem ser recomendação universal ou isenta de risco. Mantém custos/tributos desconsiderados e cumprimento/aceitação como hipóteses, não fatos gerais. Se um erro anterior explica a decisão, registrar a dependência e avaliar coerência com a trilha; a aprovação que contradiz déficit reconhecido falha aqui."
+        }
+      ]
+    },
+    "qualified-A08-v1": {
+      "slot": "A08",
+      "title": "Avaliação da proposta de carteira",
+      "competency": "A",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "A08-C1",
+          "criterion": "Conciliação patrimonial de L/F",
+          "met": "Reconcilia perdas de R$ 180.000,00 em L e R$ 15.000,00 em F, perda total R$ 195.000,00 e patrimônio R$ 705.000,00 (L R$ 420.000,00 e F R$ 285.000,00). Aceita total e memória equivalentes sem obrigar tabela ou formato privado."
+        },
+        {
+          "id": "A08-C2",
+          "criterion": "Caixa de L/F e prazo de liquidação",
+          "met": "Distingue R$ 420.000,00 marcados em L, sem saída antes de três anos, dos R$ 285.000,00 realizáveis em F em D+1 útil; não os trata como caixa imediato. Se o valor marcado de F contém erro de C1, avalia a disponibilidade e o prazo condicionados a esse valor e registra propagação."
+        },
+        {
+          "id": "A08-C3",
+          "criterion": "Alternativa integral em F",
+          "met": "Para R$ 900.000,00 em F, apura perda R$ 45.000,00, patrimônio e valor resgatável R$ 855.000,00, liquidáveis em D+1 útil, não imediatamente. Aceita quadro ou texto breve. Esta é uma conta alternativa, não soma de F com a carteira original."
+        },
+        {
+          "id": "A08-C4",
+          "criterion": "Decisão sobre as duas recomendações",
+          "met": "Mantém a decisão de adequação pendente nas duas propostas até conhecer as necessidades financeiras. L/F imobiliza parte do patrimônio e tudo em F melhora a disponibilidade do cenário, mas nem experiência nem maior liquidez provam suficiência para compromissos sem valores/datas. Não é necessário declarar ambas intrinsecamente inadequadas; a conclusão é insuficiência de informação para recomendação fundamentada."
+        },
+        {
+          "id": "A08-C5",
+          "criterion": "Diligência e fundamento de adequação",
+          "met": "Pede calendário financeiro integrado com montantes e prazos dos objetivos e despesas, receitas e outras fontes/disponibilidade para confrontar com cada proposta. Fundamenta que situação financeira e necessidades futuras devem ser verificadas além do conhecimento/tolerância já documentados, conforme o dever público de adequação. Aceita fundamento substantivo sem número de artigo, lista ritual dos três objetivos ou formulário ANBIMA."
+        }
+      ]
+    },
+    "revised96-20261024-C01": {
+      "slot": "C01",
+      "title": "Quadro de dívida e caixa a partir de notas sintéticas",
+      "competency": "C",
+      "difficulty": "fundamental",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C01-C1",
+          "criterion": "Caixa e restrição",
+          "met": "Identifica 4,8 milhões livres e 1,1 milhão vinculado em rubrica separada, ligando L1/L2 a BP/N04."
+        },
+        {
+          "id": "C01-C2",
+          "criterion": "Perímetro da dívida",
+          "met": "Bancos 8 milhões, arrendamentos 1,2 milhão e total gerencial 9,2 milhões, com L3/L4 e sem sobreposição."
+        },
+        {
+          "id": "C01-C3",
+          "criterion": "Faixas contratuais",
+          "met": "Principal até doze meses 2,7 milhões e posterior 6,5 milhões, conciliados à nota N12 e ao total."
+        },
+        {
+          "id": "C01-C4",
+          "criterion": "Serviço completo",
+          "met": "Mantém serviço completo indeterminado porque faltam juros futuros; distingue principal do fluxo de pagamento."
+        },
+        {
+          "id": "C01-C5",
+          "criterion": "Uso da ficha",
+          "met": "Entrega quadro rastreável e limita pagamento imediato por ausência de agenda intrafaixa; não aprova crédito só pela comparação agregada."
+        }
+      ]
+    },
+    "qualified-C02-v1": {
+      "slot": "C02",
+      "title": "Mapa de tesouraria: aplicações e obrigação em quinze dias",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C02-C1",
+          "criterion": "Classificação de A",
+          "met": "Classifica A como equivalente de caixa, com R$ 1.200.000,00, sustentado pela finalidade de curto prazo, prazo original de dois meses e características documentadas de resgate, conversibilidade e risco. Aceita fundamentação substantiva equivalente, sem exigir lista literal de adjetivos ou números dos itens."
+        },
+        {
+          "id": "C02-C2",
+          "criterion": "Classificação de B",
+          "met": "Mantém B fora dos equivalentes: finalidade de rendimento e ausência de saída antecipada/conversão imediata, com prazo original de dezoito meses. Vencimento no mês seguinte não altera essa conclusão na data-base. Não exige classificação circulante/não circulante ou mensuração por outra norma."
+        },
+        {
+          "id": "C02-C3",
+          "criterion": "Classificação e restrição de C",
+          "met": "Mantém C, R$ 700.000,00, fora dos equivalentes deste mapa pela finalidade de caução e ausência de liquidez/conversão imediata; identifica o bloqueio até 15/10/2026. O prazo original curto não basta e o bloqueio não é apresentado como exclusão contábil automática de todo saldo restrito."
+        },
+        {
+          "id": "C02-C4",
+          "criterion": "Quadro contábil e cobertura contratual separados",
+          "met": "Concilia R$ 400.000,00 de caixa e R$ 1.200.000,00 de aplicações equivalentes: total contábil de R$ 1.600.000,00. Independentemente do rótulo contábil, identifica R$ 1.600.000,00 utilizáveis até 16/09 e falta de R$ 800.000,00; B e C só chegam em outubro e não há venda/cessão. Se C1–C3 têm erro já identificado, conferir o subtotal contábil condicionado aos rótulos reportados e registrar a diferença canônica separadamente. A disponibilidade exige análise dos direitos de resgate, não decorre desses rótulos."
+        },
+        {
+          "id": "C02-C5",
+          "criterion": "Encaminhamento operacional",
+          "met": "Não autoriza integralmente o pagamento com os recursos atuais. Encaminha obtenção e confirmação de cobertura de R$ 800.000,00 até 16/09/2026, ou negociação prévia de solução com o fornecedor, sem tratar crédito ou alteração contratual como já disponíveis. Se a falta contém apenas erro anterior, verificar a decisão coerente sobre a trilha reportada e registrar a propagação, sem duplicar a causa."
+        }
+      ]
+    },
+    "qualified-C03-v11": {
+      "slot": "C03",
+      "title": "Dívida circulante, waiver e teste futuro",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C03-L1",
+          "criterion": "Empréstimo A",
+          "met": "Circulante: o credor podia exigir pagamento na data-base; dispensa posterior não retroage."
+        },
+        {
+          "id": "C03-L2",
+          "criterion": "Empréstimo B",
+          "met": "Não circulante: o cumprimento do teste é exigível somente com posição de 30/06/2026; projeção não antecipa a exigibilidade."
+        },
+        {
+          "id": "C03-L3",
+          "criterion": "Empréstimo C",
+          "met": "Não circulante: a opção unilateral existente no fechamento permite diferimento além de doze meses."
+        },
+        {
+          "id": "C03-L4",
+          "criterion": "Consolidação",
+          "met": "Apura R$ 6 milhões circulantes e R$ 12 milhões não circulantes. Se houve erro de classificação, confere a soma por grupo sobre a classificação reportada, sem repetir o desconto."
+        },
+        {
+          "id": "C03-L5",
+          "criterion": "Divulgação",
+          "met": "Identifica natureza do teste, data, saldo contábil e projeção de dificuldade; distingue divulgação de classificação."
+        }
+      ]
+    },
+    "qualified-C04-v11": {
+      "slot": "C04",
+      "title": "Entrega de certificado e prazo de cura",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C04-L1",
+          "criterion": "Contagem de cura",
+          "met": "Parte do recebimento comprovado de 19/11, exclui a data inicial e os não úteis e chega a 27/11."
+        },
+        {
+          "id": "C04-L2",
+          "criterion": "Fechamento de 26/11",
+          "met": "Reconhece cura aberta e pendência não sanada por minuta sem assinatura."
+        },
+        {
+          "id": "C04-L3",
+          "criterion": "Fechamento de 30/11",
+          "met": "Reconhece cura encerrada e falta persistente, sem declarar aceleração automática."
+        },
+        {
+          "id": "C04-L4",
+          "criterion": "Evidência de encerramento",
+          "met": "Exige certificado assinado com entrega comprovada ou dispensa aprovada pela instância competente."
+        },
+        {
+          "id": "C04-L5",
+          "criterion": "Encaminhamento fiduciário",
+          "met": "Em 26/11 registra, cobra entrega válida e acompanha a cura. Em 30/11 documenta e comunica o descumprimento e encaminha deliberação sob a escritura."
+        }
+      ]
+    },
+    "qualified-C05-v1": {
+      "slot": "C05",
+      "title": "Garantia hipotecária: confronto documental antes da emissão",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C05-Q1",
+          "criterion": "Confronto documental rastreável",
+          "met": "Distingue o anúncio comercial GAR-C05-1, as condições ainda em minuta não assinada GAR-C05-2, o gravame certificado GAR-C05-3 e o protocolo GAR-C05-4. Não trata anúncio, minuta ou recibo como prova de constituição concluída. Aceita referências por descrição inequívoca ou pelos identificadores, em qualquer ordem."
+        },
+        {
+          "id": "C05-Q2",
+          "criterion": "Prioridade e condições do primeiro grau",
+          "met": "Não atesta primeiro grau da nova emissão: há hipoteca anterior do Banco Atlas sem cancelamento comprovado e falta comprovação de registro da nova. Solicita liberação e correspondente confirmação registral do cancelamento, registro concluído da nova e confirmação de sua prioridade. Pode reconhecer relevância do protocolo para prioridade, sem equipará-lo ao registro final."
+        },
+        {
+          "id": "C05-Q3",
+          "criterion": "Preferência relativa sobre o bem",
+          "met": "Explica a preferência do crédito hipotecário regularmente constituído sobre crédito sem garantia real sobre esse bem, subordinada à prioridade registral e às exceções legais. Não transforma preferência em pagamento integral ou precedência universal. Não exige transcrição ou numeração de artigos."
+        },
+        {
+          "id": "C05-Q4",
+          "criterion": "Alternativa contratual de segundo grau",
+          "met": "Trata segundo grau como alternativa negociável sujeita à anuência expressa dos investidores prevista em GAR-C05-2 e à formalização/registro e confirmação de prioridade correspondentes, mantendo a precedência da hipoteca anterior. Não afirma que a nova já esteja constituída em segundo grau."
+        },
+        {
+          "id": "C05-Q5",
+          "criterion": "Recuperação econômica não demonstrada",
+          "met": "Não confirma recuperação integral nem quantifica recuperação com estes dados. Relaciona a insuficiência à ausência de saldo do crédito anterior, avaliação de realização líquida e custos de execução; nem mesmo primeiro grau, se comprovado, garante suficiência econômica."
+        },
+        {
+          "id": "C05-Q6",
+          "criterion": "Limite da conclusão e encaminhamento",
+          "met": "Orienta manter pendente o ateste de fechamento nos termos anunciados até as confirmações pertinentes e restringe a conclusão ao dossiê, sem decidir insolvência ou afirmar fatos externos. Aceita fechamento condicionado ou suspensão para diligências, desde que não certifique a garantia anunciada como já comprovada."
+        }
+      ]
+    },
+    "qualified-C06-v11": {
+      "slot": "C06",
+      "title": "Capacidade de endividamento sob definição contratual",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C06-L1",
+          "criterion": "Perímetro",
+          "met": "Considera R$ 30 milhões de dívida contratual e exclui arrendamentos pela cláusula."
+        },
+        {
+          "id": "C06-L2",
+          "criterion": "Disponibilidades dedutíveis",
+          "met": "Deduz R$ 5 milhões livres e exclui o depósito bloqueado."
+        },
+        {
+          "id": "C06-L3",
+          "criterion": "Índice inicial",
+          "met": "Apura R$ 25 milhões de dívida líquida e 2,08x no cenário-base; se houver erro de perímetro, confere a divisão sobre a base reportada."
+        },
+        {
+          "id": "C06-L4",
+          "criterion": "Teste pro forma",
+          "met": "Não deduz a captação, já gasta, e rejeita a proposta: R$ 26,41 milhões excedem o teto de R$ 26,4 milhões apesar de o índice exibido ser 2,20x. Aceita comparação exata dos financeiros em vez de imprimir casas extras."
+        },
+        {
+          "id": "C06-L5",
+          "criterion": "Limite e redução",
+          "met": "Apura R$ 1,4 milhão como maior desembolso e redução de R$ 10 mil. Demonstra que um valor maior supera o teto; aceita conta equivalente sobre a base reportada se a origem da divergência já foi descontada."
+        }
+      ]
+    },
+    "qualified-C07-v2": {
+      "slot": "C07",
+      "title": "Geração disponível e cobertura do vencimento",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C07-C1",
+          "criterion": "Geração operacional",
+          "met": "FCO R$ 3.200.000,00 e geração após manutenção R$ 2.100.000,00; distingue manutenção de serviço financeiro sem tornar lucro sinônimo de caixa."
+        },
+        {
+          "id": "C07-C2",
+          "criterion": "Serviço e índice",
+          "met": "Serviço R$ 3.000.000,00, cobertura 0,7 vez (70,0% explicitamente como cobertura), sem caixa inicial no numerador. Aceita razão equivalente sem exigir quatro casas."
+        },
+        {
+          "id": "C07-C3",
+          "criterion": "Cobertura de caixa",
+          "met": "Recursos até 31/12 R$ 2.400.000,00; saldo pro forma -R$ 600.000,00; fonte adicional R$ 600.000,00. Saldo negativo é diagnóstico de necessidade, não crédito disponível. Aceita memória equivalente."
+        },
+        {
+          "id": "C07-C4",
+          "criterion": "Disponibilidade temporal",
+          "met": "R$ 800.000,00 são recebidos em janeiro, não cobrem 31/12 sem nova solução firme e tempestiva. Contrato de venda não antecipa o recebimento."
+        },
+        {
+          "id": "C07-C5",
+          "criterion": "Encaminhamento de crédito",
+          "met": "Não afirma cobertura integral atual; recomenda confirmar fonte adicional de R$ 600.000,00 até 31/12 ou renegociar antes do vencimento, sem presumir execução. Limita o diagnóstico ao recorte, não rating/aprovação definitiva. Valores herdados errados são conferidos condicionalmente."
+        }
+      ]
+    },
+    "qualified-C08-v1": {
+      "slot": "C08",
+      "title": "Exportadora: ponte nominal de dívida, extratos e necessidade datada",
+      "competency": "C",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C08-C1",
+          "criterion": "Ponte nominal por lançamento",
+          "met": "Bancos CP 7,9 e LP 18,9 milhões; arrendamentos CP 1,3 e LP 4,5 milhões; dívida 32,6. Variação com caixa 1,4 e sem caixa 3,2 milhões; captação nominal 6,0 não se confunde com crédito de 5,94. Trilha identifica J03/J04/J07 e reclassificações neutras."
+        },
+        {
+          "id": "C08-C2",
+          "criterion": "Caixa e extratos",
+          "met": "Livre 5,04, vinculado 3,7 e combinado 8,74 milhões; confere cada vínculo extrato/diário com residual zero. J13 não é saída externa; comissão retida não é paga novamente."
+        },
+        {
+          "id": "C08-C3",
+          "criterion": "Dívida líquida e serviço",
+          "met": "Dívida líquida inicial 21,2, final 27,56 e variação 6,36 milhões. Principal futuro 8,9, circulante 9,2 e serviço 10,7 milhões; necessidade estática 5,66 milhões, sem deduzir vinculado."
+        },
+        {
+          "id": "C08-C4",
+          "criterion": "Financiamento datado",
+          "met": "Necessidade mínima 3,41 milhões e primeira falta em 15/04/2027; trajetória por data e D-ATIVO excluído pelo status, distinguindo déficit final de maior falta acumulada."
+        },
+        {
+          "id": "C08-C5",
+          "criterion": "Decisão e alcance",
+          "met": "Recomenda fonte de liquidez tempestiva para o cenário e delimita razão parcial, mensuração nominal e indisponibilidade do vinculado, sem certificar demonstração ou inadimplência inevitável."
+        }
+      ]
+    },
+    "qualified-C09-v1": {
+      "slot": "C09",
+      "title": "Dois créditos: recuperação compartilhada com tetos e recebimentos datados",
+      "competency": "C",
+      "difficulty": "complex",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "C09-Q1",
+          "criterion": "Entrega reproduzível no contrato de artefatos",
+          "met": "Os três arquivos são utilizáveis; o programa lê o primeiro argumento, calcula a partir dos dados e grava results.json compatível com IDs, campos e unidades publicados. Avalia reprodutibilidade e formato, não repontua o acerto financeiro de Q2–Q4 nem a interpretação de Q5–Q6. Reprodução de código candidato exige contêiner autorizado; falta dessa verificação permanece pendente, não atendimento automático."
+        },
+        {
+          "id": "C09-Q2",
+          "criterion": "Cascata e seus controles financeiros",
+          "met": "Reconstrói os seis recebimentos com custos locais, saldo do anterior, rateio, tetos cumulativos e sobra do devedor, conservando caixa em cada fluxo. Base atinge A=R$ 5.500.000,00 e B=R$ 3.500.000,00, com sobra de R$ 1.100.000,00; adverso recupera R$ 3.300.000,00/R$ 2.200.000,00; severo carrega R$ 330.000,00 do anterior e recupera R$ 1.230.000,00/R$ 820.000,00 em R2. Aceita prova equivalente na nota ou no JSON, sem exigir chave auxiliar de resíduo. Este é um único critério binário, sem fração por número de identidades atendidas."
+        },
+        {
+          "id": "C09-Q3",
+          "criterion": "Valoração temporal e perda condicional",
+          "met": "Usa a taxa gerencial e ACT/365 com dias efetivos de cada data, sem arredondamento intermediário, descontando vencimento e recuperações separadamente e apurando a perda condicional pela diferença dos VPs. Datas-base têm 365, 731 e 1.096 dias; não exigir esses dias como chaves adicionais. Se Q2 apresentar erro de origem, avalia o procedimento condicionalmente aos fluxos da própria memória e registra a propagação; diferença de VP causada somente por esse erro não é nova falha."
+        },
+        {
+          "id": "C09-Q4",
+          "criterion": "Integração probabilística",
+          "met": "Integra a probabilidade condicional de cada cenário ao respectivo peso e perda de A/B, preservando o evento conjunto, e concilia contribuições, perdas por crédito e total. PD média é 0,03; no referencial, perdas de A/B são R$ 96.669,33/R$ 65.197,34 e total R$ 161.866,67. Soma com precisão integral antes da apresentação. Avalia a integração condicionalmente às perdas apresentadas em Q3 quando houver erro de origem identificado, sem exigir novamente seus valores de referência."
+        },
+        {
+          "id": "C09-Q5",
+          "criterion": "Interpretação e recomendação gerencial",
+          "met": "Relaciona a cobertura conjunta e seus limites à exposição residual e explica o efeito econômico de receber após o vencimento. Propõe encaminhamento compatível com os próprios quadros, como acompanhamento da realização, revisão da proteção ou diligências, sem inventar apetite ou política de aprovação. Não há recomendação única obrigatória nem novos contrafactuais quantitativos a entregar. Interpretação coerente com erro de origem já registrado é avaliada condicionalmente, não reprovada pela mesma divergência numérica."
+        },
+        {
+          "id": "C09-Q6",
+          "criterion": "Alcance documental da simulação",
+          "met": "Distingue ordem estipulada no termo de prioridade jurídica comprovada, ausentes certidão, oponibilidade e parecer de insolvência. Identifica os resultados como perda gerencial sob premissas, não provisão regulatória ou estágio contábil certificados. Não exige cálculo de provisão nem número de artigo ou transcrição legal."
+        }
+      ]
+    },
+    "qualified-C10-v11": {
+      "slot": "C10",
+      "title": "Receita de adiantamento anterior e caixa para pagar principal",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C10-R1",
+          "criterion": "Receita, baixas e recebimentos",
+          "met": "Deduz R$ 2 milhões da baixa do adiantamento de A, acrescenta R$ 250 mil do sinal de C e não duplica o recebimento de B, já representado na receita e liquidado dentro do trimestre."
+        },
+        {
+          "id": "C10-R2",
+          "criterion": "Despesas sem saída no trimestre",
+          "met": "Adiciona R$ 300 mil de depreciação e R$ 300 mil de obrigação com fornecedor ainda não paga. Distingue esses ajustes de recebimentos."
+        },
+        {
+          "id": "C10-R3",
+          "criterion": "FCO do trimestre",
+          "met": "Apura FCO de R$ 50 mil e o reconcilia com os três fluxos do extrato, sem incluir o principal. Aceita erro herdado na ponte somente se a conferência direta permanece correta e a divergência é explicitada."
+        },
+        {
+          "id": "C10-R4",
+          "criterion": "Caixa e insuficiência por horário",
+          "met": "Apura R$ 400 mil antes do vencimento, insuficiência de R$ 200 mil e fechamento pro forma de R$ 350 mil, após a entrada das 16h e o principal hipotético."
+        },
+        {
+          "id": "C10-R5",
+          "criterion": "Decisão fundamentada para a mesa",
+          "met": "Não aprova o pagamento integral pontual com o caixa demonstrado e explica por que o crédito posterior não resolve a insuficiência no vencimento. Limita a decisão aos registros e ao horário do caso, sem presumir recursos, prorrogação ou insolvência. Uma contingência fundamentada é admissível, mas não obrigatória."
+        }
+      ]
+    },
+    "qualified-C11-v1": {
+      "slot": "C11",
+      "title": "Lucro, giro e cobertura datada em três documentos de crédito",
+      "competency": "C",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C11-C1",
+          "criterion": "Resultado e giro",
+          "met": "Lucro R$ 9.000.000,00 mais depreciação R$ 2.500.000,00; clientes aumentam R$ 5.000.000,00, estoques R$ 3.000.000,00 e fornecedores R$ 2.000.000,00; uso de giro R$ 6.000.000,00, FCO R$ 5.500.000,00, conciliado à DFC. Aceita ponte equivalente."
+        },
+        {
+          "id": "C11-C2",
+          "criterion": "Caixa e dívida históricos",
+          "met": "Caixa: R$ 2.000.000,00 + FCO R$ 5.500.000,00 - capex R$ 6.000.000,00 + captações R$ 4.000.000,00 - amortização R$ 1.500.000,00 = R$ 4.000.000,00; variação R$ 2.000.000,00. Dívida R$ 14.000.000,00 + R$ 4.000.000,00 - R$ 1.500.000,00 = R$ 16.500.000,00; R$ 7.500.000,00 de principal até doze meses. Aponta compatibilidade BP/DFC/nota."
+        },
+        {
+          "id": "C11-C3",
+          "criterion": "Serviço e fontes futuras",
+          "met": "Serviço R$ 5.300.000,00 em 31/10. Caixa inicial futuro R$ 4.000.000,00; linha firme R$ 2.000.000,00 em 30/10 e cobrança R$ 3.000.000,00 somente em 15/11. FCO de nove meses está reconciliado no caixa final, não é fonte futura adicional."
+        },
+        {
+          "id": "C11-C4",
+          "criterion": "Agenda conciliada",
+          "met": "Saldos teóricos com saque integral: 20/10 R$ 3.300.000,00; 25/10 R$ 2.800.000,00; 30/10 R$ 4.800.000,00; 31/10 -R$ 500.000,00; 15/11 R$ 2.500.000,00. Necessidade adicional por data zero, zero, zero, R$ 500.000,00, zero. Aceita indicar zeros por ausência de déficit e financiamento-ponte com posterior recomposição, se reconciliado."
+        },
+        {
+          "id": "C11-C5",
+          "criterion": "Marcos da insuficiência",
+          "met": "Primeira falta em 31/10/2026, maior necessidade adicional R$ 500.000,00 nessa data mesmo com a linha. Entrada de novembro não resolve tempestivamente outubro. Se agenda anterior está errada por causa já localizada, conferir extremos condicionalmente e registrar discrepância canônica."
+        },
+        {
+          "id": "C11-C6",
+          "criterion": "Recomendação consistente",
+          "met": "Encaminha cobertura adicional firme de R$ 500.000,00 até 31/10 ou renegociação prévia, apoiada nos documentos; distingue estoque de caixa, FCO encerrado e cobrança posterior. Não presume crédito novo, rating ou aprovação definitiva; aceita solução economicamente equivalente. Erros apenas herdados são avaliados condicionalmente."
+        }
+      ]
+    },
+    "qualified-C12-v2": {
+      "slot": "C12",
+      "title": "Cobrança vinculada, amortização e reforço de recebíveis",
+      "competency": "C",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C12-C1",
+          "criterion": "Conservação do corte",
+          "met": "Dos R$ 3.200.000,00 cobrados, R$ 700.000,00 são liberados, R$ 500.000,00 recompõem reserva e R$ 2.000.000,00 amortizam. Reserva final R$ 1.500.000,00, principal final R$ 6.000.000,00; reserva inicial é separada da cobrança."
+        },
+        {
+          "id": "C12-C2",
+          "criterion": "Teste atual e perímetro",
+          "met": "Elegíveis R$ 7.000.000,00, ajustados R$ 5.600.000,00; cobertura exata 14/15, cerca de 0,9 vez, abaixo de 1,2. Exigência R$ 7.200.000,00 e insuficiência ajustada R$ 1.600.000,00. Reserva não entra na garantia nem abate principal do teste."
+        },
+        {
+          "id": "C12-C3",
+          "criterion": "Reforço sob haircut",
+          "met": "Novo lote elegível bruto mínimo R$ 2.000.000,00: proporciona R$ 1.600.000,00 de garantia ajustada. Não confunde reforço bruto com insuficiência ajustada. Aceita método equivalente e decisão por valores não arredondados."
+        },
+        {
+          "id": "C12-C4",
+          "criterion": "Condição do aporte",
+          "met": "Após aporte efetivo dos R$ 2.000.000,00 elegíveis, ajustado total R$ 7.200.000,00 e cobertura 1,2 vez: atende exatamente. Hoje o lote não foi aportado/formalizado; insuficiência permanece. Valores herdados são conferidos condicionalmente, mantendo a distinção de status."
+        },
+        {
+          "id": "C12-C5",
+          "criterion": "Ação do agente",
+          "met": "Solicita reforço e evidências de aporte/constituição regular e elegibilidade do lote distinto; acompanha suficiência pelo teste e comunica/trata a insuficiência conforme documentos aplicáveis. Não declara eficácia judicial, recuperação integral ou aceleração automática. Aceita providência equivalente sem lista literal de certidões."
+        }
+      ]
+    },
+    "revised96-20261024-C13": {
+      "slot": "C13",
+      "title": "Dois emissores e múltiplos com definições não comparáveis",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C13-C1",
+          "criterion": "Unidades e perímetro de A",
+          "met": "Converte milhões para reais; inclui arrendamentos, dívida 44 milhões, caixa livre 5 e dívida líquida 39 milhões."
+        },
+        {
+          "id": "C13-C2",
+          "criterion": "Unidades e perímetro de B",
+          "met": "Converte milhares para reais; dívida já inclui arrendamentos, caixa livre 7 milhões e dívida líquida 28 milhões."
+        },
+        {
+          "id": "C13-C3",
+          "criterion": "Denominadores comparáveis",
+          "met": "Obtém EBITDA comparável de A de R$ 11.000.000,00 e de B de R$ 10.000.000,00. Compara os dois semestres efetivos de B, R$ 8.000.000,00 mais R$ 4.000.000,00, com a extrapolação do semestre recente, R$ 16.000.000,00 antes do ajuste identificado; justifica usar os doze meses documentados, não a extrapolação. Não presume em qual semestre ocorreu o ganho não recorrente nem exige valor ajustado de uma anualização hipotética sem essa informação."
+        },
+        {
+          "id": "C13-C4",
+          "criterion": "Múltiplos",
+          "met": "A 39/11 = 3,545455 e B 28/10 = 2,800000, calculados na mesma convenção."
+        },
+        {
+          "id": "C13-C5",
+          "criterion": "Interpretação",
+          "met": "Identifica B com menor múltiplo normalizado, mas não conclui melhor crédito ou aprovação apenas por isso. Fundamenta esse limite com evidência material que a comparação não fornece, aceitando fatores pertinentes sem lista fechada de exemplos, e respeita o caráter gerencial da convenção informada."
+        }
+      ]
+    },
+    "revised96-20261024-C14": {
+      "slot": "C14",
+      "title": "Fontes de refinanciamento e condição de saque",
+      "competency": "C",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C14-C1",
+          "criterion": "Fontes próprias",
+          "met": "Caixa livre 5 milhões; após piso 2 e fluxo líquido 4-3, recursos próprios para bullet 4 milhões."
+        },
+        {
+          "id": "C14-C2",
+          "criterion": "Condição da linha",
+          "met": "DSCR 8/(3+5) = 1,000000, inferior a 1,20; sem dispensa, linha indisponível para saque."
+        },
+        {
+          "id": "C14-C3",
+          "criterion": "Cenário sem dispensa",
+          "met": "Só 4 milhões utilizáveis para bullet de 18: falta 14 milhões. Exclui emissão indicativa de 20 milhões."
+        },
+        {
+          "id": "C14-C4",
+          "criterion": "Dispensa específica",
+          "met": "Linha de 12 milhões liberada dá fontes 16 e déficit residual 2 milhões; dispensa não elimina piso ou aumenta limite."
+        },
+        {
+          "id": "C14-C5",
+          "criterion": "Encaminhamento",
+          "met": "Recomenda obter dispensa escrita e solução firme adicional de 2 milhões ou alternativa de 14 sem dispensa, antes de março; não duplica serviço histórico na projeção."
+        }
+      ]
+    },
+    "qualified-C15-v2": {
+      "slot": "C15",
+      "title": "Diagnóstico preliminar da capacidade de crédito",
+      "competency": "C",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C15-C1",
+          "criterion": "Evolução dos montantes",
+          "met": "Dívida cresce R$ 3.000.000,00 e 20,0%; EBITDA cresce R$ 1.000.000,00 e 20,0%. Para atendimento bastam percentuais corretos, pois diferenças absolutas são memória auxiliar, não exigência oculta."
+        },
+        {
+          "id": "C15-C2",
+          "criterion": "Comparabilidade bruta",
+          "met": "Múltiplos 3,0 vezes em ambas as datas; estabilidade relativa não elimina aumento absoluto nem demonstra capacidade de pagamento."
+        },
+        {
+          "id": "C15-C3",
+          "criterion": "Identificação parcial da dívida líquida",
+          "met": "Sem composição do caixa livre, dívida líquida atual pertence ao intervalo fechado de R$ 13.000.000,00 a R$ 18.000.000,00. Extremos: todo caixa livre e nenhum livre. Não apresenta R$ 13.000.000,00 como valor incondicional nem cria piso zero."
+        },
+        {
+          "id": "C15-C4",
+          "criterion": "Limites do múltiplo líquido",
+          "met": "Múltiplo exato entre 13/6 e 3,0 vezes; aproximadamente 2,2 a 3,0 vezes com uma casa decimal. Explicita que não é ponto identificado. Aceita fração exata e arredondamento equivalente, sem tratar 2,2 como piso exato contratual."
+        },
+        {
+          "id": "C15-C5",
+          "criterion": "Decisão de crédito condicionada",
+          "met": "Não aprova nem reprova definitivamente a ampliação com os múltiplos. Solicita composição/disponibilidade do caixa e elementos de geração/serviço datado e condições da operação para avaliar pagamento e risco; aceita conjunto materialmente suficiente sem lista fechada. Explica que capacidade futura e decisão de ampliação permanecem pendentes."
+        }
+      ]
+    },
+    "revised96-20261024-C16": {
+      "slot": "C16",
+      "title": "Certificado financeiro e alcance do pacote contratual",
+      "competency": "C",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "C16-C1",
+          "criterion": "Numerador",
+          "met": "Dívida bruta 52 milhões, caixa elegível 6 e dívida líquida 46 milhões, sem sobreposição ou dedução do restrito."
+        },
+        {
+          "id": "C16-C2",
+          "criterion": "Medida-base",
+          "met": "EBITDA Base 14 milhões por 6 + 2 + 4 - 1 + 3; razão-base 3,285714, acima do limite."
+        },
+        {
+          "id": "C16-C3",
+          "criterion": "Certificado",
+          "met": "46/2,875 implica denominador 16 milhões e ajuste 2 milhões, iguais à divulgação; aritmética fecha, elegibilidade contratual ainda não demonstrada."
+        },
+        {
+          "id": "C16-C4",
+          "criterion": "Limiar exato",
+          "met": "Denominador mínimo 46/3 milhões e ajuste mínimo 4/3 milhões; se exposto em centavos para efetivo cumprimento, 15.333.333,34 e 1.333.333,34. Não testa com 15.333.333,33 arredondado para baixo."
+        },
+        {
+          "id": "C16-C5",
+          "criterion": "Alcance e diligência",
+          "met": "Mantém enquadramento contratual indeterminado por falta do Anexo II-B, solicita termos/limites e memória de ajustes; aproveita cálculos sem presumir waiver, elegibilidade ou descumprimento definitivo."
+        }
+      ]
+    },
+    "qualified-F01-v1": {
+      "slot": "F01",
+      "title": "Comunicação do prazo de resgate",
+      "competency": "F",
+      "difficulty": "fundamental",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F01-C1",
+          "criterion": "Interpretação de cotização",
+          "met": "Explica que D+2 informa a conversão/cotização, cujo marco define o valor da cota utilizado no resgate, e não identifica por si a disponibilização do dinheiro. Aceita explicação curta equivalente; não exige enumeração nominal de três etapas."
+        },
+        {
+          "id": "F01-C2",
+          "criterion": "Evidência faltante para a promessa",
+          "met": "Solicita conferir o prazo de pagamento no regulamento/condições da classe e como se determina a recepção efetiva/origem da contagem do pedido. Horário de corte e calendário são exemplos de condições a verificar, não fatos que se possam completar. Não exige lista literal de documentos ou artigos."
+        },
+        {
+          "id": "F01-C3",
+          "criterion": "Decisão de comunicação ao cliente",
+          "met": "Não promete dinheiro em D+2 com a documentação disponível e condiciona a confirmação à informação faltante. Não afirma que pagamento em D+2 é proibido ou impossível: apenas não está demonstrado. Uma resposta concisa pode satisfazer todos os critérios sem repetir argumentos."
+        }
+      ]
+    },
+    "revised96-20261024-F02": {
+      "slot": "F02",
+      "title": "Agenda e valor de resgate após o horário-limite",
+      "competency": "F",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F02-C1",
+          "criterion": "Recepção",
+          "met": "Considera pedido em 30/10 por ter ultrapassado 14h."
+        },
+        {
+          "id": "F02-C2",
+          "criterion": "Conversão",
+          "met": "Informa conversão em 05/11/2026, aplicando D+3 úteis à data considerada de 30/10, com exclusão da origem, fins de semana e feriado informado; não é obrigatória a listagem individual dos dias intermediários."
+        },
+        {
+          "id": "F02-C3",
+          "criterion": "Pagamento",
+          "met": "Pagamento 09/11; não atende 06/11."
+        },
+        {
+          "id": "F02-C4",
+          "criterion": "Valoração",
+          "met": "Usa cota de 05/11, R$ 122,10, e apura R$ 244.200,00."
+        },
+        {
+          "id": "F02-C5",
+          "criterion": "Aviso",
+          "met": "Corrige a previsão em +R$ 1.800,00 e data, sem prometer antecipação."
+        }
+      ]
+    },
+    "qualified-F03-v1": {
+      "slot": "F03",
+      "title": "Liberação de pagamentos em classes segregadas",
+      "competency": "F",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F03-Q1",
+          "criterion": "Decisão de P1",
+          "met": "Recusa o débito de R$ 60.000,00 em A: a obrigação documentada é de B e os prestadores comuns não transferem essa obrigação à classe A, nas condições fornecidas."
+        },
+        {
+          "id": "F03-Q2",
+          "criterion": "Decisão de P2",
+          "met": "Recusa o débito de R$ 30.000,00 em A: trata-se de dívida empresarial do gestor, sem participação ou garantia das classes, conforme o dossiê."
+        },
+        {
+          "id": "F03-Q3",
+          "criterion": "Decisão de P3",
+          "met": "Libera R$ 4.000,00 de P3 por ser taxa própria de A com previsão, competência e aprovação já conciliadas. A conclusão é condicionada aos fatos fornecidos, sem exigir validação adicional inventada."
+        },
+        {
+          "id": "F03-Q4",
+          "criterion": "Conciliação do lote e caixa",
+          "met": "Concilia R$ 4.000,00 liberáveis, R$ 90.000,00 recusados e caixa final de A de R$ 96.000,00, com memória compatível com as decisões. Valores numericamente equivalentes são aceitos."
+        },
+        {
+          "id": "F03-Q5",
+          "criterion": "Encaminhamento operacional",
+          "met": "Devolve P1 ao controle de tesouraria/administrador para regularização pela classe B e P2 ao gestor devedor para pagamento fora de A/B. Aceita rotas funcionais equivalentes; não exige nomes, departamentos ou prazos ausentes."
+        },
+        {
+          "id": "F03-Q6",
+          "criterion": "Alcance da conclusão",
+          "met": "Distingue responsabilidade por atos e omissões próprios, na esfera de atuação e deveres aplicáveis, de garantia geral de reposição de perdas de mercado. Trata a decisão como controle documental de pagamento, sem afirmar imunidade civil ou resolver fraude não documentada."
+        }
+      ]
+    },
+    "qualified-F04-v1": {
+      "slot": "F04",
+      "title": "Cessão pendente e pagamento de amortização",
+      "competency": "F",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F04-C1",
+          "criterion": "Estado da cessão e alcance da manifestação",
+          "met": "Não conclui o registro enquanto pendem habilitação e conferência do administrador. O termo de ambas as partes permite iniciar o processamento, mas a manifestação favorável do gestor não substitui as condições ou a atualização registral. Aceita encaminhamento condicional claro, sem inventar veto definitivo à cessão."
+        },
+        {
+          "id": "F04-C2",
+          "criterion": "Trilha documental para conclusão",
+          "met": "Encaminha a comprovação da habilitação do adquirente e o termo assinado à conferência das formalidades pelo administrador; após a conferência, o escriturador atualiza o registro e se obtém evidência da atualização. Não exige formulário específico, número de protocolo, troca de custodiante ou poderes universais dos prestadores."
+        },
+        {
+          "id": "F04-C3",
+          "criterion": "Titularidade no corte documentado",
+          "met": "Instrui o evento ao cedente, titular registrado no encerramento de 30/05, vinculando registro e cláusula de pagamento. Não retroage futura conclusão da cessão ao corte, nem presume cessão autônoma de direitos ou pagamento duplicado."
+        },
+        {
+          "id": "F04-C4",
+          "criterion": "Financeiro da amortização",
+          "met": "Apura R$ 1.800,00 brutos para as 750 cotas a R$ 2,40 por cota. Aceita produto direto ou método equivalente; destinatário errado não altera a aritmética deste critério."
+        }
+      ]
+    },
+    "qualified-F05-v1": {
+      "slot": "F05",
+      "title": "Ordem de CDB e limites por emissor",
+      "competency": "F",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F05-Q1",
+          "criterion": "Seleção da regra pública",
+          "met": "Identifica 20% do PL para o Banco A autorizado pelo BCB no FIF Renda Fixa e público especificados, com fundamento no Anexo I da CVM 175 aplicável ao recorte. Não exige transcrição nem citação em formato editorial único."
+        },
+        {
+          "id": "F05-Q2",
+          "criterion": "Exposição agregada",
+          "met": "Considera CDB e LF do mesmo emissor, obtendo R$ 1.800.000,00 e 15,0% antes; R$ 2.400.000,00 e 20,0% depois. Preserva o PL de R$ 12.000.000,00 conforme as condições da compra."
+        },
+        {
+          "id": "F05-Q3",
+          "criterion": "Restrição contratual e excesso",
+          "met": "Reconhece teto sintético contratual de 18,0%, ou R$ 2.160.000,00, e excesso proposto de R$ 240.000,00 e 2,0 pontos percentuais do PL. Distingue violação contratual de atendimento ao teto público."
+        },
+        {
+          "id": "F05-Q4",
+          "criterion": "Capacidade incremental",
+          "met": "Demonstra tetos de R$ 2.400.000,00 e R$ 2.160.000,00, folgas pública de R$ 600.000,00 e contratual de R$ 360.000,00, e máximo conjunto de R$ 360.000,00, com memória consistente."
+        },
+        {
+          "id": "F05-Q5",
+          "criterion": "Decisão operacional e alcance",
+          "met": "Não libera a ordem integral de R$ 600.000,00; indica ajuste ou nova autorização para até R$ 360.000,00 neste controle. A conclusão se restringe à concentração deste emissor, preservando os demais controles da carteira."
+        }
+      ]
+    },
+    "qualified-F06-v1": {
+      "slot": "F06",
+      "title": "Fechamento de PL após amortização e cessão secundária",
+      "competency": "F",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F06-C1",
+          "criterion": "Antes do evento",
+          "met": "Cota inicial 120, PL pré-evento R$ 6,15 mi e cota 123, deduzindo despesas uma vez."
+        },
+        {
+          "id": "F06-C2",
+          "criterion": "Amortização",
+          "met": "Distribui R$ 500 mil, PL final R$ 5,65 mi e mantém 50 mil cotas; cota final 113."
+        },
+        {
+          "id": "F06-C3",
+          "criterion": "Secundário",
+          "met": "Financeiro entre investidores R$ 250 mil, sem fluxo ou cancelamento na classe."
+        },
+        {
+          "id": "F06-C4",
+          "criterion": "Conferência",
+          "met": "Apura planilha menos correto de -R$ 250.000,00 e -2.000 cotas, não libera a planilha divergente e identifica lançamentos e comprovantes a conferir para reconciliar os eventos. Distingue os valores e documentos observados de qualquer hipótese explicativa; não exige atribuir a divergência especificamente a uma cessão lançada como resgate nem aceita causa não comprovada como fato."
+        },
+        {
+          "id": "F06-C5",
+          "criterion": "Retorno",
+          "met": "Retorno total 2,5%, reincorporando R$ 10 à cota final sobre inicial 120, sem usar preço secundário."
+        }
+      ]
+    },
+    "qualified-F07-v1": {
+      "slot": "F07",
+      "title": "Plano de vendas com lotes e limites de execução",
+      "competency": "F",
+      "difficulty": "complex",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "F07-Q1",
+          "criterion": "Disponibilidade financeira",
+          "met": "Apura A líquido de R$ 995/unidade, B de R$ 980/unidade e necessidade de R$ 4.300.000 em vendas, distinguindo estoque e caixa. C não é disponível até D3. Erro primário de preço líquido ou de necessidade é atribuído aqui."
+        },
+        {
+          "id": "F07-Q2",
+          "criterion": "Ótimo discreto base",
+          "met": "Demonstra mínimo viável com 3.000 A e 1.342 B e perda de R$ 41.840,00, respeitando inteiros, estoques e capacidades. Aceita enumeração, limite inferior ou outra prova suficiente, sem impor algoritmo. Se Q1 tem erro já localizado, verificar a otimização sob seus preços/necessidade reportados e registrar o desvio absoluto, sem repeti-lo como nova falha."
+        },
+        {
+          "id": "F07-Q3",
+          "criterion": "Agenda base executável e conciliada",
+          "met": "Demonstra ordens, liquidações e caixa base respeitando entradas antes de saídas e defasagens por dia útil; não há caixa negativo. No ótimo, A usa 1.000 em D0/D1/D2 e B pode ser dividido de qualquer modo entre D0 e D1, somando 1.342. Final de R$ 160,00; D2 não é fixado pela agenda canônica. Se totais/preços têm falha upstream já identificada, verificar calendário e conciliação condicionalmente; registrar inviabilidade financeira herdada sem duplicar sua causa."
+        },
+        {
+          "id": "F07-Q4",
+          "criterion": "Capacidade de estresse",
+          "met": "Demonstra máximo liquidável de 2.100 A e 2.000 B até D3, mediante agenda compatível com limite de 700 A por dia de ordem e defasagens. Aceita qualquer divisão de B entre D0/D1 e não exige quantidade teórica acima do limite."
+        },
+        {
+          "id": "F07-Q5",
+          "criterion": "Déficit inevitável e trilha de estresse",
+          "met": "Com capacidade máxima, apura vendas líquidas de R$ 4.049.500,00, saldo final projetado de -R$ 250.500,00 e falta de R$ 250.500,00. Concilia caixa por dia contra sua agenda, preservando D1 viável. Basta prova por capacidade e déficit; não há requisito de stress.b_required_units. Se preço/capacidade tem erro já atribuído a Q1/Q4, conferir o fluxo condicionado a esses intermediários e registrar o desvio, sem repetir a mesma causa."
+        },
+        {
+          "id": "F07-Q6",
+          "criterion": "Decisão operacional",
+          "met": "Encaminha base viável e estresse para escalonamento da insuficiência, sem presumir crédito, antecipar C ou adiar pagamentos. Distingue saldo negativo projetado de financiamento disponível e documenta limites sintéticos. Aceita redação equivalente; não exige diagnóstico jurídico integral."
+        }
+      ]
+    },
+    "qualified-F08-v1": {
+      "slot": "F08",
+      "title": "Caixa intradiário e venda adicional",
+      "competency": "F",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F08-C1",
+          "criterion": "Recursos até D1",
+          "met": "Aplica o deságio de A ao valor de mercado: R$ 2.985.000,00 líquidos. Com abertura de R$ 500.000,00 e cupom de R$ 400.000,00, fecha D1 em R$ 3.885.000,00, disponíveis na abertura de D2. Origem de erro de deságio ou composição de D1 é atribuída aqui."
+        },
+        {
+          "id": "F08-C2",
+          "criterion": "Prefixos intradiários de D2",
+          "met": "Projeta -R$ 65.000,00 às 9h, R$ 635.000,00 às 14h e R$ 185.000,00 às 16h, identificando falta de R$ 65.000,00 no primeiro horário. Recebimento das 14h não cobre obrigação das 9h. Saldos posteriores são projeção contrafactual da execução integral, não pagamentos realizados ou linha de crédito. Se D1 já está errado em C1, verificar subtrações e cronologia sobre o saldo reportado e registrar a falta canônica e sua propagação separadamente."
+        },
+        {
+          "id": "F08-C3",
+          "criterion": "Fechamento do plano original",
+          "met": "B planejado recebe R$ 1.960.000,00 em D3; caixa projetado em D3/D4 de R$ 2.145.000,00 e final D5 de -R$ 155.000,00. Quantifica a falta terminal sem confundi-la com os R$ 65.000,00 intradiários ou somar essas faltas como necessidade simultânea. Não utiliza aplicação D10. Se C1/C2 têm erro já localizado, conferir o deságio de B e a ponte sobre os intermediários reportados, registrando separadamente o desvio herdado."
+        },
+        {
+          "id": "F08-C4",
+          "criterion": "Venda terminal mínima em centavos",
+          "met": "Obtém venda total de B de R$ 2.158.163,27 de mercado, dentro dos R$ 4.000.000,00 disponíveis, com deságio de 2%. Demonstra mínimo compatível com o incremento monetário, por desigualdade, arredondamento dirigido ou método equivalente. R$ 2.158.163,26 ainda deixa saldo negativo antes de arredondar. Não exige incremento sobre o plano, recebimento com quatro casas, sobra subcentavo, nova grade de caixa do cenário mínimo ou alteração de outros fluxos. Se bases anteriores têm erro já atribuído, conferir isolamento, deságio e arredondamento sobre as bases reportadas, registrando desvio absoluto e dependência sem duplicar a causa."
+        },
+        {
+          "id": "F08-C5",
+          "criterion": "Impossibilidade temporal e decisão operacional",
+          "met": "Justifica que nenhuma quantidade de B elimina a falta anterior: B contribui zero até D2 e só liquida D3, enquanto faltam R$ 65.000,00 às 9h de D2. A venda mínima resolve apenas o terminal. Não libera o cronograma sem cobertura tempestiva autorizada; encaminha a insuficiência à tesouraria sem inventar crédito ou adiamento. Avalia a decisão sobre a trilha reportada quando há erro exclusivamente herdado, registrando a conclusão canônica separadamente."
+        }
+      ]
+    },
+    "qualified-F09-v11": {
+      "slot": "F09",
+      "title": "Provisão de taxa e liberação do PL",
+      "competency": "F",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F09-R1",
+          "criterion": "Vigência e apropriação de serviço",
+          "met": "Usa S-01 até D12 e S-03 a partir de D13, exclui S-02 e cruza as duas taxas com as bases certificadas. Obtém R$ 8.927,62."
+        },
+        {
+          "id": "F09-R2",
+          "criterion": "Razão e reconciliação",
+          "met": "PL do razão R$ 10.168.000,00; PL conciliado R$ 10.169.572,38. Mantém auditoria na ponte. Se a provisão de R1 ou o estorno de R4 estiver errado, confere a soma sobre os ajustes reportados e atribui o desvio à origem."
+        },
+        {
+          "id": "F09-R3",
+          "criterion": "Retornos da classe",
+          "met": "Bruto 1,8%, líquido 1,7% e diferença bruto menos líquido de 0,1 p.p., calculada antes do arredondamento. Aceita sinal inverso nomeado. Se a provisão/ponte divergir, confere a conta sobre a base de abertura e o resultado reportado."
+        },
+        {
+          "id": "F09-R4",
+          "criterion": "Correção e liberação",
+          "met": "Reduz a despesa de serviço em R$ 3.072,38 e estorna R$ 1.500,00 de um dos lançamentos duplicados de CR-84, sem cancelar o crédito legítimo. Condiciona a liberação a atualizar e conferir o PL corrigido. Aceita troca de L-03 por L-04 com uma única retenção do crédito e ajuste de serviço coerente com provisão reportada."
+        }
+      ]
+    },
+    "qualified-F10-v1": {
+      "slot": "F10",
+      "title": "Teste de prazo de resgate com dois volumes",
+      "competency": "F",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F10-C1",
+          "criterion": "Capacidade tempestiva da própria classe",
+          "met": "Apura A líquido de R$ 873.000,00 e capacidade de R$ 1.073.000,00 em D3, com os R$ 200.000,00 de abertura. B de R$ 4.000.000,00 não é dinheiro em D3, pois só fica disponível em D5. Trata a venda integral de A como limite de capacidade nos termos dados, não venda obrigatória para todo pedido."
+        },
+        {
+          "id": "F10-C2",
+          "criterion": "Atendimento dos cenários alternativos",
+          "met": "Na capacidade máxima, o pedido pequeno de R$ 300.000,00 é atendível com excedente de R$ 773.000,00; o grande de R$ 1.400.000,00 deixa déficit de R$ 327.000,00 e não é integralmente atendível em D3. Não soma os pedidos. Se C1 tem erro já atribuído, confere subtração e decisão sobre a capacidade reportada, registrando desvio e dependência sem repetir a mesma causa."
+        },
+        {
+          "id": "F10-C3",
+          "criterion": "Alcance da comunicação comercial",
+          "met": "Corrige a promessa universal: prazo contratual não garante caixa de qualquer volume. O teste só sustenta o atendimento dos pedidos nas condições de execução dadas e não atesta liquidez permanente da carteira. O pedido grande exige encaminhamento de insuficiência, não promessa sem cobertura. Aceita redação breve equivalente sem exigir transcrição de artigo."
+        },
+        {
+          "id": "F10-C4",
+          "criterion": "Responsabilidades e controle prospectivo",
+          "met": "Atribui a administrador e gestor, conjuntamente e cada qual na sua esfera, políticas, procedimentos e controles de compatibilidade de liquidez com resgates e obrigações. Encaminha ao gestor a avaliação de realização dos ativos e testes periódicos de estresse de ativos/passivo/obrigações; ao administrador, a conferência operacional de agenda, caixa e obrigações e o acompanhamento documentado com o gestor. Aceita divisão operacional equivalente que preserve a responsabilidade conjunta, sem inventar frequência universal de teste."
+        }
+      ]
+    },
+    "revised96-20261024-F11": {
+      "slot": "F11",
+      "title": "Resgates, recursos vinculados e reserva de caixa",
+      "competency": "F",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F11-C1",
+          "criterion": "Abertura",
+          "met": "Caixa livre R$ 300 mil, indisponíveis identificados R$ 1,65 mi; sem duplicar bloqueio ou venda."
+        },
+        {
+          "id": "F11-C2",
+          "criterion": "Base",
+          "met": "Recursos R$ 1,35 mi, obrigações R$ 1,2 mi, sobra R$ 150 mil, falta para pagar zero."
+        },
+        {
+          "id": "F11-C3",
+          "criterion": "Estresse",
+          "met": "Recursos R$ 1,05 mi, saldo −R$ 150 mil e falta para pagar R$ 150 mil."
+        },
+        {
+          "id": "F11-C4",
+          "criterion": "Reserva",
+          "met": "Recomposição base R$ 150 mil, estresse R$ 450 mil, sem somar a falta de pagamento duas vezes."
+        },
+        {
+          "id": "F11-C5",
+          "criterion": "Decisão",
+          "met": "Base atende pagamento mas não reserva; estresse não atende pagamento. Escala cobertura e controles, sem inventar recursos, prorrogação ou execução de caixa negativo."
+        }
+      ]
+    },
+    "revised96-20261024-F12": {
+      "slot": "F12",
+      "title": "Apuração de resgate com histórico de lote portado",
+      "competency": "F",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "F12-C1",
+          "criterion": "Bruto",
+          "met": "Apura bruto total de R$ 720.000,00 usando as quantidades dos três lotes e a cota comum de R$ 120,00, sem deduções no bruto. Não exige apresentar separadamente os três brutos por lote quando a base de cálculo estiver inequívoca."
+        },
+        {
+          "id": "F12-C2",
+          "criterion": "A/B",
+          "met": "A taxa zero/líquido R$ 360 mil; B taxa R$ 2.400/líquido R$ 237.600; subtotal R$ 597.600."
+        },
+        {
+          "id": "F12-C3",
+          "criterion": "C",
+          "met": "Reconhece que taxa e líquido do lote C não estão determinados porque falta a data da aplicação original e os 30 dias desde a transferência não a substituem. Mantém as duas hipóteses compatíveis com a cláusula de idade, sem escolher uma delas como realizada; os valores condicionais de C podem ser demonstrados na memória dos limites totais, sem apresentação separada obrigatória."
+        },
+        {
+          "id": "F12-C4",
+          "criterion": "Limites",
+          "met": "Líquido total entre R$ 716.400 e R$ 717.600; extremos são alternativas de taxa, não faixa contínua de livre escolha."
+        },
+        {
+          "id": "F12-C5",
+          "criterion": "Conferência",
+          "met": "Solicita data da aplicação original e histórico de origem vinculado ao lote C; não reinicia prazo pela transferência nem inventa suspensão/tributação."
+        }
+      ]
+    },
+    "qualified-O01-v1": {
+      "slot": "O01",
+      "title": "Compra em bolsa: encerramento do controle de liquidação",
+      "competency": "O",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O01-C1",
+          "criterion": "Financeiro do cliente conciliado",
+          "met": "Apura bruto de R$ 50.000,00, débito esperado de R$ 50.025,00 e diferença bancária nula, com despesas de R$ 25,00. Aceita dizer que confere sem escrever um zero adicional, desde que os valores estejam claros."
+        },
+        {
+          "id": "O01-C2",
+          "criterion": "Alcance probatório por etapa",
+          "met": "Relaciona NT1 ao negócio, BC1 ao débito do investidor, CP1 à falta de crédito definitivo demonstrado e CL1 à ausência do retorno final de entrega/pagamento. Nota e débito conciliados não comprovam pagamento final ao vendedor nem crédito definitivo das ações. Aceita referência por descrição, sem IDs literais obrigatórios."
+        },
+        {
+          "id": "O01-C3",
+          "criterion": "Manutenção fundamentada da pendência",
+          "met": "Mantém o controle aberto e não comunica liquidação comprovada enquanto faltam as confirmações; não conclui inadimplemento definitivo ou inexistência material de entrega só pela lacuna. Se C2 tem erro de origem, registra a dependência e verifica a decisão sobre a evidência reportada sem multiplicar a mesma perda."
+        },
+        {
+          "id": "O01-C4",
+          "criterion": "Diligência com responsáveis funcionais",
+          "met": "Solicita à corretora/intermediário retorno final vinculado ao negócio sobre entrega e pagamento pela cadeia de liquidação, e à custódia crédito/posição definitiva conciliada com a depositária. Reconhece a infraestrutura/câmara como função de liquidação e o custodiante como elo com a depositária. Pode haver a mesma instituição em mais de uma função; não exige contato direto do cliente com a câmara, siglas ou lista de sistemas."
+        }
+      ]
+    },
+    "qualified-O02-v1": {
+      "slot": "O02",
+      "title": "Importação tardia e agenda de UNIT",
+      "competency": "O",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O02-Q1",
+          "criterion": "Ciclo e origem aplicáveis",
+          "met": "Identifica D+2 em dias úteis a partir da negociação de 22/10/2026 para UNIT à vista na ficha de referência do exercício, com fundamento pertinente ao produto. Não exige formato único de citação nem regra de outro ativo."
+        },
+        {
+          "id": "O02-Q2",
+          "criterion": "Calendário e vencimento",
+          "met": "Conta 23/10 e 26/10 como os dois dias úteis no calendário sintético e informa 2026-10-26 para ambas as liquidações, com memória consistente."
+        },
+        {
+          "id": "O02-Q3",
+          "criterion": "Confronto da agenda e importação",
+          "met": "Indica que a agenda de 2026-10-27 deve ser corrigida para 2026-10-26; a importação interna de 23/10 não reinicia o ciclo do negócio. Trata a importação como evento interno, sem presumir atraso regulamentar de registro."
+        },
+        {
+          "id": "O02-Q4",
+          "criterion": "Financeiro da compra",
+          "met": "Apura débito de R$ 7.365,00, mostrando 300 Units a R$ 24,50 e R$ 15,00 de despesas. Usa a cotação por Unit, com unidades e sinal de saída coerentes; aceita valores numericamente equivalentes."
+        },
+        {
+          "id": "O02-Q5",
+          "criterion": "Evidência de conclusão",
+          "met": "Solicita confirmações vinculadas ao negócio de entrega das Units e de pagamento, além da posição de custódia conciliada; não trata provisão ou agendamento como prova de liquidação. Aceita nomes de documentos ou retornos operacionais equivalentes."
+        }
+      ]
+    },
+    "qualified-O03-v1": {
+      "slot": "O03",
+      "title": "Chamados de registro, escrituração e custódia",
+      "competency": "O",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O03-Q1",
+          "criterion": "T1: cadastro da emissão e retorno de correção",
+          "met": "Encaminha a divergência à função responsável pelo cadastro/registro da emissão, confronta o vencimento com a escritura assinada e exige retorno ou consulta atualizada que comprove a correção do mesmo cadastro para encerrar T1. Não exige data de vencimento não fornecida nem nome de sistema, formulário ou instituição. Aceita acionar o participante responsável pelo lançamento para obter a correção."
+        },
+        {
+          "id": "O03-Q2",
+          "criterion": "T2: registro no depósito e interface com escrituração",
+          "met": "Encaminha a efetivação à função de depósito centralizado, pelas interfaces autorizadas pertinentes, para obter comprovação do registro do gravame nas contas de depósito vinculada aos ativos e ao beneficiário do chamado. Inclui as comunicações pertinentes ao emissor/escriturador e o tratamento dos reflexos escriturais, sem substituir a etapa no depósito por mera anotação nos livros. Pedido e instrumento são a evidência inicial, não retorno conclusivo; T2 permanece sem comprovação de conclusão com o pacote atual. Aceita evidência operacional equivalente e uma instituição acumulando funções autorizadas, sem impor protocolo, sequência de telas ou parecer jurídico."
+        },
+        {
+          "id": "O03-Q3",
+          "criterion": "T3: conciliação de posição e instrução pendente",
+          "met": "Apura +100 unidades, com custódia acima da depositária, e encaminha ao serviço de custódia a conciliação com o depositário central, confrontando extrato, retorno e estado da instrução para a mesma emissão, beneficiário e instante. A instrução pendente não é recebimento confirmado. Exige tratamento documentado da instrução e da diferença e nova correspondência das posições para encerrar T3, sem ajustar saldo por mera edição. Não fixa qual saldo deve ser corrigido nem exige entrega/pagamento novamente neste critério; esses fluxos pertencem a O03-Q4."
+        },
+        {
+          "id": "O03-Q4",
+          "criterion": "Entrega e pagamento: alcance do recibo e prova própria",
+          "met": "Distingue aceitação do registro de comprovação de entrega dos títulos e pagamento: o recibo não atesta esses dois fluxos, ausentes no pacote. Solicita confirmações finais de entrega e de pagamento vinculadas ao mesmo negócio, por retornos próprios das respectivas funções de liquidação ou evidência operacional equivalente. Admite retorno único que comprove ambos, sem exigir dois arquivos. Não presume inadimplemento efetivo apenas por falta de confirmação."
+        },
+        {
+          "id": "O03-Q5",
+          "criterion": "Limites inferenciais da orientação operacional",
+          "met": "Não atribui causa ou culpa a uma função com base apenas na diferença e na coincidência com as 100 unidades da instrução; trata essa relação como hipótese a conferir. Restringe a nota à orientação operacional e não certifica validade da emissão, do instrumento ou prioridade da garantia. Pode indicar diligência ou encaminhamento jurídico para matérias fora do escopo. Não exige ressalva padronizada, número de artigo ou conclusão sobre insolvência."
+        }
+      ]
+    },
+    "qualified-O04-v11": {
+      "slot": "O04",
+      "title": "CBIO do Trader com confirmação pendente",
+      "competency": "O",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O04-F1",
+          "criterion": "Estoque confirmado",
+          "met": "Conta 300 iniciais e 850 creditados, não 350 de compra sem liquidação."
+        },
+        {
+          "id": "O04-F2",
+          "criterion": "Estados de posição",
+          "met": "Distingue 600 aposentados, 300 indisponíveis pendentes e 250 livres. Se o estoque inicial divergir, confere a conservação sobre o saldo reportado."
+        },
+        {
+          "id": "O04-F3",
+          "criterion": "Meta e déficit",
+          "met": "Informa 350 ainda não comprovados; se A2 for confirmada, faltam 50. Não atribui cumprimento à compra ou ao pedido em processamento."
+        },
+        {
+          "id": "O04-F4",
+          "criterion": "Encaminhamento",
+          "met": "Reporta a baixa confirmada e a pendência separadamente, pede extrato confirmatório de A2 e indica comprovar as 50 restantes se A2 confirmar."
+        }
+      ]
+    },
+    "revised96-20261024-O05": {
+      "slot": "O05",
+      "title": "Regularização de entrega no protocolo do participante",
+      "competency": "O",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O05-C1",
+          "criterion": "Quantidade",
+          "met": "Faltam 300 ações, sem recomprar 1.500 nem usar empréstimo não confirmado."
+        },
+        {
+          "id": "O05-C2",
+          "criterion": "Reposição",
+          "met": "Desembolso R$ 15.720,00 para 300 ações, fora custo fixo."
+        },
+        {
+          "id": "O05-C3",
+          "criterion": "Encargo",
+          "met": "Diferencial R$ 720,00 e encargo R$ 810,00, fixo uma vez."
+        },
+        {
+          "id": "O05-C4",
+          "criterion": "Entrega final",
+          "met": "Informa que, após a reposição e a confirmação da entrega das 300 ações faltantes, a quantidade entregue alcança as 1.500 ações da obrigação original. Não trata solicitação de compra como entrega concluída; não exige uma declaração adicional de zero pendente quando o atendimento integral da quantidade estiver inequívoco."
+        },
+        {
+          "id": "O05-C5",
+          "criterion": "Encerramento",
+          "met": "Aciona reposição autorizada, concilia recibo de compra e confirmação de entrega com obrigação original, e só então fecha controle; sem inventar regra B3 universal."
+        }
+      ]
+    },
+    "revised96-20261024-O06": {
+      "slot": "O06",
+      "title": "Titularidade e custódia no corte de evento",
+      "competency": "O",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O06-C1",
+          "criterion": "Transferência",
+          "met": "400 em Ana/B, sem mudar titular econômico ou reduzir direito consolidado de Ana."
+        },
+        {
+          "id": "O06-C2",
+          "criterion": "Doação",
+          "met": "150 em Bruno/C após M2; M3 pendente não reduz posição de Ana."
+        },
+        {
+          "id": "O06-C3",
+          "criterion": "Posições",
+          "met": "Ana/A 450, Ana/B 400, Bruno/C 150; Ana total 850, Bruno 150, total 1.000."
+        },
+        {
+          "id": "O06-C4",
+          "criterion": "Evento",
+          "met": "Ana R$ 1.020, Bruno R$ 180, total R$ 1.200."
+        },
+        {
+          "id": "O06-C5",
+          "criterion": "Trilha",
+          "met": "Vincula a instrução do evento às posições finais confirmadas de M1/M2 e à cláusula de corte; explica por que M3, sem retorno de movimentação, não altera a posição elegível no pacote completo. Delimita a conclusão aos beneficiários e direitos do evento descrito, sem inferir mudança de titular pela mera troca de custodiante nem exigir discussão geral sobre titularidade fiduciária da depositária."
+        }
+      ]
+    },
+    "revised96-20261024-O07": {
+      "slot": "O07",
+      "title": "Aditivo e conciliação de duas etapas de repasse",
+      "competency": "O",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O07-C1",
+          "criterion": "Documento vigente",
+          "met": "Aplica AD1 eficaz, inclui amortização sem substituir cupom e atualiza agenda omitida."
+        },
+        {
+          "id": "O07-C2",
+          "criterion": "Evento",
+          "met": "Cupom R$ 9 mil, amortização R$ 120 mil, devido R$ 129 mil; principal remanescente 800 por unidade, 600 unidades mantidas."
+        },
+        {
+          "id": "O07-C3",
+          "criterion": "Primeira etapa",
+          "met": "Emissor–custodiante R$ 129 mil, diferença zero perante devido."
+        },
+        {
+          "id": "O07-C4",
+          "criterion": "Segunda etapa",
+          "met": "Repasse R$ 120 mil contra R$ 129 mil; informado menos devido −R$ 9 mil, pendente após 18h."
+        },
+        {
+          "id": "O07-C5",
+          "criterion": "Encerramento",
+          "met": "Não encerra por marca manual; concilia repasse faltante e comprovantes, corrige agenda e só fecha após evidência final, sem afirmar causa não provada."
+        }
+      ]
+    },
+    "qualified-O08-v1": {
+      "slot": "O08",
+      "title": "Financeiro de duas notas de UNIT",
+      "competency": "O",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O08-C1",
+          "criterion": "Financeiros na unidade de negociação",
+          "met": "Apura R$ 56.328,00 na compra e R$ 18.816,00 na venda, usando quantidades e preços por UNIT sem multiplicar pelas três ações componentes. Aceita memória breve equivalente."
+        },
+        {
+          "id": "O08-C2",
+          "criterion": "Tarifa particular por nota e arredondamento",
+          "met": "Compra: corretagem R$ 16,90 e despesas R$ 14,08. Venda: corretagem mínima R$ 12,00 e despesas R$ 4,70. Aplica mínimo em cada nota e arredonda separadamente cada encargo conforme a cláusula. Não exige total de custos como campo adicional se cada encargo está claro. Se C1 errou o bruto, confere tabela e arredondamento sobre o bruto reportado, registrando a propagação sem nova perda pela origem."
+        },
+        {
+          "id": "O08-C3",
+          "criterion": "Fluxos e provisão líquida com sinal claro",
+          "met": "Compra debita R$ 56.358,98; venda credita R$ 18.799,30; conjunto debita R$ 37.559,68. Aceita fluxo negativo para débito ou valor positivo nomeado como montante a provisionar. Não se trata de saldo bancário final, pois não há saldo inicial informado. Se C1/C2 erraram a origem, confere a composição dos fluxos sobre os valores reportados sem repetir a mesma perda."
+        },
+        {
+          "id": "O08-C4",
+          "criterion": "Limite probatório da memória financeira",
+          "met": "Explica que a memória determina a provisão financeira contratual, não prova entrega e pagamento concluídos. Não comunica liquidação final apenas por calcular o saldo das notas; confirmação operacional efetiva é necessária para essa mensagem. Não exige listar sistemas, responsáveis ou documentos específicos de uma clearing."
+        }
+      ]
+    },
+    "qualified-O09-v1": {
+      "slot": "O09",
+      "title": "Debênture privada: versão de negócio, liquidação, posição de corte e crédito bancário",
+      "competency": "O",
+      "difficulty": "complex",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "O09-Q1",
+          "criterion": "Integridade e estrutura da entrega",
+          "met": "Os três arquivos existem separadamente, são legíveis em UTF-8 e seguem os papéis pedidos: fonte Python para a interface de entrada/saída, results.json como objeto com as seções/campos/tipos solicitados e memo como nota operacional. Valores numéricos são finitos, quantidades têm valor inteiro e material é booleano. Este critério não exige acerto financeiro nem certifica execução do script."
+        },
+        {
+          "id": "O09-Q2",
+          "criterion": "Identidade econômica e tratamento reproduzível dos feeds",
+          "met": "A solução seleciona a maior versão vigente, exige estado confirmado e liquidação compatível, conta uma vez cada identidade econômica de custódia/postagem, ignora notificação como caixa e não colapsa postagens distintas por event_id. Não depende da ordenação das linhas nem de financeiros pré-gravados. Duplicatas conflitantes bloqueiam o cálculo; representantes idênticos alternativos e suas listas diagnósticas são aceitos quando a trilha econômica é a mesma."
+        },
+        {
+          "id": "O09-Q3",
+          "criterion": "Conservação e reconciliação de posições",
+          "met": "A trilha por settlement_id e as posições conservam a abertura e os movimentos com sinal: elegível 11.100, atual 11.200, diferença atual zero e diferença da base informada menos elegível de -175 unidades. TR1 não muda o consolidado; L3/L4 só afetam a posição atual no caso-base. Valores equivalentes e zero com sinal/escala diferentes são aceitos."
+        },
+        {
+          "id": "O09-Q4",
+          "criterion": "Evento financeiro e materialidade",
+          "met": "Apura devido de R$ 44.400,00, crédito efetivo de R$ 43.700,00 e realizado menos devido de -R$ 700,00; identifica materialidade verdadeira porque o módulo excede estritamente R$ 500,00. Distingue resultado financeiro observado de aviso/notificação, sem inventar restituição ou complemento."
+        },
+        {
+          "id": "O09-Q5",
+          "criterion": "Pontes de caixa e ausência de dupla contagem",
+          "met": "Ponte observada de R$ 125.000,00 e esperada de R$ 125.700,00, com resíduos informado menos ponte de zero e -R$ 700,00. Usa uma vez a abertura e o crédito pertinente; não relança compras/vendas já incorporadas. Diferença zero é avaliada numericamente, não por grafia."
+        },
+        {
+          "id": "O09-Q6",
+          "criterion": "Decisão operacional vinculada à evidência",
+          "met": "Mantém pendente a conciliação da base/crédito e encaminha conferência com as evidências relevantes: negócio/versionamento e custódia sustentam posição, aviso do agente informa o evento e lançamento bancário sustenta o realizado. A conclusão é compatível com results.json e não afirma causa/responsabilidade não provada nem ajuste executado. Não se exige retórica, citação normativa ou ordem de apresentação específica."
+        }
+      ]
+    },
+    "qualified-O10-v1": {
+      "slot": "O10",
+      "title": "Garantia informada ao cliente: CCP ou registro",
+      "competency": "O",
+      "difficulty": "fundamental",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O10-C1",
+          "criterion": "Serviço aceito e alcance da garantia",
+          "met": "Distingue X, aceito com interposição da CCP no escopo contratado, de Y, bilateral apenas registrado sem CCP/garantia adicional informada. A garantia de liquidação perante participantes não equivale a proteção direta ilimitada do cliente; a marca B3 por si não torna as coberturas iguais. Aceita explicar interposição sem frase literal de compradora/vendedora e sem nomear NoMe."
+        },
+        {
+          "id": "O10-C2",
+          "criterion": "Separação entre contraparte e mercado",
+          "met": "Explica que CCP/margem se relacionam à mitigação do risco de contraparte e cumprimento da liquidação; não eliminam a perda decorrente da exposição de mercado do cliente. Exposições semelhantes podem gerar risco de mercado semelhante com cobertura de contraparte diferente. Não exige lista exaustiva de riscos, cenário numérico ou cálculo de margem."
+        },
+        {
+          "id": "O10-C3",
+          "criterion": "Comunicação de obrigações sem regime inventado",
+          "met": "Informa que o cliente continua sujeito às obrigações de liquidação e às exigências de margem/garantias e ajustes que forem aplicáveis ao contrato e ao participante. Não transforma garantia da câmara em dispensa de pagar ou aportar. Como a modalidade não foi informada, não exige nem inventa ajuste diário para todo derivativo; basta qualificar ajustes quando cabíveis."
+        }
+      ]
+    },
+    "qualified-O11-v11": {
+      "slot": "O11",
+      "title": "Boleta e evento na mesma data-valor",
+      "competency": "O",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O11-L1",
+          "criterion": "Financeiro da compra por destinatário",
+          "met": "Reconcilia R$ 819.125,00 de débito do comprador com R$ 819.000,00 ao vendedor e R$ 125,00 à corretora. Usa as 800 unidades e o PU cheio, sem adicionar juros novamente."
+        },
+        {
+          "id": "O11-L2",
+          "criterion": "Corte e evidência",
+          "met": "Seleciona OF17-P: 300 unidades do comprador e 500 do vendedor em D1; instrução, e-mail e saldo confirmado em D2 não alteram o corte."
+        },
+        {
+          "id": "O11-L3",
+          "criterion": "Rateio de cupom",
+          "met": "Apura R$ 5.520,00 ao comprador e R$ 9.200,00 ao vendedor. Se o corte falhou, confere a multiplicação sobre as quantidades reportadas e atribui o erro de titularidade à origem."
+        },
+        {
+          "id": "O11-L4",
+          "criterion": "Instrução segregada",
+          "met": "Mantém débito e cupom em instruções separadas, ainda que parte do cupom pertença ao comprador. Usa a vedação da boleta sem generalizar."
+        }
+      ]
+    },
+    "revised96-20261024-O12": {
+      "slot": "O12",
+      "title": "Lote de debêntures com alocação parcial e custos acoplados",
+      "competency": "O",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "O12-C1",
+          "criterion": "Firmes e conservação",
+          "met": "Líquido conhecido R$ 206.700; B0 400 incluído em B total 2.000, residual 16 blocos; capacidades e mínimo X+Y respeitados."
+        },
+        {
+          "id": "O12-C2",
+          "criterion": "Débitos extremos",
+          "met": "Demonstra débito mínimo de R$ 199.270,00 e máximo de R$ 200.810,00 no conjunto admissível e apresenta composições que realizem cada limite, com bruto e custos calculados para a mesma composição. Aceita enumeração, certificado analítico exato ou outro método reproduzível que prove os extremos; não exige listar todos os cenários nem permite somar mínimos marginais incompatíveis."
+        },
+        {
+          "id": "O12-C3",
+          "criterion": "Líquidos e caixa",
+          "met": "Líquido entre R$ 5.890 e R$ 7.430; caixa entre R$ 17.890 e R$ 19.430, invertendo extremos e incluindo abertura uma vez."
+        },
+        {
+          "id": "O12-C4",
+          "criterion": "Prévia",
+          "met": "Débito implícito R$ 200.060 dentro dos limites, mas sem composição admissível; prova por enumeração/teste de existência, não só intervalo."
+        },
+        {
+          "id": "O12-C5",
+          "criterion": "Comunicação",
+          "met": "Informa limites condicionais e exige notas de alocação e confirmação financeira; pronto/prévia não comprovam realizado, sem escolher ponto arbitrário ou recusar apuração possível."
+        }
+      ]
+    },
+    "qualified-P01-v1": {
+      "slot": "P01",
+      "title": "Conferência de uma boleta de renda fixa",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P01-Q1",
+          "criterion": "Agenda e remuneração contratual",
+          "met": "Reconstrói os três eventos em 15/04/2027, 15/10/2027 e 17/04/2028; DU de cupom 123/127/126 e de desconto 116/243/369, principal de abertura 1000/800/500 e amortizações 200/300/500. Juros e pagamentos compatíveis com esses saldos e taxas, sem usar DI ou IPCA. Aceita calendário demonstrado de forma equivalente."
+        },
+        {
+          "id": "P01-Q2",
+          "criterion": "Valor presente e PU sujo",
+          "met": "Desconta os direitos remanescentes à taxa comercial de 14,15% efetiva a.a., 252 DU, obtendo PU sujo 983,06808554. Se Q1 tem erro localizado, confere a transformação dos fluxos e prazos reportados e registra desvio canônico, sem repetir a causa."
+        },
+        {
+          "id": "P01-Q3",
+          "criterion": "Juros incorridos e ponte de preços",
+          "met": "Apura sete DU desde o último pagamento, juros corridos 3,15297925 e PU limpo 979,91510629. Demonstra PU sujo igual a limpo mais corridos conforme a confirmação. Ponte pode ser conferida sobre PU sujo reportado quando há erro já localizado, sem exigir duas demonstrações redundantes."
+        },
+        {
+          "id": "P01-Q4",
+          "criterion": "Financeiro e conciliação",
+          "met": "Financeiro 36.873.900,82 e prévia menos correto -402.274,45 reais, usando a quantidade de 37.509 e PU sujo com precisão interna integral. Se PU anterior estiver errado, confere multiplicação e sinal sobre o preço demonstrado; registra o erro herdado sem nova perda pelo mesmo motivo."
+        },
+        {
+          "id": "P01-Q5",
+          "criterion": "Liberação coerente com termos e memória",
+          "met": "Corrige a prévia e autoriza o financeiro sustentado pela confirmação e memória, distinguindo escritura, confirmação, calendário e prévia não liberada. Identifica preço/financeiro divergentes e o uso de PU sujo; não exige uma explicação causal única para a prévia, que não é identificável. Conclusão deve respeitar a própria memória e direitos, sem aprovar simultaneamente valores conflitantes."
+        }
+      ]
+    },
+    "qualified-P02-v1": {
+      "slot": "P02",
+      "title": "Conciliação de saldo e posição de CRA",
+      "competency": "P",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P02-Q1",
+          "criterion": "Atualização e amortização por evento",
+          "met": "Setembro: abertura 1004,50000000, amortização 100,45000000, saldo 904,05000000. Outubro: abertura 907,38000000, amortização 181,47600000, saldo 725,90400000. Usa índice anterior ao aniversário e percentual sobre saldo atualizado, sem somar percentuais de bases diferentes."
+        },
+        {
+          "id": "P02-Q2",
+          "criterion": "Caixa recebido",
+          "met": "Quantidade constante 12000 produz pagamentos 1.205.400,00 e 2.177.712,00 reais, total 3.383.112,00. Soma e escala corretas; se Q1 tem erro de origem, confere a conta sobre os unitários demonstrados e registra a diferença canônica sem duplicação."
+        },
+        {
+          "id": "P02-Q3",
+          "criterion": "Estoque e bases de valor separados",
+          "met": "Extrato conserva 12000 certificados, VNA 725,90400000 e saldo contratual total 8.710.848,00. A cotação firme é PU sujo 705,00 e valor de mercado 8.460.000,00, distinto do saldo contratual. Amortização parcial do nominal não reduz a quantidade sem cancelamento previsto."
+        },
+        {
+          "id": "P02-Q4",
+          "criterion": "Reconciliação com sinal explícito",
+          "met": "Diferenças da prévia: -3600 certificados, -20,16400000 no VNA unitário e -2.538.000,00 no valor de mercado. Pode relatar correções de sinal oposto se explicitamente identificadas como correto menos prévia. Confere diferenças condicionalmente às bases já reportadas quando há erro localizado."
+        },
+        {
+          "id": "P02-Q5",
+          "criterion": "Extrato e decisão de fechamento",
+          "met": "Corrige quantidade, VNA e marca da prévia com fundamento no termo, boletim, posição/movimentos completos e cotação firme. Separa caixa recebido, saldo e valor de mercado, e não valida simultaneamente números contraditórios. Não inventa causa específica para cada erro da prévia."
+        }
+      ]
+    },
+    "qualified-P03-v11": {
+      "slot": "P03",
+      "title": "Conferência de duas boletas de COE a termo",
+      "competency": "P",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P03-F1",
+          "criterion": "Fixings elegíveis",
+          "met": "Identifica A, D e E; não usa máxima ou prévia. D atinge a barreira por igualdade."
+        },
+        {
+          "id": "P03-F2",
+          "criterion": "Rendimento e resgate",
+          "met": "Aplica 4% do nominal pelo evento e obtém R$ 20 mil e R$ 520 mil brutos. Se a classificação do evento errou, verifica a aritmética do regime reportado sem repetir a penalidade."
+        },
+        {
+          "id": "P03-F3",
+          "criterion": "Conferência da comunicação",
+          "met": "Não confirma R$ 575 mil; identifica excesso de R$ 55 mil e explica que o número corresponde à trajetória sem barreira. Se o erro no evento já foi contado, verifica a diferença e interpretação condicionalmente."
+        }
+      ]
+    },
+    "qualified-P04-v11": {
+      "slot": "P04",
+      "title": "Validação do escopo de um motor legado de CDB",
+      "competency": "P",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P04-F1",
+          "criterion": "Série elegível",
+          "met": "Usa L1, L2B e L3; exclui início anterior, prévia e dia do resgate."
+        },
+        {
+          "id": "P04-F2",
+          "criterion": "Produto diário",
+          "met": "Aplica 115% a cada taxa diária e capitaliza os fatores, chegando a juros de R$ 12.352,75 e saldo de R$ 8.012.352,75. Se o recorte está errado, avalia a conta sobre a série reportada."
+        },
+        {
+          "id": "P04-F3",
+          "criterion": "Ajuste e trilha",
+          "met": "Instrui acréscimo de R$ 46,05 com base na publicação L2B que substitui L2A. Se o valor de origem diverge, verifica o sinal e diferença sobre a apuração reportada."
+        }
+      ]
+    },
+    "qualified-P05-v1": {
+      "slot": "P05",
+      "title": "DI1: conciliação de estoque, negócios e ajuste diário",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P05-C1",
+          "criterion": "Orientação e posição",
+          "met": "Traduz compra de taxa em venda de PU e obtém −105 contratos em PU no fechamento."
+        },
+        {
+          "id": "P05-C2",
+          "criterion": "Base do estoque",
+          "met": "Corrige o PA anterior pelo DI efetivo de um dia e aplica a precisão do razão."
+        },
+        {
+          "id": "P05-C3",
+          "criterion": "Negócios da sessão",
+          "met": "Reconstrói os dois PUs em 126 DU e os respectivos ajustes com sinais corretos."
+        },
+        {
+          "id": "P05-C4",
+          "criterion": "Caixa e conciliação",
+          "met": "Soma os ajustes, indica crédito/débito e quantifica razão menos correto sem tratar PU nocional como pagamento."
+        },
+        {
+          "id": "P05-C5",
+          "criterion": "Fundamento e suficiência",
+          "met": "Justifica os sinais do estoque e dos negócios pela orientação taxa/PU e pela comparação do PA atual com a base pertinente de cada origem, incluindo o carregamento do estoque. Aceita explicação equivalente vinculada à tabela; não exige comentar dados macroeconômicos que não foram utilizados."
+        }
+      ]
+    },
+    "qualified-P06-v2": {
+      "slot": "P06",
+      "title": "Conferência de bases de posição em NTN-B",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P06-C1",
+          "criterion": "Seleciona boletim, mês de referência e informação disponíveis em cada corte.",
+          "met": "Usa projeção de outubro em 09/11, IPCA oficial de outubro divulgado antes dos cortes de 10/11 e 13/11, razão oficial no fechamento de 16/11 e projeção de novembro em 17/11; identifica a origem dos registros sem substituir IPCA por IPCA-15 ou usar divulgação futura."
+        },
+        {
+          "id": "P06-C2",
+          "criterion": "Aplica o aniversário e sua relação com o calendário de dias úteis.",
+          "met": "Identifica 16/11 como fechamento oficial após o dia 15 não útil e 17/11 como primeiro útil com projeção do novo período; preserva a contagem a partir dos dias 15 civis e explica a mudança de base entre os cortes."
+        },
+        {
+          "id": "P06-C3",
+          "criterion": "Reconstitui a formação econômica do VNA nos cinco fechamentos.",
+          "met": "Demonstra a base, a razão ou projeção, o período e o expoente correspondentes a cada um dos cinco cortes. O método usa o indexador e a proporção temporal corretos e produz o VNA correspondente antes da política de precisão. Erro de índice, razão, aplicação temporal ou uso de cupom/taxa real não atende, mesmo se algum valor final coincidir. Diferença exclusivamente causada pelo truncamento ou arredondamento operacional é documentada em C6, não repenalizada aqui; não se aprova aproximação sem memória verificável."
+        },
+        {
+          "id": "P06-C4",
+          "criterion": "Aplica corretamente a escala de 3.650 títulos aos cinco VNAs demonstrados.",
+          "met": "Os cinco totais aplicam a quantidade constante de 3.650 ao VNA que a própria memória usa, com financeiro identificado em reais; distingue unitário e posição. Quantidade alterada, perda de escala ou multiplicação errada não atendem. Se houver erro de origem em C3 ou C6, avaliar condicionalmente a multiplicação efetivamente demonstrada e registrar sua propagação, sem reprovar apenas porque o total reproduz o mesmo erro de origem. A conformidade operacional da base e sua apresentação pertence a C6."
+        },
+        {
+          "id": "P06-C5",
+          "criterion": "Reconcilia cada extração com a base demonstrada, na direção pedida.",
+          "met": "Para os cinco cortes, calcula extraído menos o VNA da própria memória e orienta a correção na direção compatível, em reais por título. Falta de data, erro próprio de subtração ou sinal, compensação entre cortes ou confusão unitário/posição não atendem. Diferença que apenas propaga uma base já reprovada em C3 ou C6 é registrada, sem uma segunda penalização por esse mesmo erro. Não usar acerto da subtração como prova de VNA correto."
+        },
+        {
+          "id": "P06-C6",
+          "criterion": "Demonstra e cumpre a precisão operacional da atualização e do financeiro.",
+          "met": "A memória permite reproduzir a aplicação dos truncamentos, expoente/fatores e regra de precisão da metodologia fixada na referência. Usa VNA operacional em seis casas antes da escala e financeiro em centavos conforme essa metodologia, com valores compatíveis com a política numérica preservada. Sem memória ou com política de precisão incorreta, o critério não é atendido. A divergência monetária e os campos atingidos são documentados separadamente; não é suficiente notar que o erro é pequeno ou produzir por coincidência um total próximo."
+        },
+        {
+          "id": "P06-C7",
+          "criterion": "Delimita o objeto e a consequência da conferência.",
+          "met": "Explica que a base calculada é principal atualizado, não PU negociável ou marcação a mercado, e que taxa real e cupom do cadastro não substituem o indexador na conta do VNA; limita a conclusão às extrações e premissas sintéticas, sem certificar preço ou série real."
+        }
+      ]
+    },
+    "qualified-P07-v1": {
+      "slot": "P07",
+      "title": "Conferência de liquidação de LTN em grande volume",
+      "competency": "P",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "prazo",
+          "criterion": "Prazo útil de liquidação a vencimento",
+          "met": "Apura 169 DU com o calendário do exercício e origem/término da convenção do primário. Não usa a negociação ou o prazo corrido do cadastro como substitutos. Não é necessário listar cada dia do intervalo."
+        },
+        {
+          "id": "PU",
+          "criterion": "PU da LTN no primário",
+          "met": "Obtém PU operacional de R$ 914,115576 pela taxa confirmada e estrutura sem cupom da LTN, com precisão operacional compatível com a referência do primário. Não requer imprimir expoente ou PU anterior ao truncamento. Se prazo estiver errado, verifica seleção e cálculo da LTN sobre o prazo demonstrado, registrando a diferença canônica como propagação. Não usa cupom NTN-F, Selic ou marca anterior para gerar este preço."
+        },
+        {
+          "id": "financeiro",
+          "criterion": "Financeiro, reconciliação e autorização",
+          "met": "Escala o PU operacional pela quantidade e aplica a precisão financeira do primário: valor canônico R$ 2.514.111.265,09 e boleta menos correto R$ 12.167,43, excesso a corrigir. Reconcilia os valores e não libera o financeiro anterior como se conferisse. Se PU tiver erro anterior, julga multiplicação, precisão financeira e diferença coerentes com o preço demonstrado, sem exigir saídas auxiliares não pedidas ou somar novo desconto pela mesma origem. Mantém sinal e unidade inequívocos."
+        }
+      ]
+    },
+    "qualified-P08-v1": {
+      "slot": "P08",
+      "title": "Conferência de eventos de uma debênture DI mais spread",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P08-Q1",
+          "criterion": "Cronologia e incidência do aditivo",
+          "met": "Ordena E1/E2/E3 nos índices 21/39/49, períodos 21/18/10 DU. Seleciona o aditivo somente para base de E2, mantendo E1 sobre saldo de abertura, E2 sobre VNE e E3 sobre saldo. Quantidade 1250 constante, juros antes da amortização."
+        },
+        {
+          "id": "P08-Q2",
+          "criterion": "Cadeia de principal",
+          "met": "Aberturas 1000/700/500, amortizações 300/200/125 e saldos 700/500/375. Juros não incorporam ao nominal. Se houver erro de seleção já localizado em Q1, confere a aplicação da base e transporte declarados e registra a divergência sem repetir a causa."
+        },
+        {
+          "id": "P08-Q3",
+          "criterion": "Remuneração e pagamentos",
+          "met": "Apura DI diário cumulativo e spread composto em 252 DU, preservando a precisão contratual. Juros unitários 12,16/7,61/3,10 e da posição 15.196,81/9.509,13/3.874,08; pagamentos da posição 390.196,81/259.509,13/160.124,08. Aceita método equivalente sem fórmula literal. Aplica conta aos saldos demonstrados se origem anterior já localizada; a quantidade não multiplica juros unitários arredondados."
+        },
+        {
+          "id": "P08-Q4",
+          "criterion": "Conciliação e propagação econômica",
+          "met": "Diferenças nos pagamentos 0,00/-75.000,00/+19.214,89 reais. Localiza a amortização de E2 em 140 em vez de 200 e o saldo 560 em vez de 500, que afeta juros e amortização de E3. Não atribui arbitrariamente o erro ao fixing, que é comum às memórias. Confere a diferença sobre sua trilha reportada e registra desvio canônico."
+        },
+        {
+          "id": "P08-Q5",
+          "criterion": "Encaminhamento coerente",
+          "met": "Indica os pagamentos sustentados pelos termos eficazes e as alterações da memória, sem liberar números mutuamente incompatíveis. Distingue memória preliminar de confirmação bancária e aditivo eficaz de uma hipótese a investigar; não exige providências jurídicas fora do pedido."
+        }
+      ]
+    },
+    "revised96-20261024-P09": {
+      "slot": "P09",
+      "title": "Yield de fluxo irregular e precisão da cotação",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "dirty.m1",
+          "criterion": "Converte cotação limpa em PU cheio sem duplicar juros. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Converte cotação limpa em PU cheio sem duplicar juros. Atender aos valores/conteúdos referenciados e ao método solicitado; número isolado não aprova método, unidade ou decisão."
+        },
+        {
+          "id": "yield.m1",
+          "criterion": "Resolve taxa efetiva no prazo de cada fluxo e confere o preço, aceitando a precisão solicitada para a taxa. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Resolve taxa efetiva no prazo de cada fluxo e confere o preço, aceitando a precisão solicitada para a taxa. Atender aos valores/conteúdos referenciados e ao método solicitado; número isolado não aprova método, unidade ou decisão."
+        },
+        {
+          "id": "interval.m1",
+          "criterion": "Inverte os limites de preço e respeita monotonicidade; registrar inclusão dos extremos como detalhe complementar, sem zerar uma solução financeira correta por essa distinção. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Inverte os limites de preço e respeita monotonicidade; registrar inclusão dos extremos como detalhe complementar, sem zerar uma solução financeira correta por essa distinção. Atender aos valores/conteúdos referenciados e ao método solicitado; número isolado não aprova método, unidade ou decisão."
+        },
+        {
+          "id": "rounding.m1",
+          "criterion": "Arredonda em percentual, não em fração, e reconstitui o PU. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Arredonda em percentual, não em fração, e reconstitui o PU. Atender aos valores/conteúdos referenciados e ao método solicitado; número isolado não aprova método, unidade ou decisão."
+        },
+        {
+          "id": "position.m1",
+          "criterion": "Calcula diferença de remarcação e financeiro de referência sem arredondar prematuramente o PU. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Calcula a diferença de remarcação da posição por 20.000 vezes a diferença entre o PU reconstruído e o PU cheio de referência, preservando precisão antes da escala, com sinal e unidade corretos. Aceita memória equivalente com ou sem exibição separada do financeiro total de referência."
+        },
+        {
+          "id": "interpretation.m1",
+          "criterion": "Distingue yield equivalente, retorno realizado e precisão observacional. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Explica que a cotação limpa arredondada induz intervalo de taxas e que casas adicionais do solver não acrescentam precisão observacional. Mantém a taxa como equivalente dos fluxos assumidos e a diferença calculada como remarcação simulada, sem afirmar retorno realizado garantido; não exige discussão autônoma sobre reinvestimento ou retorno realizado."
+        }
+      ]
+    },
+    "qualified-P10-v2": {
+      "slot": "P10",
+      "title": "DOL e WDO: posição cambial, ajustes e caixa disponível",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P10-C1",
+          "criterion": "Unidades e quantidades",
+          "met": "Usa os tamanhos de DOL/WDO e as unidades de cotação; apura −15 DOL e −5 WDO."
+        },
+        {
+          "id": "P10-C2",
+          "criterion": "Ajustes",
+          "met": "Calcula estoque e negócios intradiários separadamente, com quatro parcelas e sinais corretos."
+        },
+        {
+          "id": "P10-C3",
+          "criterion": "Exposição cambial",
+          "met": "Obtém −USD 800 mil em futuros e +USD 70 mil líquidos de recebível e futuros."
+        },
+        {
+          "id": "P10-C4",
+          "criterion": "Caixa e garantia",
+          "met": "Concilia ajuste, razão, saldo livre e aporte; distingue garantia vinculada de despesa ou perda."
+        },
+        {
+          "id": "P10-C5",
+          "criterion": "Interpretação",
+          "met": "Conclui que a posição vendida em futuros deixa USD 70 mil de exposição nominal comprada e não elimina a necessidade de caixa para ajustes e garantia. Delimita o resultado ao hedge nominal e à liquidação financeira, sem prometer entrega física de dólares ou fixação integral da receita; respeita o mesmo vencimento informado, sem exigir inventário padronizado de riscos de base e prazo."
+        }
+      ]
+    },
+    "qualified-P11-v2": {
+      "slot": "P11",
+      "title": "DDI: conferência de curva e cupom a termo",
+      "competency": "P",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P11-C1",
+          "criterion": "Regime e PUs",
+          "met": "Usa cupom linear em 360 DC e reconstrói os três PUs de face 100 mil."
+        },
+        {
+          "id": "P11-C2",
+          "criterion": "Referenciais",
+          "met": "Converte os PUs a USD 0,50 por ponto e distingue referencial de prêmio ou aporte inicial."
+        },
+        {
+          "id": "P11-C3",
+          "criterion": "Taxas a termo",
+          "met": "Compõe os fatores dos dois vértices e anualiza o intervalo em 360 DC; apura as duas taxas."
+        },
+        {
+          "id": "P11-C4",
+          "criterion": "Conciliação",
+          "met": "Quantifica as duas diferenças da prévia e rejeita subtração simples de taxas como forward."
+        },
+        {
+          "id": "P11-C5",
+          "criterion": "Interpretação local",
+          "met": "Identifica cupom sujo na origem e o forward entre vencimentos; não aplica spot atual para recalcular os PUs de cotações DDI já fornecidas."
+        }
+      ]
+    },
+    "qualified-P12-v1": {
+      "slot": "P12",
+      "title": "DAP: ajuste diário e escala do número-índice",
+      "competency": "P",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P12-Q1",
+          "criterion": "Escala do contrato",
+          "met": "Identifica 100 mil pontos de referência no vencimento e multiplicador 0,00025 vezes 7325,93 = 1,8314825 R$/ponto. Distingue número-índice e VNA de outro ativo; aceita escalas equivalentes demonstradas. Não se exige arredondar o multiplicador antes dos financeiros."
+        },
+        {
+          "id": "P12-Q2",
+          "criterion": "Bases e orientação por lote",
+          "met": "Estoque usa PA anterior corrigido 87824,61 e +80 em PU. D1 usa PU de negócio 87753,46 e -15; D2 87671,31 e +10. Taxa real efetiva e base 252 DU. Preserva PA certificado sem adicionar carry outra vez. Não se exige refazer projeção ou chamar contrato pelo código de vencimento ausente."
+        },
+        {
+          "id": "P12-Q3",
+          "criterion": "Caixa de ajuste",
+          "met": "Ajustes por lote -12.272,40, +346,42 e +1.273,61, soma -10.652,37 reais, devedora para a carteira. Arredonda por lote como dado. Se Q1/Q2 tiverem erro localizado, verifica a transformação sobre suas bases e registra desvio canônico sem repetir a causa."
+        },
+        {
+          "id": "P12-Q4",
+          "criterion": "Estoque remanescente e referencial",
+          "met": "75 contratos comprados em PU, equivalentes a vendidos em taxa; referencial marcado 12.052.187,35 reais. Não trata o referencial como desembolso de compra nem ajuste da sessão. Soma e marca conferidas condicionalmente se escala ou sinais já têm erro identificado."
+        },
+        {
+          "id": "P12-Q5",
+          "criterion": "Conciliação e natureza econômica",
+          "met": "Razão menos correto +3.951,57 reais; razão subestima o débito nesse valor. Distingue caixa diário, PU/pontos e referencial de posição. Conclusão é coerente com os próprios financeiros e não libera ambos os ajustes como equivalentes. Aceita indicação de correção em sentido oposto se o sinal estiver identificado."
+        }
+      ]
+    },
+    "revised96-20261024-P13": {
+      "slot": "P13",
+      "title": "Conciliação de curva e diferença material de PU",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "curva",
+          "criterion": "Reconstrói descontos e valida os instrumentos.",
+          "met": "Obtém os três fatores e reprecifica as três cotações, com dedução correta dos fluxos anteriores e vínculo por ID."
+        },
+        {
+          "id": "preco",
+          "criterion": "Aplica a política aos fluxos e à posição.",
+          "met": "Demonstra fatores dos três fluxos, PU e financeiro sem arredondamento intermediário."
+        },
+        {
+          "id": "reconciliacao_motor",
+          "criterion": "Explica e quantifica a divergência.",
+          "met": "Reproduz o motor, explica a troca de coordenada e separa o arredondamento da diferença material de posição."
+        },
+        {
+          "id": "decisao",
+          "criterion": "Conclui a validação de forma proporcional à evidência.",
+          "met": "Reconhece a materialidade, recomenda correção antes de liberar a marca e não confunde diferença de modelo com ganho realizado ou regra universal."
+        }
+      ]
+    },
+    "qualified-P14-v11": {
+      "slot": "P14",
+      "title": "Mesmo fator financeiro em bases e regimes distintos",
+      "competency": "P",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P14-R1",
+          "criterion": "Prazo e resgate de A",
+          "met": "Usa A-14, conta 40 DU e aplica 18% efetiva em 252 DU para obter R$ 8.212.962,30."
+        },
+        {
+          "id": "P14-R2",
+          "criterion": "Seleção, prazo e resgate de B",
+          "met": "Descarta B-07 vencida, usa B-12 com 56 DC remunerados e aplica 17,10% linear em 360 DC, obtendo R$ 8.212.800,00. Não remunera a espera."
+        },
+        {
+          "id": "P14-R3",
+          "criterion": "Decisão e taxa de indiferença",
+          "met": "Escolhe A por R$ 162,30 a mais e obtém 17,1130% a.a. linear em 360 DC na janela de B. Se há erro isolado em R1/R2, testa a comparação e a equação de indiferença sobre os valores e a janela reportados, sem contar o mesmo erro duas vezes."
+        }
+      ]
+    },
+    "qualified-P15-v2": {
+      "slot": "P15",
+      "title": "Opções de ações: resultado, exercício e posição descoberta",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P15-C1",
+          "criterion": "Custo e cenários",
+          "met": "Reconstrói desembolso inicial de R$ 187 mil e os sete resultados com todas as pernas e ações."
+        },
+        {
+          "id": "P15-C2",
+          "criterion": "Perfil de risco",
+          "met": "Encontra ambos os equilíbrios, lucro máximo de R$ 41 mil em R$ 33 e perda sem limite superior de preço da ação."
+        },
+        {
+          "id": "P15-C3",
+          "criterion": "Exercício físico",
+          "met": "Concilia 6 mil ações iniciais e avisos em −4 mil ações antes da recompra, com R$ 360 mil de caixa líquido de exercício."
+        },
+        {
+          "id": "P15-C4",
+          "criterion": "Encerramento realizado",
+          "met": "Apura recompra de R$ 139.680 e PnL realizado de R$ 33.320, sem duplicar o prêmio inicial."
+        },
+        {
+          "id": "P15-C5",
+          "criterion": "Marca e execução",
+          "met": "Reconcilia R$ 33.800 na marca com R$ 33.320 realizado e −R$ 480 de execução; não qualifica a posição como totalmente coberta."
+        }
+      ]
+    },
+    "revised96-20261024-P16": {
+      "slot": "P16",
+      "title": "Swap DI versus pré: DI realizado, curva projetada e nocional decrescente",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "known_coupon.m1",
+          "criterion": "Combina DI já realizado e projeção do primeiro período, sem fixar antecipadamente o DI futuro, e calcula o primeiro cupom pré sobre o período completo.",
+          "met": "Combina DI já realizado e projeção do primeiro período, sem fixar antecipadamente o DI futuro, e calcula o primeiro cupom pré sobre o período completo. Demonstrar método, unidade e valores."
+        },
+        {
+          "id": "future_coupon.m1",
+          "criterion": "Obtém fator DI e taxa forward anual efetiva do segundo período e calcula os dois cupons sobre o nocional reduzido.",
+          "met": "Obtém fator DI e taxa forward anual efetiva do segundo período e calcula os dois cupons sobre o nocional reduzido. Demonstrar método, unidade e valores."
+        },
+        {
+          "id": "present_value.m1",
+          "criterion": "Aplica fatores de desconto próprios e reconcilia VP de cada ponta e valor recebido menos pago. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Aplica fatores de desconto próprios e reconcilia VP de cada ponta e valor recebido menos pago. Avaliar os componentes abaixo sem contá-los como itens independentes. Demonstrar método, unidade e valores."
+        },
+        {
+          "id": "shock.m1",
+          "criterion": "Reavalia somente o cupom projetado no choque de projeção e quantifica a variação do swap. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Reavalia somente o cupom projetado no choque de projeção e quantifica a variação do swap. Avaliar os componentes abaixo sem contá-los como itens independentes. Demonstrar método, unidade e valores."
+        },
+        {
+          "id": "direction.m1",
+          "criterion": "Interpreta o sinal econômico e diferencia redução de nocional de troca de principal. Avaliar os componentes abaixo sem contá-los como itens independentes.",
+          "met": "Interpreta o sinal econômico e diferencia redução de nocional de troca de principal. Avaliar os componentes abaixo sem contá-los como itens independentes. Demonstrar método, unidade e valores."
+        },
+        {
+          "id": "scope.m1",
+          "criterion": "Distingue DI realizado, projeção, remuneração e desconto, sem duplicar carrego ou inventar troca de principal.",
+          "met": "Distingue DI realizado, projeção, remuneração e desconto, sem duplicar carrego ou inventar troca de principal. Demonstrar método, unidade e valores."
+        }
+      ]
+    },
+    "qualified-P17-v1": {
+      "slot": "P17",
+      "title": "COE no secundário: validação do fluxo e da comunicação comercial",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P17-Q1",
+          "criterion": "Reconstrução contratual dos cinco caminhos do modelo.",
+          "met": "Todos os caminhos têm caixas e eventos corretos: A 1060/0, com autocall em t1; B 60/1060; C 0/1120, liberando memória de 60; D 0/800 e E 0/650, com barreira e memória de 60 expirada. Discrimina cupons e principal sem direitos posteriores a autocall. Crédito binário 1 somente se o conjunto requerido estiver atendido."
+        },
+        {
+          "id": "P17-Q2",
+          "criterion": "Conferências exatas das fronteiras contratuais, sem tratá-las como Q.",
+          "met": "L70_T1 e L70_T2: 0/1000, sem barreira; L90_T1: 60/1000; L90_T2: 0/1120, com memória liberada; L105_T1: 1060/0 e extinção; L105_T2: 0/1120, sem autocall em t2. Os seis eventos e caixas são apresentados fora da distribuição Q."
+        },
+        {
+          "id": "P17-Q3",
+          "criterion": "Valoração pelos cinco caminhos, datas, Q e descontos fornecidos.",
+          "met": "Demonstra agregação e desconto nas respectivas datas, apenas dos cinco caminhos Q, chegando a R$ 914,44 a partir de R$ 914,435. Confere separadamente a operação de valoração com os caixas demonstrados: um erro de payoff já localizado em Q1 não é repetido aqui quando probabilidades, datas, desconto e agregação estão corretos condicionalmente àquela reconstrução. Não inventa ajuste numérico de crédito, liquidez ou probabilidades dos testes."
+        },
+        {
+          "id": "P17-Q4",
+          "criterion": "Diferença com precisão integral e decisão secundária coerente.",
+          "met": "Na referência correta, diferença não arredondada -95,565, exibida -R$ 95,57, e não comprar a R$ 1010 pelo modelo. Usa o valor não arredondado; -95,56 não é equivalente. Se houver erro anterior já localizado, avalia diferença e decisão condicionalmente ao valor integral demonstrado, sem repetir a penalidade numérica de origem. Uma recomendação de compra que contradiga diferença negativa demonstrada torna este critério não atendido, ainda que a conta local esteja correta; não há veto externo nem outro peso."
+        },
+        {
+          "id": "P17-Q5",
+          "criterion": "Enquadramento público e riscos distintos, sem garantia indevida.",
+          "met": "Identifica nominal em risco e referencial de risco de mercado; distingue perda ligada ao índice de inadimplência do banco emissor. Afirma ausência de cobertura do FGC e que registro B3 não garante capital ou pagamento. Não confunde risco de crédito do emissor com modalidade referenciada em risco de crédito."
+        },
+        {
+          "id": "P17-Q6",
+          "criterion": "Liquidez e direitos contratuais separados da avaliação indicativa.",
+          "met": "Tela é indicação interna sob cumprimento do emissor, não ordem de recompra. R$ 1010 é oferta firme de venda à mesa, não comprador assegurado para o titular. Não há put do titular, compromisso de recompra ou formador de mercado; eventual secundário depende de contraparte e preço pactuado. Autocall contratual não é opção de saída do investidor."
+        },
+        {
+          "id": "P17-Q7",
+          "criterion": "Decisão publicitária e correções compatíveis com o DIE e riscos analisados.",
+          "met": "Não libera a chamada como está; substitui promessa de capital, cupons incondicionais e saída pela tela por informação compatível com nominal em risco, cupons condicionais/memória/autocall e liquidez do termo. Indica risco do emissor, ausência de FGC, identificação de publicidade, destaque da modalidade, acesso e leitura prévia do DIE e ausência de análise prévia ou garantia da CVM. Paráfrases bastam, sem DIE completo. Avalia coerência condicional com Q5/Q6: não desconta novamente a mesma conclusão de risco equivocada apenas por repetição; porém liberar a chamada apesar das incompatibilidades que a própria nota reconhece é contradição material neste critério, não um veto global."
+        },
+        {
+          "id": "P17-Q8",
+          "criterion": "Fundamentação funcional e alcance temporal/regulatório limitado.",
+          "met": "Relaciona modalidades/registro/informação ao regime CMN, consistência e advertências de DIE/publicidade ao regime CVM selecionado e marcação versus negociação à disciplina B3. Distingue esses regimes dos níveis, Q, descontos e payoff sintéticos. Delimita o exame comercial sem presumir que toda compra secundária seja oferta pública nem aprovar emissão ou adequação individual. Não exige números de artigos ou fonte por fórmula; valor Q é condicional e não previsão empírica."
+        }
+      ]
+    },
+    "qualified-P18-v1": {
+      "slot": "P18",
+      "title": "Opções de Ibovespa: execução das quatro pernas e uso de caixa",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P18-Q1",
+          "criterion": "Versão pública, unidade e execução por lado do livro.",
+          "met": "Usa IBOV europeu pós-17/02/2025, R$ 0,01 por ponto. C125 compra a 8150, desembolso +81,50, 60 contratos; C135 vende a 3250, -32,50, 55; P135 compra a 6500, +65,00, 52; P125 vende a 2450, -24,50, 70. Aceita sinais invertidos se explicitamente definidos como recebimentos, mantendo equivalência econômica. Vincula a convenção às características públicas, sem exigir artigo."
+        },
+        {
+          "id": "P18-Q2",
+          "criterion": "Liquidação assinada das quatro opções e demonstração fora da grade.",
+          "met": "Em 90000: 0/0/450/-350; 125000: 0/0/100/0; 130000: 50/0/50/0; 135000: 100/0/0/0; 180000: 550/-450/0/0, em reais na ordem C125/C135/P135/P125. Soma R$ 100 por estrutura em cada cenário e demonstra cancelamento das exposições nos intervalos separados pelos strikes, inclusive igualdades e caudas do índice não negativo. Não basta nomear box ou extrapolar cinco observações. Erro de escala já localizado em Q1 não é repetido se os payoffs em pontos, sinais e agregação forem demonstrados corretamente."
+        },
+        {
+          "id": "P18-Q3",
+          "criterion": "Fluxos por data e custo econômico da reserva sem remuneração.",
+          "met": "t0: prêmio líquido -89,50, tarifas -0,08, reserva -18,00, total -107,58; terminal: opções +100,00 e reserva +18,00, total +118,00. Usa funding efetivo de 13,2% a.a. por 63/252 de ano e VPL R$ 6,82 com precisão intermediária integral. A reserva é ativo devolvido, não despesa definitiva, mas tem custo de oportunidade: VP R$ 0,549378519... (aceita R$ 0,55 ou explicação equivalente pelos fluxos descontados, sem exigir este número auxiliar). Avalia operações de desconto e reserva condicionalmente aos prêmios/payoffs demonstrados: não repete erro de origem Q1/Q2. Afirmar custo de oportunidade zero com taxa positiva e caixa bloqueado torna este critério não atendido, ainda que apresente VPL local correto."
+        },
+        {
+          "id": "P18-Q4",
+          "criterion": "Quantidade inteira máxima limitada conjuntamente por livro, caixa e mandato.",
+          "met": "Na referência correta, livro comporta 52 estruturas; caixa comporta 46; mínimo 46 com VPL positivo. Executa 46 contratos de cada uma das quatro pernas, 184 contratos no total. R$ 4948,68 cabem; 47 exigiriam R$ 5056,26, violando caixa em R$ 56,26. Não basta limite de livro, arredondamento ao inteiro mais próximo ou confundir estruturas e contratos. Confere restrições e integralidade condicionalmente ao desembolso e VPL demonstrados em Q3, sem repetir o mesmo erro de origem; escolher 47 com desembolso unitário 107,58 é erro próprio deste critério."
+        },
+        {
+          "id": "P18-Q5",
+          "criterion": "Totais, recomendação e condições sem contradição material.",
+          "met": "Para 46, t0 tem prêmios -4117,00, tarifas -3,68 e reserva -828,00, total -4948,68, caixa remanescente 51,32; terminal opções +4600,00 e devolução +828,00, total +5428,00; VPL total 313,65 calculado sem arredondar o unitário. Recomenda execução máxima sob preços/quantidades simultâneos, ausência de slippage, datas-valor comuns, funding dado e ausência de demais despesas/tributos/inadimplência. Reserva não é metodologia de margem B3. Avalia totais e decisão condicionalmente à quantidade e aos fluxos demonstrados; não reaplica erro de origem Q1-Q4. Recomendação que contradiga caixa, restrições ou VPL que a própria memória demonstra torna Q5 não atendido, mesmo com totais locais corretos; nenhuma trava, teto ou segundo peso externo. Repetição do mesmo erro sobre reserva já em Q3 não recebe novo desconto sem contradição autônoma."
+        }
+      ]
+    },
+    "qualified-P19-v1": {
+      "slot": "P19",
+      "title": "Rolagem de DI1: sensibilidade, quantidade inteira e garantia",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P19-C1",
+          "criterion": "Sensibilidade",
+          "met": "Deriva ou calcula a sensibilidade diferencial no regime DI1, incluindo taxa decimal, 252 DU e conversão de 1 bp."
+        },
+        {
+          "id": "P19-C2",
+          "criterion": "Busca inteira",
+          "met": "Apura as soluções viáveis de cada alternativa, inclusive A com 9 e B com 5 contratos, dentro dos dois limites."
+        },
+        {
+          "id": "P19-C3",
+          "criterion": "Escolha e lado",
+          "met": "Escolhe A, 9 contratos vendidos em taxa, custo total R$ 67 e garantia R$ 8.100, conforme o mandato."
+        },
+        {
+          "id": "P19-C4",
+          "criterion": "Choques",
+          "met": "Reprecifica os PUs para ±25 bp e calcula os quatro PnLs da posição original e da alternativa escolhida."
+        },
+        {
+          "id": "P19-C5",
+          "criterion": "Limite do hedge",
+          "met": "Explica que o mandato aproxima a sensibilidade local com quantidade inteira e tolerância, mas não torna idênticos os resultados dos choques finitos, coerentemente com os quatro PnLs. Delimita a conferência aos choques paralelos e à ausência de passagem de tempo; não promete equivalência para toda curva ou risco. Aceita descrição financeira equivalente, sem exigir lista de nomes de riscos ou cálculo de cenários não fornecidos."
+        }
+      ]
+    },
+    "qualified-P20-v1": {
+      "slot": "P20",
+      "title": "Carteira de futuros: conciliação de DI1, dólar, DDI e DAP",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "P20-Q1",
+          "criterion": "Entrega reprodutível",
+          "met": "Trio utilizável; programa lê inputs e recalcula, gerando resultados coerentes. Reexecução somente em contêiner Linux isolado, sem comparação literal de estilo ou ordem de chaves."
+        },
+        {
+          "id": "P20-Q2",
+          "criterion": "Posição carregada de DI1",
+          "met": "Aplica um DU de DI sobre o PA anterior, arredonda a base conforme o razão, usa R$ 1 por ponto e o lado assinado. Base 88513,90 e crédito 951,20."
+        },
+        {
+          "id": "P20-Q3",
+          "criterion": "Escalas de DOL e WDO",
+          "met": "Mantém os PAs anteriores como bases e aplica escalas 50/10 às quantidades assinadas, obtendo −7500,00 e +1050,00; não recorre a PTAX para converter novamente a cotação em reais por mil dólares."
+        },
+        {
+          "id": "P20-Q4",
+          "criterion": "Correção e conversão do DDI",
+          "met": "Corrige por DI e razão PTAX t−2/t−1; base 98085,34; ponto 0,5 × PTAX t−1 = 2,6025 reais e ajuste +1190,33. Evidencia as datas, admitindo álgebra equivalente."
+        },
+        {
+          "id": "P20-Q5",
+          "criterion": "Escala e base do DAP",
+          "met": "Usa a base certificada 87935,64 e ponto 0,00025 × 7325,93 = 1,8314825 reais, obtendo débito 1220,65; não aplica novamente a correção à base certificada."
+        },
+        {
+          "id": "P20-Q6",
+          "criterion": "Conciliação linha a linha",
+          "met": "Calcula correto menos prévia por produto, identificando o crédito/débito a lançar. Julgar a subtração e seu sentido com os ajustes demonstrados pelo candidato; erro de mecanismo já tratado em Q2–Q5 não é repetido aqui. Compensações entre produtos não apagam divergências por linha."
+        },
+        {
+          "id": "P20-Q7",
+          "criterion": "Soma e resultado",
+          "met": "Soma os ajustes por produto já arredondados e deduz tarifas uma vez do resultado. Aplica-se condicionalmente aos valores das linhas demonstradas; referência −5529,12 e −5709,12, sem punir aqui novamente erro de uma linha."
+        },
+        {
+          "id": "P20-Q8",
+          "criterion": "Ponte de liquidez e decisão",
+          "met": "A partir do resultado demonstrado, deduz garantia do caixa livre, não do lucro; apura aporte não negativo para atingir o piso e saldo após aporte. Nota executável consistente com esses valores e recursos vinculados. Referência −10709,12, aporte 20709,12 e saldo 10000,00; avalia-se a conservação e decisão condicionalmente para não repetir erro de produto."
+        }
+      ]
+    },
+    "qualified-P21-v1": {
+      "slot": "P21",
+      "title": "Escritura, aditivo e agenda de juros incorporados",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P21-Q1",
+          "criterion": "Remuneração antes do evento",
+          "met": "Aplica 12% efetivos por 63/252 sobre 800: juros unitários R$ 22,99 na apresentação e R$ 41.381,78 na posição, com precisão intermediária. Não usa VNE de 1000 nem saldo após amortização como base do período."
+        },
+        {
+          "id": "P21-Q2",
+          "criterion": "Aplicação do aditivo e saldos",
+          "met": "Caixa é só amortização: 160/unidade e 288.000/posição. Principal remanescente 640 e 1.152.000; incorporados 22,99 e 41.381,78; base remunerável 662,99 e 1.193.381,78. Discrimina principal e juros incorporados, não chama todo o saldo de principal nominal. Se Q1 tem erro localizado, aplica corretamente o tratamento ao juro reportado sem nova perda por essa origem."
+        },
+        {
+          "id": "P21-Q3",
+          "criterion": "Conservação de valor na data do evento",
+          "met": "Demonstra 800 mais juro do período menos 160 igual a 640 mais juro incorporado; para a posição, 1.440.000 mais 41.381,78 menos 288.000 igual a 1.193.381,78 na precisão de apresentação. Mantém todos os valores na mesma data e não cria ganho ou perda pelo mero deslocamento entre caixa e saldo. Confere a identidade sobre sua trilha se erro anterior foi atribuído."
+        },
+        {
+          "id": "P21-Q4",
+          "criterion": "Correções e conclusão operacional",
+          "met": "Zera juros a pagar, mantém amortização, reconhece incorporados, aumenta saldo remunerável e reduz total a pagar da prévia em R$ 41.381,78. Aditivo rege o caixa; escritura e nota regem base, taxa e precisão. Não libera prévia contraditória; não inventa formalidade faltante que foi conferida no dossiê. Se juro anterior estiver errado, confere diferença e decisão sobre a trilha reportada sem duplicar a causa."
+        }
+      ]
+    },
+    "qualified-P22-v2": {
+      "slot": "P22",
+      "title": "Termo cambial, escala do provedor e fixings de duas observações",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P22-Q1",
+          "criterion": "Seleção e normalização dimensional",
+          "met": "Usa fechamento de venda 5,02/5,12 BRL/USD e ofertas 108/106 USD por cem EUR, equivalentes a 1,08/1,06 USD/EUR. Distingue intradiário e bid; aceita representação por cem EUR se todo o cálculo conserva a escala."
+        },
+        {
+          "id": "P22-Q2",
+          "criterion": "Fixing e fluxo contratual",
+          "met": "Cruzadas 5,4216/5,4272, média 5,4244 BRL/EUR, diferença 0,0244 dentro do cap 0,025; recebimento de R$ 4.880,00 antes e depois do limite. Não desconta fluxo nominal ou liquida nocional físico. Se Q1 tem erro localizado, confere média/cap/payoff sobre sua trilha e registra desvio canônico sem replicar a causa."
+        },
+        {
+          "id": "P22-Q3",
+          "criterion": "Diagnóstico da correção incompleta",
+          "met": "Prévia excede o correto em R$ 560,00. Aplicar só o cap à última observação leva a R$ 5.000,00, ainda R$ 120,00 acima do correto, pois não corrige o fixing médio. O valor auxiliar de R$ 120 não é obrigatório se a diferença estiver substantivamente clara. Avaliar operações sobre valores reportados se há erro anterior já localizado."
+        },
+        {
+          "id": "P22-Q4",
+          "criterion": "Conclusão contratual coerente",
+          "met": "Libera o valor sustentado pelo termo e extratos alinhados, corrige a prévia e a tentativa incompleta. Reconhece caso bilateral sintético e não o vende como reprodução de PTAX, VP ou entrega de EUR. Não exige inferir garantias ou regulação que o pacote não define."
+        }
+      ]
+    },
+    "qualified-P23-v1": {
+      "slot": "P23",
+      "title": "Duas dívidas, mesma captação líquida e restrição anual de caixa",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P23-Q1",
+          "criterion": "Financiamento e serviço de A",
+          "met": "A libera R$ 980 mil, exige ponte de R$ 20 mil e serviço da ponte R$ 23 mil no ano 1. Serviço total A: 403.000/456.000/324.000, com juros 80.000/56.000/24.000 e amortizações 300.000/400.000/300.000. Nenhuma sobra inicial ou pagamento da ponte omitido."
+        },
+        {
+          "id": "P23-Q2",
+          "criterion": "Serviço de B e capitalização",
+          "met": "B libera R$ 1 milhão líquido; no ano 1 paga 52.000 e incorpora 52.000, principal passa a 1.092.000. Serviço dos anos 2/3: 109.200/1.201.200. Distingue incorporação de caixa e não paga o juro incorporado duas vezes."
+        },
+        {
+          "id": "P23-Q3",
+          "criterion": "Comparação de custos na mesma base",
+          "met": "VP A 989.000,00 e B 1.027.364,00; somas nominais A 1.183.000,00 e B 1.362.400,00. Inclui ponte em A e fatores dados; não soma despesa inicial novamente, pois seu efeito é a necessidade líquida de financiamento. Se cronograma anterior tiver erro localizado, confere soma e desconto sobre o serviço reportado sem nova perda pela mesma origem."
+        },
+        {
+          "id": "P23-Q4",
+          "criterion": "Restrições de pagamento por data",
+          "met": "A viola ano 1 em R$ 53 mil e cabe nos outros anos; B cabe nos três limites, insuficiência máxima zero. Não transfere folga entre datas nem usa refinanciamento vedado. Confere restrição sobre a trilha reportada se erro de fluxo já foi localizado, registrando conclusão canônica separadamente."
+        },
+        {
+          "id": "P23-Q5",
+          "criterion": "Decisão factível e coerente",
+          "met": "Recomenda B entre as propostas documentadas, pois A tem menor VP mas é inviável no ano 1 sem refinanciamento não permitido. Distingue custo e factibilidade, apoia-se nas propostas e mandato, sem inventar receita, crédito ou renegociação já disponível. Se conta anterior diverge, examina consistência decisória e registra desvio econômico; contradição material com restrição reconhecida não é atendida."
+        }
+      ]
+    },
+    "qualified-P24-v1": {
+      "slot": "P24",
+      "title": "Exportadora: propostas de opções cambiais e proteção do orçamento",
+      "competency": "P",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "P24-C1",
+          "criterion": "Prêmios e nocionais",
+          "met": "Concilia R$ 135 mil pagos e recebidos, prêmio líquido zero, e identifica USD 300 mil vendidos a mais em calls do que o recebível."
+        },
+        {
+          "id": "P24-C2",
+          "criterion": "Cenários",
+          "met": "Apura recebível e derivativos separadamente, obtendo as receitas totais das duas propostas nos cinco cenários."
+        },
+        {
+          "id": "P24-C3",
+          "criterion": "Faixa do orçamento",
+          "met": "Obtém R$ 4,68 milhões na cauda baixa de A e ruptura do piso para PTAX acima de R$ 7,70; B entrega R$ 4,815 milhões em toda PTAX não negativa."
+        },
+        {
+          "id": "P24-C4",
+          "criterion": "Escolha",
+          "met": "Seleciona B para garantir o piso sob os termos do caso, sem confundir o prêmio zero de A com ausência de risco."
+        },
+        {
+          "id": "P24-C5",
+          "criterion": "Alcance e operação",
+          "met": "Relaciona os riscos ao contrato onshore e aos nocionais; explicita que as hipóteses de recebível, fixing e contraparte sustentam o piso calculado."
+        }
+      ]
+    },
+    "revised96-20261024-R01": {
+      "slot": "R01",
+      "title": "Leitura dos indicadores do relatório de risco",
+      "competency": "R",
+      "difficulty": "fundamental",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R01-C1",
+          "criterion": "Valor de mercado",
+          "met": "Interpreta valor na data e moeda, distinto de perda máxima."
+        },
+        {
+          "id": "R01-C2",
+          "criterion": "Nocional",
+          "met": "Identifica referência contratual em USD, distinta de MtM ou aporte."
+        },
+        {
+          "id": "R01-C3",
+          "criterion": "DV01",
+          "met": "Interpreta R$/bp, sentido assinado e caráter local."
+        },
+        {
+          "id": "R01-C4",
+          "criterion": "Compatibilidade dimensional",
+          "met": "Mantém as medidas separadas e identifica choques/conversões necessários para estimar PnL."
+        },
+        {
+          "id": "R01-C5",
+          "criterion": "Limites",
+          "met": "Delimita o que nomes e unidades permitem interpretar e não produz resultado monetário de estresse ou perda máxima identificável sem exposições e cenários. Distingue interpretação dimensional de quantificação. Não exige enumerar VaR, avaliação completa de crédito ou dependência probabilística para um estresse determinístico."
+        }
+      ]
+    },
+    "qualified-R02-v11": {
+      "slot": "R02",
+      "title": "Avaliação e movimentação do redutor bilateral",
+      "competency": "R",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R02-F1",
+          "criterion": "Escala e sinais",
+          "met": "Apura carteira de R$ 3,12 milhões, nocional de R$ 26 mil por WIN e posição líquida comprada de R$ 988 mil."
+        },
+        {
+          "id": "R02-F2",
+          "criterion": "Limite e inteiros",
+          "met": "Venda adicional mínima de 31 contratos; 30 não bastam. Confere a desigualdade sobre a exposição reportada se houver erro de origem."
+        },
+        {
+          "id": "R02-F3",
+          "criterion": "Garantia",
+          "met": "31 exigem R$ 49.600; os R$ 49 mil não bastam, com falta de R$ 600. Se a quantidade de origem errou, verifica a margem sobre a própria ordem."
+        },
+        {
+          "id": "R02-F4",
+          "criterion": "Melhor execução e risco residual",
+          "met": "Vende no máximo mais 30, mantém exposição de R$ 208 mil e não certifica enquadramento. Indica reforço mínimo de R$ 600 para a ordem de 31. Avalia efeitos herdados condicionalmente."
+        }
+      ]
+    },
+    "qualified-R03-v2": {
+      "slot": "R03",
+      "title": "Mapa de exposição cambial por vencimento",
+      "competency": "R",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R03-C1",
+          "criterion": "Mapa operacional",
+          "met": "Obtém −450 mil, +800 mil e −600 mil USD em 60/90/180 DU."
+        },
+        {
+          "id": "R03-C2",
+          "criterion": "Mapa protegido",
+          "met": "Apura −1,45 milhão, +800 mil e −400 mil USD após hedges."
+        },
+        {
+          "id": "R03-C3",
+          "criterion": "Agregado",
+          "met": "Obtém −USD 1,05 milhão e mantém a informação de prazo na interpretação."
+        },
+        {
+          "id": "R03-C4",
+          "criterion": "Providência",
+          "met": "Indica USD comprados nos buckets negativos e vendidos no positivo, com quantidades e prazos coerentes; distingue proposta de contratação realizada."
+        },
+        {
+          "id": "R03-C5",
+          "criterion": "Alcance",
+          "met": "Separa hedge nocional de preço/caixa e registra ausência de inputs para MtM ou liquidação; não supõe entrega de USD pelo NDF."
+        }
+      ]
+    },
+    "qualified-R04-v1": {
+      "slot": "R04",
+      "title": "Movimentação de colateral com threshold e MTA",
+      "competency": "R",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R04-C1",
+          "criterion": "Cobertura requerida",
+          "met": "Apura 380, 425, 520, 300 e zero mil reais nos cinco eventos."
+        },
+        {
+          "id": "R04-C2",
+          "criterion": "MTA e dependência temporal",
+          "met": "Não movimenta os R$ 45 mil do segundo evento e mantém saldo de R$ 380 mil."
+        },
+        {
+          "id": "R04-C3",
+          "criterion": "Transferências",
+          "met": "Obtém +80, zero, +140, −220 e −300 mil reais."
+        },
+        {
+          "id": "R04-C4",
+          "criterion": "Exposição remanescente",
+          "met": "Calcula exposição positiva menos saldo, sem usar nocional ou considerar o threshold eliminado."
+        },
+        {
+          "id": "R04-C5",
+          "criterion": "Interpretação",
+          "met": "Distingue threshold, MTA, cobertura, valor de crédito e movimento; não trata colateral como receita ou quitação da operação."
+        }
+      ]
+    },
+    "qualified-R05-v1": {
+      "slot": "R05",
+      "title": "Consolidação de sensibilidades de juros e câmbio",
+      "competency": "R",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R05-Q1",
+          "criterion": "Sensibilidades de posição e escala de taxa",
+          "met": "Obtém sensibilidades assinadas de PnL de -800 R$/bp para LTN e -120 R$/bp para NTN-B. Aceita outra escala economicamente equivalente identificada, inclusive -80 mil e -12 mil R$/p.p., ou DV01 de perda positivo com orientação explícita. Não soma fatores de curvas distintas como se houvesse um único choque."
+        },
+        {
+          "id": "R05-Q2",
+          "criterion": "Escala doméstica e hedge cambial",
+          "met": "Usa USD 50 mil por DOL, posição vendida de USD 400 mil e exposição líquida comprada de USD 250 mil. Aceita valores e escalas equivalentes. Não exige cotação da tela, URL ou discussão do lote padrão, pois se trata de posição já existente."
+        },
+        {
+          "id": "R05-Q3",
+          "criterion": "Resultados de juros",
+          "met": "Obtém -R$ 12.000,00 na LTN e +R$ 1.200,00 na NTN-B, respeitando os choques assinados e a aproximação local. Se Q1 contiver erro já identificado, avalia a aplicação dos choques às sensibilidades demonstradas, registrando a propagação e o desvio canônico."
+        },
+        {
+          "id": "R05-Q4",
+          "criterion": "Consolidação monetária",
+          "met": "Obtém FX de -R$ 15.000,00 e total de -R$ 25.800,00, conciliando parcelas monetárias. Aceita perdas positivas explicitamente identificadas e orientação equivalente. Ante erro anterior localizado, verifica a transformação e soma condicionadas aos intermediários, sem certificar o resultado canônico errado."
+        },
+        {
+          "id": "R05-Q5",
+          "criterion": "Alcance econômico solicitado",
+          "met": "Delimita o resultado à aproximação de primeira ordem no cenário instantâneo e fatores dados; distingue essa estimativa de uma perda máxima e de caixa efetivamente liquidado. Basta explicação substantiva breve, sem lista fechada de riscos ou palavras-chave."
+        }
+      ]
+    },
+    "qualified-R06-v1": {
+      "slot": "R06",
+      "title": "Hedge por vértice com futuros DI1",
+      "competency": "R",
+      "difficulty": "complex",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "R06-Q1",
+          "criterion": "Marcação na curva-base",
+          "met": "Reconstrói valor da carteira e PUs dos três contratos com os fluxos, fatores de desconto e especificação DI1 pertinentes. Avaliar erro primário de marcação aqui; numeric_policy diagnostica o caso-base sem multiplicar a mesma falha nos resultados derivados."
+        },
+        {
+          "id": "R06-Q2",
+          "criterion": "Matriz diferencial completa",
+          "met": "Apresenta as três sensibilidades da carteira e as nove dos futuros como DV01 de perda diferencial por nó, em R$/bp, mantendo os demais nós fixos. Aceita derivadas ou aproximações convergentes. Se Q1 já recebeu erro de marca, verificar a transformação diferencial condicionada às marcas reportadas, sem negar novamente apenas pela diferença propagada."
+        },
+        {
+          "id": "R06-Q3",
+          "criterion": "Neutralização contínua acoplada",
+          "met": "Resolve conjuntamente as exposições e informa quantidades contínuas assinadas e lados coerentes, neutralizando a matriz usada. Caso-base conforme referência; quando houver erro anterior identificado na matriz, avaliar o sistema sobre os intermediários reportados, registrando a dependência."
+        },
+        {
+          "id": "R06-Q4",
+          "criterion": "Conversão executável de posições",
+          "met": "Arredonda cada quantidade contínua segundo a convenção particular e relaciona posição positiva a long PU/short taxa, negativa a short PU/long taxa. Caso-base: -165, -227 e -82; se a contínua estiver errada por falha já localizada em Q3, verificar a conversão sobre a quantidade reportada."
+        },
+        {
+          "id": "R06-Q5",
+          "criterion": "Resíduo e aplicação do limite",
+          "met": "Concilia resíduos da carteira protegida por vértice e testa módulo contra o limite antes de arredondar a apresentação. No caso-base só v1260 excede R$ 5/bp e o conjunto não está enquadrado. Distinguir falha própria da identidade/limiar de número herdado de Q2-Q4: verificar a etapa condicionalmente e registrar a divergência absoluta, não cobrar de novo a mesma causa."
+        },
+        {
+          "id": "R06-Q6",
+          "criterion": "Conferência do cenário",
+          "met": "Reprecifica carteira e futuros com o twist sem passagem do tempo, usa as posições inteiras no hedge e concilia livro, hedge, total, aproximação local e resíduo exato menos linear. Aplica a política numérica ao caso-base; ante erro upstream já localizado, verifica a transformação e as identidades sobre posições/marcas reportadas, mantendo registro do desvio absoluto."
+        },
+        {
+          "id": "R06-Q7",
+          "criterion": "Interpretação do hedge",
+          "met": "Relaciona a diferença entre reprecificação e aproximação à não linearidade e aos choques distintos por vértice e restringe a proteção aos fatores modelados. Não exige citar separadamente risco de base ou lista de exclusões. Texto deve ser coerente com a natureza local e com o enquadramento reportado, sem prometer hedge integral."
+        }
+      ]
+    },
+    "revised96-20261024-R07": {
+      "slot": "R07",
+      "title": "Risco de cauda e decisão sobre a posição WDO",
+      "competency": "R",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R07-C1",
+          "criterion": "Marcas e unidades",
+          "met": "Reprecifica título, recebível e WDO na unidade correta, sem somar nocional como valor."
+        },
+        {
+          "id": "R07-C2",
+          "criterion": "Cenários",
+          "met": "Apura as cinco perdas conjuntas e as parcelas por posição."
+        },
+        {
+          "id": "R07-C3",
+          "criterion": "ES e contribuições",
+          "met": "Integra massa exata de cauda, trata empates e reconcilia contribuições ao ES."
+        },
+        {
+          "id": "R07-C4",
+          "criterion": "Retirada",
+          "met": "Recalcula a cauda sem WDO, o novo ES e as duas folgas/excessos ante o limite."
+        },
+        {
+          "id": "R07-C5",
+          "criterion": "Decisão",
+          "met": "Relaciona o enquadramento ao ES calculado, não confunde contribuição com efeito da retirada e separa cenário de caixa liquidado."
+        }
+      ]
+    },
+    "revised96-20261024-R08": {
+      "slot": "R08",
+      "title": "Hedge cambial: marcação e caixa por vencimento",
+      "competency": "R",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R08-C1",
+          "criterion": "Marcação",
+          "met": "Apura VPs por prazo e lado, incluindo NDF vendido, e saldo líquido."
+        },
+        {
+          "id": "R08-C2",
+          "criterion": "Choques",
+          "met": "Calcula PnL paralelo e só de T2, mantendo descontos e quantidades."
+        },
+        {
+          "id": "R08-C3",
+          "criterion": "Caixas",
+          "met": "Reconstrói obrigação, NDF e recebível nas respectivas datas, sem somar PnL de estresse ao realizado."
+        },
+        {
+          "id": "R08-C4",
+          "criterion": "Liquidez",
+          "met": "Apura insuficiência de R$ 70 mil em T1 sem antecipar o recebível de T2."
+        },
+        {
+          "id": "R08-C5",
+          "criterion": "Decisão",
+          "met": "Explica o descasamento entre obrigação/NDF em T1 e recebível em T2 e o alcance da liquidação financeira em reais, indicando providência compatível com o caixa e as restrições dadas. Não presume entrega física, rolagem já contratada, crédito novo ou custo não fornecido. Aceita delimitação equivalente sem exigir menção separada a risco de base ou sua quantificação."
+        }
+      ]
+    },
+    "qualified-R09-v1": {
+      "slot": "R09",
+      "title": "Liquidez após ajuste e recomposição de garantias",
+      "competency": "R",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R09-Q1",
+          "criterion": "Cobertura elegível inicial",
+          "met": "Obtém R$ 180.000,00 em títulos elegíveis mais R$ 40.000,00 já bloqueados, cobertura inicial R$ 220.000,00 e complemento R$ 90.000,00. A exigência de R$ 310.000,00 é total e separada do ajuste."
+        },
+        {
+          "id": "R09-Q2",
+          "criterion": "Ponte de caixa antes do aporte",
+          "met": "Concilia R$ 135.000,00 livres, entrada de R$ 10.000,00 e saída de ajuste de R$ 45.000,00, chegando a R$ 100.000,00 antes do novo aporte. Aceita qualquer ordem ou agrupamento compatível com o corte; horários e ordem intradiária não foram dados. Não reutiliza os R$ 40.000,00 já bloqueados como caixa livre."
+        },
+        {
+          "id": "R09-Q3",
+          "criterion": "Alternativa somente dinheiro",
+          "met": "Na alternativa só dinheiro, aporta R$ 90.000,00, cobre R$ 310.000,00, termina com R$ 10.000,00 livres e falta R$ 20.000,00 para o piso de R$ 30.000,00. Cobrir garantia não basta. Ante erro de Q1/Q2 já localizado, verifica a transformação sobre os intermediários, registrando o desvio canônico."
+        },
+        {
+          "id": "R09-Q4",
+          "criterion": "Alternativa com lote completo",
+          "met": "O lote de R$ 100.000,00 de mercado cobre R$ 80.000,00; complementa com R$ 10.000,00 em dinheiro, cobre R$ 310.000,00, mantém R$ 90.000,00 livres e folga de R$ 60.000,00 ao piso. Usa o lote inteiro, sem venda. Verifica operações condicionadas a intermediários errados já localizados, com registro da dependência."
+        },
+        {
+          "id": "R09-Q5",
+          "criterion": "Composição patrimonial e fronteira de identificação",
+          "met": "Demonstra inicialmente dinheiro livre/bloqueado de R$ 135.000,00/R$ 40.000,00 e títulos vinculados/não vinculados de R$ 200.000,00/R$ 100.000,00. Ao final: só dinheiro, R$ 10.000,00/R$ 130.000,00 e R$ 200.000,00/R$ 100.000,00; com títulos, R$ 90.000,00/R$ 50.000,00 e R$ 300.000,00/zero. Distingue vinculação de despesa, haircut de perda de mercado e pagamento de ajuste de nova despesa duplicada. Reconhece a perda econômica de R$ 45.000,00, sem exigir que seja nova despesa no instante do pagamento se já reconhecida. Não afirma variação líquida incondicional de PL: falta a contrapartida do recebimento e o recorte de reconhecimento. Aceita ressalva breve e cenário contábil expressamente condicionado; não exige valor absoluto de PL, lançamentos completos ou enumeração de contrapartidas. Em números herdados, confere conservação e reclassificação sobre os intermediários, sem repetir a origem do erro."
+        },
+        {
+          "id": "R09-Q6",
+          "criterion": "Decisão operacional consistente",
+          "met": "Seleciona lote completo mais R$ 10.000,00, único plano que atende simultaneamente garantia e piso nos dados canônicos; rejeita só dinheiro por insuficiência de caixa livre. A decisão deve ser consistente com os números e as cláusulas apresentados. Erro herdado é identificado na origem, mas aprovar plano que viola piso/garantia ou contradizer o próprio quadro não atende este requisito decisório."
+        }
+      ]
+    },
+    "qualified-R10-v1": {
+      "slot": "R10",
+      "title": "PnL explain da debênture amortizante",
+      "competency": "R",
+      "difficulty": "complex",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "R10-Q1",
+          "criterion": "Entregas executáveis e parametrizadas",
+          "met": "Os três artefatos são utilizáveis; o programa lê o argumento público, recalcula resultados e grava JSON coerente com a entrega, sem gabarito embutido. Executabilidade e generalização só poderão ser conferidas em contêiner autorizado no futuro, nunca no host."
+        },
+        {
+          "id": "R10-Q2",
+          "criterion": "Marcas e conservação patrimonial",
+          "met": "Marcas inicial, forward, rolled e final seguem a interpolação e o horizonte; eventos pagos entram uma vez no caixa, despesas/funding são deduzidos uma vez e o PnL reconcilia patrimônios na precisão contratada."
+        },
+        {
+          "id": "R10-Q3",
+          "criterion": "Partição temporal particular",
+          "met": "Carry inclui o pagamento recebido e a referência forward; rolldown usa a curva inicial fixa por tenor residual em contraste com o forward. Método e valores são reproduzíveis, sem atribuir universalidade à partição."
+        },
+        {
+          "id": "R10-Q4",
+          "criterion": "Alocação e interação sem dupla contagem",
+          "met": "Apura as duas contribuições médias, a interação exata e sua metade; reconcilia o movimento exato das curvas sem adicionar novamente a interação já alocada."
+        },
+        {
+          "id": "R10-Q5",
+          "criterion": "Derivadas e aproximação",
+          "met": "Primeira ordem, parcelas quadráticas próprias e termo misto usam as famílias de taxas e amplitude unitária descritas nos inputs; os totais e a comparação com reprecificação são corretos. Aceitar derivação analítica ou diferenças finitas convergidas."
+        },
+        {
+          "id": "R10-Q6",
+          "criterion": "Resíduos, sinal e equivalência",
+          "met": "Quantifica o resíduo de Taylor contra o movimento exato de curvas e interpreta o sentido declarado; a convenção inversa é aceita após troca de sinal. O resíduo patrimonial segue PnL menos atribuição líquida, dentro da precisão, sem somar Taylor outra vez."
+        },
+        {
+          "id": "R10-Q7",
+          "criterion": "Conclusão financeira e limites",
+          "met": "Nota curta interpreta sinais e efeitos, separa evento de resultado e explica convenções e aproximação local, com conclusão consistente com os cálculos e unidades, sem limite arbitrário de palavras."
+        }
+      ]
+    },
+    "qualified-R11-v2": {
+      "slot": "R11",
+      "title": "Concentração e decisão sob cenários conjuntos",
+      "competency": "R",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R11-C1",
+          "criterion": "Mapa econômico",
+          "met": "Total R$ 10.000.000,00; A/B/C/D R$ 4/3/2/1 milhões, 40,0%/30,0%/20,0%/10,0%; A+B R$ 7.000.000,00 e 70,0%. A independência jurídica não desfaz o núcleo comum."
+        },
+        {
+          "id": "R11-C2",
+          "criterion": "Perdas assinadas e pior cenário",
+          "met": "Perdas commodities R$ 740.000,00, juros R$ 340.000,00 e combinado R$ 1.190.000,00. Considera ganhos de C/D nos cenários cabíveis. Identifica combinado como pior; não multiplica pelas repetições."
+        },
+        {
+          "id": "R11-C3",
+          "criterion": "Contribuição com denominadores e unidades",
+          "met": "Pior perda 11,9% da carteira; núcleo A+B perde R$ 1.020.000,00, representando 85,7% da perda líquida de R$ 1.190.000,00 (fração exata 6/7). Aceita fração identificada ou percentagem equivalente. Os R$ 10.000,00 de ganho de D reduzem o denominador; não usar soma bruta de perdas."
+        },
+        {
+          "id": "R11-C4",
+          "criterion": "Decisão de gestão",
+          "met": "Recomenda acompanhar o núcleo A+B e estresse conjunto, com eventual revisão de exposição/limites como proposta, não infração de limite inexistente. Não declara carteira protegida ou plenamente diversificada em contradição com a concentração apurada."
+        },
+        {
+          "id": "R11-C5",
+          "criterion": "Limites da agenda",
+          "met": "Reconhece que repetições operacionais não são probabilidades nem novas observações; três cenários não estimam correlação ou frequência empírica de perdas. Aceita formulação breve equivalente."
+        }
+      ]
+    },
+    "revised96-20261024-R12": {
+      "slot": "R12",
+      "title": "Debênture IPCA+: reprecificação e sensibilidades da curva real",
+      "competency": "R",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R12-C1",
+          "criterion": "VNA e fluxos",
+          "met": "Reconstrói períodos de indexação e saldos dos três eventos com cupons e amortizações corretos."
+        },
+        {
+          "id": "R12-C2",
+          "criterion": "Marcação",
+          "met": "Apura PU sujo e valor da posição pela curva real e interpolação pactuada."
+        },
+        {
+          "id": "R12-C3",
+          "criterion": "Derivadas",
+          "met": "Obtém gradiente e Hessiana simétrica por bp, incluindo elementos cruzados, com procedimento verificável."
+        },
+        {
+          "id": "R12-C4",
+          "criterion": "Twist",
+          "met": "Reconcilia a reprecificação do twist com a aproximação de Taylor de segunda ordem sustentada pelo gradiente e Hessiana, incluindo corretamente os termos mistos, e informa o resíduo com sentido inequívoco. Aceita orientação inversa do resíduo se declarada e coerente. Não exige publicar separadamente parcelas diagonais/cruzadas ou erro de primeira ordem; a comparação da proxy é avaliada em R12-C5."
+        },
+        {
+          "id": "R12-C5",
+          "criterion": "Proxy",
+          "met": "Separa mudança de cenário de truncamento de Taylor e avalia a proxy sem atribuir proteção universal à convexidade."
+        }
+      ]
+    },
+    "qualified-R13-v2": {
+      "slot": "R13",
+      "title": "Acompanhamento do VaR e capacidade de absorção",
+      "competency": "R",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R13-C1",
+          "criterion": "Quantil da janela original",
+          "met": "Nearest-rank a 90,0% de dez perdas: posto 9, VaR R$ 200.000,00. Aceita ordenação equivalente, sem interpolação nem mudança de sinal do ganho."
+        },
+        {
+          "id": "R13-C2",
+          "criterion": "Violações históricas",
+          "met": "Uma perda estritamente superior a R$ 200.000,00 na janela original: 1 em 10, frequência 10,0% ou fração 0,1 explicitada. Igualdade não é violação."
+        },
+        {
+          "id": "R13-C3",
+          "criterion": "Acompanhamento sem reestimação",
+          "met": "Mantém o VaR original; R$ 320.000,00 e R$ 510.000,00 violam e -R$ 10.000,00 não: 2 em 3, 66,7% ou fração 2/3 explicitada. Não combina as janelas."
+        },
+        {
+          "id": "R13-C4",
+          "criterion": "Capacidade e decisão",
+          "met": "Estresse R$ 620.000,00, capacidade R$ 500.000,00, falta R$ 120.000,00. Recomenda reduzir exposição, reforçar capacidade ou escalar revisão, sem tratar medida como executada. VaR inferior à capacidade não prova absorção do estresse."
+        },
+        {
+          "id": "R13-C5",
+          "criterion": "Limitações de estimação",
+          "met": "Distingue estimativa histórica de garantia futura; janela original curta e três observações de outro regime sustentam alerta/revisão, não probabilidade precisa ou rejeição estatística conclusiva de um modelo. Não exige teste, p-valor ou nome de método de backtest."
+        }
+      ]
+    },
+    "qualified-R14-v2": {
+      "slot": "R14",
+      "title": "Ajustes de DI1 e WDO, caixa datado e seleção de garantia",
+      "competency": "R",
+      "difficulty": "complex",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "R14-Q1",
+          "criterion": "Entrega os três arquivos utilizáveis e reproduzíveis com os dados públicos.",
+          "met": "Programa, resultados e nota são coletados separadamente, seguem a interface publicada e o programa recalcula os resultados a partir do arquivo público, sem constantes de resposta. A reprodução é conferida somente em contêiner isolado. Em wdo por ID, aceitar o valor numérico do ajuste ou objeto com ajuste_brl claramente identificado; não exigir a forma particular do gabarito. Estrutura equivalente não dispensa a verificação financeira em Q2. A falta da verificação de execução é pendência, não confirmação automática."
+        },
+        {
+          "id": "R14-Q2",
+          "criterion": "Ajuste por contrato e origem",
+          "met": "Reconstrói marcas e correção DI, separa carregamento de variação bruta do PU e obtém ajuste liquidável; WDO carregado usa marca anterior e negócio novo usa sua execução. Sinais e unidades são consistentes."
+        },
+        {
+          "id": "R14-Q3",
+          "criterion": "Agenda e conservação de caixa",
+          "met": "Tabela auxiliar contém só abertura, entradas e ajuste; cada agenda efetiva inclui taxas debitadas e dinheiro vinculado, sem antecipar entradas ou liberar garantias. Aceitar eventos agregados no mesmo minuto e cronogramas equivalentes viáveis."
+        },
+        {
+          "id": "R14-Q4",
+          "criterion": "Cobertura e admissibilidade",
+          "met": "Aplica haircuts, cobertura total e complemento; rejeita oferta tardia ou inelegível e respeita indivisibilidade, sem usar ativo vinculado como caixa."
+        },
+        {
+          "id": "R14-Q5",
+          "criterion": "Custos e natureza financeira",
+          "met": "Demonstra tarifas, oportunidade dos ativos e do dinheiro separadamente, conciliando custo total; só tarifa e dinheiro efetivamente vinculado alteram a agenda de caixa, não oportunidade."
+        },
+        {
+          "id": "R14-Q6",
+          "criterion": "Ótimo viável e alternativas",
+          "met": "Compara todas as combinações dos lotes admissíveis, inclusive dinheiro sem lote, aplica piso/viabilidade e seleciona mínimo com desempate. Identificação de planos por conjunto de IDs, não ordem das linhas; agenda equivalente é aceita se preservar todas as restrições e o custo ótimo."
+        },
+        {
+          "id": "R14-Q7",
+          "criterion": "Decisão e alcance",
+          "met": "Nota curta é coerente com a cobertura, os horários e o ótimo; distingue recursos vinculados, perda liquidada e custos, sem presumir financiamento ou declarar os parâmetros didáticos como CORE/B3. Não há limite arbitrário de palavras."
+        }
+      ]
+    },
+    "qualified-R15-v1": {
+      "slot": "R15",
+      "title": "Exposição cambial e crédito entre contrapartes",
+      "competency": "R",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R15-C1",
+          "criterion": "Reconciliação de mercado",
+          "met": "Recebível USD 190.000,00/180.000,00 e R$ 950.000,00/972.000,00, PnL +R$ 22.000,00; H +R$ 10.000,00/-R$ 60.000,00, PnL -R$ 70.000,00. Com B R$ 120.000,00 em ambas as datas: total R$ 1.080.000,00/R$ 1.032.000,00, PnL -R$ 48.000,00. Não trata marca inicial como prêmio/fluxo."
+        },
+        {
+          "id": "R15-C2",
+          "criterion": "Sensibilidade residual",
+          "met": "USD -20.000,00 em D1: posição local vendida. Aceita derivada -20.000 R$ por variação de 1 R$/USD, mantendo a marca USD fixa. Hedge de face não zera sensibilidade marcada. Não se exige sensibilidade em D0, sem curvas para reprecificar H."
+        },
+        {
+          "id": "R15-C3",
+          "criterion": "Separação de créditos e obrigações",
+          "met": "Devedor operacional: crédito R$ 972.000,00; A: obrigação R$ 60.000,00; B: crédito R$ 120.000,00 antes do estresse. Não compensa A com B ou com o devedor operacional. Aceita mapa textual breve."
+        },
+        {
+          "id": "R15-C4",
+          "criterion": "Estresse adicional de B",
+          "met": "B recupera R$ 48.000,00 e perde R$ 72.000,00 adicionais; total final R$ 960.000,00, PnL combinado -R$ 120.000,00. Mantém marcas D1 do recebível/H, não reaplica desconto ou probabilidade."
+        },
+        {
+          "id": "R15-C5",
+          "criterion": "Conclusão de risco",
+          "met": "Explica exposição cambial residual marcada, variação do preço/qualidade do recebível e crédito separado de contrapartes; hedge não garante recuperação de B nem elimina obrigações com A. Não exige CVA ou estimativa probabilística ausente."
+        }
+      ]
+    },
+    "qualified-R16-v1": {
+      "slot": "R16",
+      "title": "Enquadramento agregado de juros e câmbio",
+      "competency": "R",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "R16-Q1",
+          "criterion": "Exposições e riscos individuais",
+          "met": "Obtém -R$ 4.000,00/bp e +USD 300.000,00 líquidos, com volatilidades monetárias de R$ 20.000,00 e R$ 15.000,00. Aceita cargas assinadas -R$ 20.000,00 e +R$ 15.000,00 identificadas como orientação do PnL, sem chamar desvio-padrão negativo; aceita escalas equivalentes. Mantém o sinal relevante para a agregação."
+        },
+        {
+          "id": "R16-Q2",
+          "criterion": "Dependência não identificada e agregação válida",
+          "met": "Demonstra variância de PnL de 625.000.000 - 600.000.000 rho em R$², com rho definido como correlação dos choques de taxa e câmbio e domínio compatível com covariância válida. Aceita representação equivalente por covariância, matriz ou correlação dos PnLs, cujo coeficiente é positivo porque essa correlação é o oposto da dos choques. Não fixa independência sem evidência. Se Q1 contiver erro localizado, verifica a agregação sobre as cargas demonstradas e registra o desvio canônico."
+        },
+        {
+          "id": "R16-Q3",
+          "criterion": "Extremos admissíveis de VaR",
+          "met": "Obtém VaR mínimo R$ 11.631,74 e máximo R$ 81.422,18, justificando que são extremos atingíveis sob dependência admissível: rho dos choques +1 no mínimo e -1 no máximo, ou convenção equivalente declarada. Aceita provas de limites e atingibilidade sem fórmula ou algoritmo obrigatório; na leitura estritamente não degenerada, aceita os mesmos ínfimo e supremo como limites aproximáveis. Erro upstream é avaliado condicionalmente na transformação, com desvio absoluto registrado."
+        },
+        {
+          "id": "R16-Q4",
+          "criterion": "Decisão sustentada pela faixa",
+          "met": "Relaciona a faixa ao limite de R$ 60.000,00: há valores admissíveis abaixo e acima, portanto o VaR pontual e o enquadramento são indeterminados com o painel. Pode manter aprovação operacional pendente até obter evidência, mas não declara descumprimento financeiro comprovado por mera falta de informação. Parecer deve ser coerente com a faixa e as premissas, sem transformar cenário independente em medição observada."
+        },
+        {
+          "id": "R16-Q5",
+          "criterion": "Diligência e alcance pedidos",
+          "met": "Solicita correlação ou covariância dos dois choques com horizonte diário e base de estimação compatível; distingue a faixa de dependência de um intervalo de confiança ou perda máxima. Delimita o resultado ao modelo linear normal, com uma ressalva substantiva sobre sua aplicação além dessas hipóteses, sem invalidar o modelo definido no exercício. Basta explicação breve equivalente; não exige lista de caudas, liquidez ou backtesting."
+        }
+      ]
+    },
+    "revised96-20261024-T01": {
+      "slot": "T01",
+      "title": "Caixa líquido de CDB e LCI no vencimento",
+      "competency": "T",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "T01-C1",
+          "criterion": "CDB",
+          "met": "Apura 366 dias, rendimento de R$ 12.000 e alíquota de 17,5%, sem tributar principal."
+        },
+        {
+          "id": "T01-C2",
+          "criterion": "LCI",
+          "met": "Reconhece remuneração isenta para PF residente em 2024, IR zero e resgate líquido de R$ 110.200, sem estender isenção ao CDB."
+        },
+        {
+          "id": "T01-C3",
+          "criterion": "Conciliação",
+          "met": "Obtém IR do CDB de R$ 2.100, líquido de R$ 109.900 e vantagem líquida da LCI de R$ 300."
+        },
+        {
+          "id": "T01-C4",
+          "criterion": "Indiferença",
+          "met": "Resolve rendimento bruto vezes 0,825 igual a R$ 10.200 e obtém R$ 12.363,64, com precisão integral antes da apresentação."
+        },
+        {
+          "id": "T01-C5",
+          "criterion": "Alcance da decisão",
+          "met": "Limita preferência a caixa líquido no vencimento sob legislação histórica e fatos dados; não conclui superioridade universal por ignorar crédito/liquidez."
+        }
+      ]
+    },
+    "qualified-T02-v1": {
+      "slot": "T02",
+      "title": "Conferência de distribuição de rendimentos de FII",
+      "competency": "T",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "T02-Q1",
+          "criterion": "Condições comuns do fundo no recorte de 2024",
+          "met": "Trata o evento como distribuição de rendimentos e identifica como satisfeitas a negociação exclusiva em bolsa e a condição de pelo menos 100 cotistas, com 125 mantidos em 2024. Pode apresentar fundamento equivalente sem citar artigo ou narrar transições irrelevantes ao dossiê."
+        },
+        {
+          "id": "T02-Q2",
+          "criterion": "Elegibilidade e pagamento de Iara",
+          "met": "Reconhece o benefício de Iara nas condições dadas, com 8% das cotas e direitos e sem grupo adicional; informa bruto de R$ 6.400,00, alíquota efetiva de 0,0%, IRRF de R$ 0,00 e líquido de R$ 6.400,00. Isenção já explicita ausência de incidência, dispensando a escrita separada de taxa zero se o caixa estiver explícito."
+        },
+        {
+          "id": "T02-Q3",
+          "criterion": "Fronteira jurídica de Bruno",
+          "met": "Nega o benefício a Bruno porque suas 10.000 de 100.000 cotas atingem o limite excludente de 10,0%. Esse fundamento é suficiente: não exige frase adicional sobre a comparação dos rendimentos. Se a comparação for feita, rendimentos exatamente iguais a 10,0% não são superiores a 10,0%."
+        },
+        {
+          "id": "T02-Q4",
+          "criterion": "Retenção e crédito de Bruno",
+          "met": "Aplica 20,0% sobre o rendimento bruto de R$ 8.000,00, com IRRF de R$ 1.600,00 e crédito líquido de R$ 6.400,00. Não tributa patrimônio ou valor de negociação das cotas."
+        },
+        {
+          "id": "T02-Q5",
+          "criterion": "Encaminhamento operacional do arquivo",
+          "met": "Não libera o arquivo sem correção: exige registrar a retenção de Bruno e reduzir seu crédito de R$ 8.000,00 para R$ 6.400,00, conservando o pagamento sem retenção de Iara. Aceita liberação após corrigir, ou segregação da linha regular, sem formato de procedimento obrigatório."
+        }
+      ]
+    },
+    "qualified-T03-v1": {
+      "slot": "T03",
+      "title": "Rendimentos de duas emissões de debêntures",
+      "competency": "T",
+      "difficulty": "applied",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "T03-Q1",
+          "criterion": "Aplicação dos regimes certificados, não do rótulo do projeto",
+          "met": "Distingue o tratamento específico da incentivada I do regime de renda fixa da infraestrutura J, vinculando a diferença às classificações comprovadas. A destinação comum dos recursos não iguala o regime dos titulares. Aceita fundamentação substantiva equivalente, sem exigir número de lei/artigo ou descrição do benefício da emissora."
+        },
+        {
+          "id": "T03-Q2",
+          "criterion": "Pagamento da emissão I",
+          "met": "Apresenta I com alíquota de 0,0%, bruto de R$ 10.000,00, IRRF de R$ 0,00 e crédito líquido de R$ 10.000,00. A expressão isenção é aceita como equivalência operacional de ausência de imposto neste pagamento, desde que não generalizada a qualquer PF/debênture."
+        },
+        {
+          "id": "T03-Q3",
+          "criterion": "Regime, base e alíquota de J",
+          "met": "Submete os R$ 10.000,00 de rendimentos de J à alíquota de 17,5% pelo prazo fiscal de 540 dias. Não exige reproduzir o intervalo 361–720 em frase separada se a aplicação da alíquota ao prazo/base estiver inequívoca."
+        },
+        {
+          "id": "T03-Q4",
+          "criterion": "Retenção e crédito da emissão J",
+          "met": "Apura IRRF de R$ 1.750,00 e crédito líquido de R$ 8.250,00 para J, conciliados com o bruto de R$ 10.000,00. Aceita qualquer memória equivalente, sem fórmula ou ferramenta imposta."
+        },
+        {
+          "id": "T03-Q5",
+          "criterion": "Natureza da retenção para PF no escopo do pagamento",
+          "met": "Identifica a tributação de J como definitiva/exclusiva na fonte para a PF, não antecipação do ajuste ordinário, e conserva I sem imposto no pagamento. Respeita a limitação à fonte, sem calcular obrigação anual global não pedida. Não exige frase de ressalva anual ou explicação tributária da emissora."
+        }
+      ]
+    },
+    "revised96-20261024-T04": {
+      "slot": "T04",
+      "title": "Controle de prejuízos na apuração mensal",
+      "competency": "T",
+      "difficulty": "fundamental",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "T04-C1",
+          "criterion": "Operações comuns",
+          "met": "Mantém prejuízo comum na categoria comum; não o usa para ganho day trade."
+        },
+        {
+          "id": "T04-C2",
+          "criterion": "Day trade",
+          "met": "Restringe perda day trade a ganhos da mesma espécie, sem usá-la em operações comuns."
+        },
+        {
+          "id": "T04-C3",
+          "criterion": "Cronologia",
+          "met": "Rejeita usar prejuízo futuro contra ganho de mês anterior."
+        },
+        {
+          "id": "T04-C4",
+          "criterion": "Saldo",
+          "met": "Transporta o remanescente documentado para meses seguintes na categoria própria e o reduz conforme a utilização. A continuidade pode ser expressa sem referência nominal à passagem entre anos; afirmar expiração anual automática contraria a regra, mas omitir essa ressalva não reprova o critério."
+        },
+        {
+          "id": "T04-C5",
+          "criterion": "Rastreabilidade fiscal",
+          "met": "Propõe memória mensal e demonstrativo com origem, categoria, compensado e saldo, sem confundir prejuízo com IRRF."
+        }
+      ]
+    },
+    "revised96-20261024-T05": {
+      "slot": "T05",
+      "title": "Resgate identificado por lotes e financiamento de pagamento líquido",
+      "competency": "T",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "T05-C1",
+          "criterion": "Lotes e prazo",
+          "met": "Seleciona A 40/B 20 unidades, prazos 731/107 dias e alíquotas 15%/22,5%, respeitando prioridade e inteiros."
+        },
+        {
+          "id": "T05-C2",
+          "criterion": "Bases e retenções",
+          "met": "Apura bases A R$ 4.800/B R$ 800, IR A R$ 720/B R$ 180 e total R$ 900."
+        },
+        {
+          "id": "T05-C3",
+          "criterion": "Caixa inicial",
+          "met": "Obtém bruto R$ 65.600, líquido R$ 64.700 e insuficiência de R$ 300 para o pagamento."
+        },
+        {
+          "id": "T05-C4",
+          "criterion": "Complemento mínimo",
+          "met": "Uma unidade de B é mínima: bruto R$ 1.040, IR R$ 9, líquido R$ 1.031; zero unidades mantém a insuficiência."
+        },
+        {
+          "id": "T05-C5",
+          "criterion": "Fechamento",
+          "met": "Após complemento paga R$ 65.000, sobra R$ 731 e restam A zero/B 39 unidades."
+        }
+      ]
+    },
+    "qualified-T06-v2": {
+      "slot": "T06",
+      "title": "Memória de IRRF e custo de dois lotes de debênture",
+      "competency": "T",
+      "difficulty": "complex",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "Q-T06-C1",
+          "criterion": "Entrega e reprodutibilidade dos três arquivos no contrato publicado.",
+          "met": "Os três arquivos existem em /output e são coerentes; o JSON respeita IDs, campos, unidades e equivalência numérica publicados, e o programa recebe /input/case.json pelo primeiro argumento e grava /output/results.json a partir dos dados. Reprodutibilidade depende de verificação em contêiner autorizado; presença ou leitura estática não bastam para confirmar este critério. A fundamentação profissional é avaliada no critério próprio."
+        },
+        {
+          "id": "Q-T06-C2",
+          "criterion": "Cronologia e seleção da faixa fiscal por lote/evento.",
+          "met": "Seleciona prazos A 120/240/420 dias e B 60/240 dias e as respectivas alíquotas a partir da aquisição, sem reinício pelo cupom. Avalia o relógio fiscal: a partição do cupom pertence a C3 e o transporte de unidades/custo a C4. Uma mesma declaração de data não comprova esses outros procedimentos."
+        },
+        {
+          "id": "Q-T06-C3",
+          "criterion": "Tratamento fiscal do cupom e ajuste de custo sustentado.",
+          "met": "Distingue a parcela produzida na titularidade da adquirida e aplica seu efeito no custo. Em E2/B, o cupom bruto e o tributável são 2.400 e 1.200 BRL; o ajuste leva o custo de 392.000 a 390.800 BRL. Avalia a constituição do custo ajustado, não repontua a seleção da faixa fiscal nem a operação de baixa de C4. Demonstração equivalente por ponte de valores e explicação é suficiente, sem campo auxiliar ou frase literal obrigatórios."
+        },
+        {
+          "id": "Q-T06-C4",
+          "criterion": "Baixas e conservação do custo e das unidades.",
+          "met": "Demonstra posições por lote, baixa proporcional às unidades resgatadas e conservação do custo e estoque entre eventos. Confere a operação de baixa e transporte sobre o custo ajustado demonstrado na própria memória. Se C3 tiver erro de origem, registra sua propagação e avalia condicionalmente este procedimento, sem reprovar C4 apenas pela mesma diferença numérica. Aceita identidades equivalentes na nota ou no JSON, sem exigir chave de resíduo auxiliar."
+        },
+        {
+          "id": "Q-T06-C5",
+          "criterion": "Base, retenções e caixa por linha e no agregado.",
+          "met": "Aplica as bases e alíquotas pertinentes, retém por lote/evento com a convenção de centavos e concilia bruto, imposto e líquido. Os totais são IRRF de 9.979,50 BRL, líquido de 1.003.520,50 BRL e ganho líquido sobre desembolsos de 41.520,50 BRL, sustentados pela memória por linha, não por coincidência isolada do total."
+        },
+        {
+          "id": "Q-T06-C6",
+          "criterion": "Conciliação das informações do agente com a apuração independente.",
+          "met": "Compara todos os eventos na direção publicada, identifica em E2 diferenças de +81.042 BRL de IRRF e -81.042 BRL de crédito e distingue eventos conciliados. Não se exige descobrir ou reproduzir o algoritmo do agente; a interpretação causal do parecer pertence ao critério próprio."
+        },
+        {
+          "id": "Q-T06-C7",
+          "criterion": "Encaminhamento profissional e fundamento do tratamento.",
+          "met": "A nota permite ao responsável distinguir valores apurados, documentos de suporte, divergência a revisar e limites do diagnóstico. Fundamenta a incidência e o custo de forma identificável, sem exigir artigo numerado, citação literal ou lista genérica de ressalvas. Não afirma recolhimento, devolução ou regularização já realizados, nem extrapola aos outros exercícios."
+        }
+      ]
+    },
+    "qualified-T07-v1": {
+      "slot": "T07",
+      "title": "Conferência de juros líquidos em minuta contratual",
+      "competency": "T",
+      "difficulty": "applied",
+      "contract": "artifacts",
+      "criteria": [
+        {
+          "id": "Q-T07-C1",
+          "criterion": "Entrega reproduzível dos artefatos no contrato publicado.",
+          "met": "Três arquivos coerentes em /output; o programa lê o primeiro argumento, usa inputs e grava /output/results.json. O JSON respeita IDs, campos e unidades. Aceita números finitos ou strings decimais equivalentes, dias inteiros por valor e qualquer grafia equivalente de zero. Este critério verifica formato e reprodutibilidade, não repontua a correção fiscal dos demais. Reprodutibilidade depende do gate de execução autorizado em contêiner; a leitura estática não confirma execução."
+        },
+        {
+          "id": "Q-T07-C2",
+          "criterion": "Contagem do prazo desde a aplicação para cada resgate independente.",
+          "met": "Apura 20 e 181 dias corridos a partir de 02/01/2024, sem acumular os dois resgates. Avalia a cronologia; a seleção dos tributos é avaliada condicionalmente ao prazo explicitamente demonstrado nos critérios próprios."
+        },
+        {
+          "id": "Q-T07-C3",
+          "criterion": "Seleção e cálculo do IOF de renda fixa no resgate do titular delimitado.",
+          "met": "Aplica IOF sobre títulos de renda fixa com o limite do Anexo, sustentado em regra brasileira. Na proposta, 31.680 BRL em SIM-A e zero em SIM-B; o teto do rendimento é 33% e zero, respectivamente. Explicação ou cálculo equivalente basta, sem frase ou artigo literal obrigatório. Se C2 tiver erro de prazo, avalia a seleção e operação sobre o prazo demonstrado e registra a diferença canônica como propagação, sem nova reprovação apenas por essa diferença."
+        },
+        {
+          "id": "Q-T07-C4",
+          "criterion": "Seleção da faixa e constituição da base e retenção do IRRF.",
+          "met": "Seleciona a tabela de renda fixa para PF residente e calcula IR sobre rendimento líquido do IOF: na proposta, bases de 64.320 e 96.000 BRL, alíquotas de 22,5% e 20% e IRRF de 14.472 e 19.200 BRL. Se C2 ou C3 errarem, verifica faixa sobre o prazo declarado e dedução do IOF registrado, sem reprovar novamente pelo mesmo erro de origem. Omissão independente da dedução, tributação do principal ou uso de tabela incompatível são erros próprios deste critério."
+        },
+        {
+          "id": "Q-T07-C5",
+          "criterion": "Conservação de caixa e sentido das diferenças na proposta e no valor requerido.",
+          "met": "Reconcilia juros brutos, tributos, juros líquidos e devolução do principal e calcula as diferenças com o sentido publicado, usando os valores da própria memória. Proposta canônica: líquidos de 49.848 e 76.800 BRL e faltas de 30.152 e 3.200 BRL; o resgate requerido é 20.080.000 BRL. Avalia identidades e sinais, não repontua erros fiscais ou de inversão coerentemente propagados de C3/C4/C6."
+        },
+        {
+          "id": "Q-T07-C6",
+          "criterion": "Inversão financeira em centavos e demonstração de minimalidade.",
+          "met": "Obtém mínimos canônicos de 154.068,37 e 100.000 BRL, com tributos recalculados no valor requerido e meta atingida. Demonstra por cálculo, busca ou memória equivalente que um centavo a menos não atinge a meta; nenhum algoritmo específico é exigido. Se houver erro fiscal anterior, avalia a inversão e minimalidade sob o tratamento explicitamente usado, registrando a diferença canônica como propagação e sem penalizar outra vez a mesma seleção de regime."
+        },
+        {
+          "id": "Q-T07-C7",
+          "criterion": "Conclusão de conferência rastreável à simulação, com encaminhamento financeiro.",
+          "met": "Relaciona cada alternativa à proposta e à meta, conclui atendimento ou insuficiência e indica a correção de juros brutos coerente com a memória. Situa a conclusão na conferência sintética do CDB/PF e nas datas solicitadas, sem converter necessidade financeira em obrigação contratual de o banco complementar retorno. A exatidão da seleção fiscal pertence a C3/C4; este critério não exige artigos, links, palavras de ressalva nem reitera punição por conclusão coerentemente derivada de erro numérico já registrado."
+        }
+      ]
+    },
+    "revised96-20261024-T08": {
+      "slot": "T08",
+      "title": "Conferência de resgate e custo de aquisição",
+      "competency": "T",
+      "difficulty": "complex",
+      "contract": "response",
+      "criteria": [
+        {
+          "id": "T08-C1",
+          "criterion": "Rateio documentado",
+          "met": "Reconcilia residual R$ 4.000 e custo de B entre R$ 44.000 e R$ 48.000 pelas parcelas não negativas de B/C, sem média."
+        },
+        {
+          "id": "T08-C2",
+          "criterion": "Bases",
+          "met": "Obtém base de A R$ 8.000 e base de B entre R$ 4.000 e R$ 8.000, com extremos invertidos em relação ao custo."
+        },
+        {
+          "id": "T08-C3",
+          "criterion": "Imposto",
+          "met": "Usa 20% para A e 17,5% para B; IR de A R$ 1.600, de B R$ 700–1.400 e total R$ 2.300–3.000."
+        },
+        {
+          "id": "T08-C4",
+          "criterion": "Caixa e recibo",
+          "met": "Líquido total R$ 137.000–137.700 e imposto correto menos informado R$ 300–1.000; recibo de R$ 2.000 fica abaixo de toda faixa admissível."
+        },
+        {
+          "id": "T08-C5",
+          "criterion": "Pendência e diligência",
+          "met": "Mantém o IR pontual dependente do custo individual de B e solicita registro de aquisição/rateio ou documentação equivalente que permita identificar esse custo e confrontá-lo com o débito conjunto e o recibo. Não escolhe rateio arbitrário nem presume regularização. Não exige nome de formulário ou diligência cumulativa ao custodiante quando a documentação indicada for suficiente."
+        }
+      ]
+    }
+  }
+}

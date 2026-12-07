@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bancada-benchmark"
+version = "0.1.0"
+description = "Reusable workbench for language-model benchmark execution and scoring"
+requires-python = ">=3.11"
+dependencies = [
+  "google-genai>=1.50,<2",
+  "jsonschema>=4.26,<5",
+  "numpy>=2,<3",
+  "openai>=1.100,<3",
+  "pandas>=2.2,<4",
+  "plotly>=6,<7",
+  "pydantic>=2.10,<3",
+  "streamlit>=1.45,<2",
+  "truststore>=0.10,<1",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+reporting = [
+  "matplotlib>=3.7,<4",
+  "reportlab>=4,<5",
+]
+dev = [
+  "pytest>=8.3,<10",
+  "ruff>=0.11,<1",
+]
+
+[project.scripts]
+tcc-benchmark = "tcc_benchmark.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "model": "gpt-6.1-sol",
+  "service_tier": "Standard",
+  "currency": "USD",
+  "unit": "per_1000000_tokens",
+  "rates": {
+    "input": "2.00",
+    "cached_input": "0.10",
+    "cache_write_30min": "2.50",
+    "output": "10.00"
+  },
+  "long_context": {
+    "input_threshold_tokens": 272000,
+    "input_multiplier": "2",
+    "cached_input_multiplier": "2",
+    "output_multiplier": "1.5"
+  },
+  "accounting": {
+    "cached_input_is_subset_of_input": true,
+    "cache_write_is_subset_of_input": true,
+    "reasoning_output_is_subset_of_output": true,
+    "cache_write_treatment": "Replace the ordinary input rate for explicit cache-write tokens; this snapshot is applied only when cache-write usage is zero.",
+    "no_cache_scenario": "Price every recorded input token at the ordinary input rate; keep recorded output tokens unchanged."
+  },
+  "provenance": {
+    "source_url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "source_type": "official_model_documentation",
+    "access_date": "2026-10-26",
+    "verification_basis": "Official tariffs verified earlier in the user conversation and explicitly supplied for this offline implementation. No network request or new page capture was performed by this script.",
+    "archived_page_available": false,
+    "observed_api_invoice": false
+  }
+}

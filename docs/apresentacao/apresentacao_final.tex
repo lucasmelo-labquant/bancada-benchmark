@@ -1,0 +1,324 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage[no-math]{fontspec}
+  \setsansfont[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-SemiBold,
+    ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Ligatures=TeX]{Inter}
+  \ifXeTeX\XeTeXgenerateactualtext=1\relax\fi
+\fi
+\usepackage[brazilian]{babel}
+\usepackage{microtype,graphicx,amsmath,tikz}
+\graphicspath{{figures/}}
+\input{data/results.tex}
+
+\definecolor{navy}{HTML}{18374F}
+\definecolor{ink}{HTML}{233F50}
+\definecolor{teal}{HTML}{117166}
+\definecolor{clay}{HTML}{9B4A31}
+\definecolor{muted}{HTML}{455964}
+\definecolor{line}{HTML}{CEDBE0}
+\definecolor{panel}{HTML}{EFF4F6}
+\definecolor{mist}{HTML}{EEF6F3}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{footline}{fg=muted,bg=white}
+\setbeamercolor{panel}{fg=ink,bg=panel}
+\setbeamercolor{highlight}{fg=ink,bg=mist}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamersize{text margin left=.72cm,text margin right=.72cm}
+\newsavebox{\TCCSlideTitle}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.72cm,dp=.25cm,leftskip=.72cm,rightskip=.66cm]{frametitle}
+    \hbox to \dimexpr\paperwidth-1.38cm\relax{%
+      \sbox{\TCCSlideTitle}{\bfseries\fontsize{17.5}{19}\selectfont\insertframetitle}%
+      \ifdim\wd\TCCSlideTitle>\dimexpr\paperwidth-2.64cm\relax
+        \resizebox{\dimexpr\paperwidth-2.64cm\relax}{!}{\usebox{\TCCSlideTitle}}%
+      \else\usebox{\TCCSlideTitle}\fi
+      \hfil
+      \raisebox{-.18cm}[0pt][0pt]{\includegraphics[height=.78cm,trim=88bp 46bp 92bp 49bp,clip]{poli-minerva-negativa.png}}%
+    }%
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.22cm,dp=.14cm,leftskip=.72cm,rightskip=.72cm]{footline}
+    \fontsize{6.6}{7.2}\selectfont TCC 2026\hfill\insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}
+
+\newcommand{\subhead}[1]{\par{\color{navy}\bfseries #1}\par\vspace{.075cm}}
+\newcommand{\ruleline}{\par{\color{line}\hrule height .5pt}\par}
+\newcommand{\launchicon}[2][]{%
+  \makebox[1.10em][c]{\raisebox{-.22em}[0pt][0pt]{\includegraphics[height=1.10em,#1]{#2}}}%
+  \hspace{.43em}}
+\newcommand{\launchsample}[6][]{%
+  \raggedright
+  {\footnotesize\color{muted}\strut#6#2\par}
+  {\small\bfseries\strut#3\par}
+  \vspace{.25cm}
+  \noindent\href{#5}{\includegraphics[width=\linewidth,height=\dimexpr\linewidth*20/27\relax,#1]{#4}}\par}
+\newcommand{\takeaway}[3]{%
+  \noindent\begin{minipage}[c]{1cm}
+  \begin{tikzpicture}[x=.15cm,y=.15cm,line width=.8pt,line join=round,line cap=round]
+    \fill[mist,rounded corners=2pt] (-3.1,-3.1) rectangle (3.1,3.1);
+    \color{teal}#1
+  \end{tikzpicture}%
+  \end{minipage}\hspace{.31cm}%
+  \begin{minipage}[c]{\dimexpr\textwidth-1.33cm\relax}
+    \subhead{#2}\small #3
+  \end{minipage}\par}
+\newcommand{\documenticon}{%
+  \draw (-1.48,-2) rectangle (1.48,2);
+  \draw (-.78,.9) -- (.78,.9) (-.78,0) -- (.78,0) (-.78,-.9) -- (.24,-.9);}
+\newcommand{\scaleicon}{%
+  \draw (0,-1.8) -- (0,2) (-1,-1.8) -- (1,-1.8) (-1.9,1.1) -- (1.9,1.1);
+  \draw (-1.45,1.1) -- (-2.15,-.6) -- (-.75,-.6) -- cycle;
+  \draw (1.45,1.1) -- (.75,-.6) -- (2.15,-.6) -- cycle;}
+\newcommand{\modulesicon}{%
+  \draw (-.76,.68) rectangle (.76,2);
+  \draw (-2.18,-1.94) rectangle (-.66,-.62) (.66,-1.94) rectangle (2.18,-.62);
+  \draw (0,.68) -- (0,.04) (-1.42,-.62) -- (-1.42,.04) -- (1.42,.04) -- (1.42,-.62);}
+
+\hypersetup{pdftitle={Avaliação de modelos de linguagem no mercado financeiro brasileiro},
+  pdfauthor={Eric Kouki Yamauchi; José Vitor Feitosa de Andrade; Lucas Melo Rocha}}
+
+\begin{document}
+
+{% Capa (10 s)
+\setbeamercolor{background canvas}{bg=navy}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \clip (current page.south west) rectangle (current page.north east);
+    \node[inner sep=0pt,opacity=.085] at ([xshift=-1.95cm,yshift=-.18cm]current page.east)
+      {\includegraphics[width=11.70cm]{poli-minerva-negativa.png}};
+  \end{tikzpicture}}
+\begin{frame}[plain,noframenumbering,t]
+\color{white}
+\vspace{.39cm}
+{\small Escola Politécnica da Universidade de São Paulo\par}
+\vspace{.48cm}
+{\fontsize{24}{28}\selectfont\bfseries
+Avaliação de modelos de\par
+linguagem no mercado\par
+financeiro brasileiro\par}
+\vspace{.26cm}
+{\color{white!65!teal}\rule{2.0cm}{1.4pt}\par}
+\vspace{.23cm}
+{\small Eric Kouki Yamauchi (13680525)\par
+José Vitor Feitosa de Andrade (13682041)\par
+Lucas Melo Rocha (13680400)\par}
+\vspace{.18cm}
+{\small Orientador: Prof. Dr. Felipe Miguel Pait\par}
+\vfill
+{\scriptsize Trabalho de Conclusão de Curso\hfill 8 de dezembro de 2026\par}
+\vspace{.32cm}
+\end{frame}}
+
+% 1 (8 s)
+\begin{frame}[t]{Benchmarks no lançamento de modelos}
+\vspace{.25cm}
+{\small O que é um benchmark e para que serve?\par}
+\vspace{.41cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.31\textwidth}
+    \launchsample{OpenAI}{GPT-6.2 Astra e Sol}{lancamento_openai.png}{https://openai.com/index/introducing-gpt-6-2-astra-sol/}{\launchicon[trim=455bp 455bp 455bp 455bp,clip]{logo_openai.png}}
+  \end{column}
+  \begin{column}{.31\textwidth}
+    \launchsample[trim=33bp 8bp 34bp 8bp,clip]{Anthropic}{Fable 5.2 e Mythos 5.2}{lancamento_anthropic.png}{https://www.anthropic.com/claude-fable-and-mythos-5-2}{\launchicon[height=1.00em]{logo_claude.png}}
+  \end{column}
+  \begin{column}{.31\textwidth}
+    \launchsample[trim=135bp 4bp 136bp 3bp,clip]{Google DeepMind}{Gemini 4 Neon}{lancamento_google.png}{https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/}{\launchicon{logo_gemini.png}}
+  \end{column}
+\end{columns}
+\vspace{.33cm}
+{\scriptsize\color{muted} Fontes: OpenAI; Anthropic; Google.\par}
+\end{frame}
+
+% 2 (25 s)
+\begin{frame}[t]{Motivação e recorte}
+\vspace{.45cm}
+{\color{navy}\LARGE\bfseries Qual modelo resolve tarefas do mercado\par
+financeiro brasileiro e a que custo?\par}
+\vspace{.45cm}
+\ruleline
+\vspace{.39cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.46\textwidth}
+  \subhead{Tarefas do domínio}
+  \small Aplicar regras e convenções brasileiras de precificação, liquidação e tributação.
+  \end{column}
+  \begin{column}{.48\textwidth}
+  \subhead{Comparação experimental}
+  \small Medir qualidade da resposta e custo por questão, com e sem referências técnicas.
+  \end{column}
+\end{columns}
+\end{frame}
+
+% 3 (40 s)
+\begin{frame}[t]{Protocolo de avaliação}
+\vspace{.23cm}
+{\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  stage/.style={align=center,rounded corners=2.5pt,line width=.55pt,inner sep=4pt,
+                text=navy,draw=line,font=\small},
+  entry/.style={stage,fill=panel,text width=4.12cm,inner xsep=5pt,minimum height=1.49cm},
+  wire/.style={draw=muted!80,line width=.7pt},
+  flowarrow/.style={wire,->,>=stealth}
+]
+  \path[use as bounding box] (0,-.09) rectangle (14.35,6.62);
+  \node[entry] (items) at (2.27,5.85)
+    {\textbf{\TalkCount{} questões}\\[-1pt]
+     {\footnotesize Sete competências}\\[-2pt]
+     {\footnotesize \TalkArtifacts{} tarefas com arquivos}};
+  \node[entry] (profile) at (7.18,5.85)
+    {\textbf{Modelo escolhido}\\[-1pt]
+     {\footnotesize Versão e esforço}\\[-2pt]
+     {\footnotesize de raciocínio}};
+  \node[entry] (sources) at (12.08,5.85)
+    {\textbf{Condição documental}\\[-1pt]
+     {\footnotesize C0, C1 ou C2}};
+
+  \node[stage,fill=navy,draw=navy,text=white,minimum width=5.55cm,minimum height=1.21cm]
+    (bench) at (7.18,3.87)
+    {\textbf{Bancada de execução (harness)}\\[-1pt]
+     {\footnotesize Acesso ao modelo por API ou CLI}\\[-2pt]
+     {\footnotesize Python isolado por questão}};
+  \node[stage,fill=white,minimum width=5.55cm,minimum height=.58cm]
+    (deliveries) at (7.18,2.54) {Respostas e arquivos};
+  \node[stage,fill=panel,minimum width=5.55cm,minimum height=.82cm]
+    (grade) at (7.18,1.40)
+    {\textbf{Correção}\\[-2pt]{\footnotesize Critérios binários: 0 ou 1}};
+  \node[stage,fill=white,minimum width=3.53cm,minimum height=.82cm]
+    (rubric) at (2.27,1.40) {Gabarito e rubrica};
+  \node[stage,fill=mist,draw=teal!40,text=teal,minimum width=5.55cm,minimum height=.67cm]
+    (score) at (7.18,.29) {\textbf{Nota média do perfil}};
+
+  \coordinate (join) at (7.18,4.89);
+  \draw[wire] (items.south) |- (join) -| (sources.south);
+  \draw[wire] (profile.south) -- (join);
+  \draw[flowarrow] (join) -- (bench.north);
+  \draw[flowarrow] (bench.south) -- (deliveries.north);
+  \draw[flowarrow] (deliveries.south) -- (grade.north);
+  \draw[flowarrow] (rubric.east) -- (grade.west);
+  \draw[flowarrow] (grade.south) -- (score.north);
+\end{tikzpicture}\par}
+\end{frame}
+
+% 4 (41 s)
+\begin{frame}[t]{Tarefa: atribuição de PnL de uma debênture}
+\vspace{.25cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.46\textwidth}
+  \subhead{Dados fornecidos}
+  \small Fluxos de amortização, posição e curvas de juros e spread na abertura e no fechamento.
+  \end{column}
+  \begin{column}{.48\textwidth}
+  \subhead{Entrega solicitada}
+  \small Código Python, resultados estruturados e memória de cálculo que explique o lucro ou prejuízo.
+  \end{column}
+\end{columns}
+\vspace{.28cm}
+\begin{beamercolorbox}[wd=\textwidth,sep=.19cm]{panel}
+\textbf{Gabarito: efeito das curvas sobre o preço unitário}\par
+\vspace{.14cm}
+{\centering\small\(\displaystyle
+\Delta P \simeq \frac{\partial P}{\partial r}\Delta r
++\frac{\partial P}{\partial s}\Delta s
++\frac{1}{2}\frac{\partial^{2}P}{\partial r^{2}}(\Delta r)^2
++\frac{\partial^{2}P}{\partial r\,\partial s}\Delta r\Delta s
++\frac{1}{2}\frac{\partial^{2}P}{\partial s^{2}}(\Delta s)^2
+\)\par}
+\end{beamercolorbox}
+\vspace{.22cm}
+\subhead{Critérios de correção}
+{\fontsize{10.0}{12.6}\selectfont
+\(\bullet\)\enspace Reproduzir os resultados com o código entregue e os dados fornecidos.\par
+\(\bullet\)\enspace Reconciliar a variação do patrimônio sem duplicar fluxos ou custos.\par
+\(\bullet\)\enspace Separar carrego, rolldown, juros e spread e medir o erro de Taylor por reprecificação.\par}
+\end{frame}
+
+% 5 (38 s)
+\begin{frame}[t]{Desempenho por condição}
+\vspace{.18cm}
+{\small Pontuação média por modelo e perfil.\par}
+\vspace{.32cm}
+{\centering\includegraphics[width=\textwidth]{desempenho_condicoes.pdf}\par}
+\vspace{.34cm}
+{\centering\footnotesize\color{muted} Ganho médio em relação a C0\par}
+\vspace{.10cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.48\textwidth}\centering
+  {\large\bfseries +\TalkRetrievalDelta{} p.p.}\par
+  {\small Busca automática (C2)}
+  \end{column}
+  \begin{column}{.48\textwidth}\centering
+  {\large\bfseries +\TalkSelectionDelta{} p.p.}\par
+  {\small Trechos selecionados (C1)}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% 6 (51 s)
+\begin{frame}[c]{Custo e desempenho por condição}
+\centering\includegraphics[width=\textwidth,height=6.25cm,keepaspectratio]{custo_desempenho_condicoes.pdf}\par
+\end{frame}
+
+% 7 (30 s)
+\begin{frame}[t]{Exemplo de impacto: tributação em debêntures}
+\vspace{.24cm}
+{\fontsize{10.4}{12.5}\selectfont Duas emissões para infraestrutura pagam \textbf{R\$\,10.000} de rendimento cada.\\
+O benefício fiscal é do investidor em uma emissão e da empresa emissora na outra.\par}
+\vspace{.32cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.662\textwidth}
+    \subhead{Sem referências (C0)}
+    {\footnotesize\color{muted} Imposto indicado para a emissão tributável\par}
+    \vspace{.15cm}
+    % Three distinct amounts in the archived cash-payment instructions.
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      \path[use as bounding box] (0,-.28) rectangle (9.55,2.84);
+      \draw[line,line width=.6pt] (3.87,.02) -- (3.87,2.34);
+      \draw[teal!65,densely dashed,line width=.7pt] (7.40,.02) -- (7.40,2.34);
+      \node[above,font=\scriptsize,text=teal,inner sep=2pt] at (7.40,2.34) {Valor esperado};
+      \foreach \name/\amount/\y/\tone/\amountlabel in {
+        {DeepSeek e Sonnet}/0/1.99/clay/{R\$\,0},
+        {Luna e GLM}/1500/1.18/clay/{R\$\,1.500},
+        {Sol e Opus}/1750/.37/teal/{R\$\,1.750}}
+      {
+        \pgfmathsetmacro{\endpoint}{3.87+3.53*\amount/1750}
+        \node[anchor=west,font=\small,inner sep=0] at (0,\y) {\name};
+        \draw[\tone,line width=2pt] (3.87,\y) -- (\endpoint,\y);
+        \fill[\tone] (\endpoint,\y) circle[radius=2.55pt];
+        \node[anchor=east,font=\small\bfseries,text=\tone,inner sep=0] at (9.42,\y) {\amountlabel};
+      }
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{.306\textwidth}
+    \begin{beamercolorbox}[wd=\linewidth,sep=.24cm]{highlight}
+      \textbf{Com referências}\par
+      \vspace{.90cm}
+      {\color{teal}\LARGE\bfseries 6 de 6}\par
+      \vspace{.48cm}
+      {\fontsize{10.0}{12.0}\selectfont perfis indicaram\\\mbox{R\$\,1.750 corretamente}}\par
+      \vspace{.22cm}
+    \end{beamercolorbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% 8 (37 s)
+\begin{frame}[t]{Contribuições e conclusões}
+\vspace{.29cm}
+\takeaway{\documenticon}{Referências técnicas}{Fornecer os trechos pertinentes junto dos dados do caso elevou a pontuação dos seis perfis.}
+\vspace{.25cm}\ruleline\vspace{.24cm}
+\takeaway{\scaleicon}{Custo e risco operacional}{Escolher o perfil de acordo com as consequências de um erro. O Sol teve \TalkSolIntegralCOne{} de \TalkCount{} entregas integrais mesmo com trechos selecionados.}
+\vspace{.25cm}\ruleline\vspace{.24cm}
+\takeaway{\modulesicon}{Bancada reutilizável}{O protocolo pode ser aplicado a outros modelos e domínios, com novos casos, referências e critérios.}
+\end{frame}
+
+\end{document}

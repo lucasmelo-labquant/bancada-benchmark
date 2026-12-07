@@ -1,0 +1,13 @@
+{
+  "models": [
+    {
+      "key": "meu-perfil",
+      "provider": "fireworks",
+      "model_id": "ACCOUNTS_MODEL_ID",
+      "display_name": "Meu perfil",
+      "enabled": false,
+      "supports_json_schema": true,
+      "supports_web_search": false
+    }
+  ]
+}

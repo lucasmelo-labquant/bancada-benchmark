@@ -1,0 +1,35 @@
+{
+  "conditions": ["C0", "C1", "C2"],
+  "references": [
+    {
+      "chunk_id": "manual-vibracao",
+      "document_id": "manual-oficina",
+      "document_title": "Manual fictício: vibração da bomba",
+      "text": "Vibração da bomba: acima de 7 mm/s, parar a bomba para inspeção."
+    },
+    {
+      "chunk_id": "manual-ferramentas",
+      "document_id": "manual-oficina",
+      "document_title": "Manual fictício: ferramentas da oficina",
+      "text": "Devolver as ferramentas limpas e guardar as chaves no armário."
+    }
+  ],
+  "items": [
+    {
+      "item_id": "oficina-01",
+      "version": "1",
+      "prompt": "Segundo o manual da oficina, o que fazer com a bomba após a leitura de vibração? Informe o limite aplicável.",
+      "case_data": "Vibração medida na bomba: 8 mm/s.",
+      "labels": {"competencia": "procedimento"},
+      "selected_reference_ids": ["manual-vibracao"]
+    },
+    {
+      "item_id": "oficina-02",
+      "version": "1",
+      "prompt": "Com o material do estoque, quantos conjuntos completos é possível montar e quantas porcas sobram?",
+      "case_data": "Cada conjunto usa 2 parafusos e 3 porcas. O estoque tem 10 parafusos e 18 porcas.",
+      "labels": {"competencia": "calculo"},
+      "selected_reference_ids": []
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Evidence manifests bind raw bytes, including historical CRLF/mixed files.
+# Do not normalize frozen research files when adding or checking out.
+* -text

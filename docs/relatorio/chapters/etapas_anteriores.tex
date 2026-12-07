@@ -1,0 +1,437 @@
+\section{Etapas anteriores do projeto}
+\label{sec:evolucao}
+
+A viabilidade de construir e manter sistemas especialistas com modelos de linguagem foi o ponto de partida da proposta, cujo estudo se organizou em três frentes: fundamentos dos modelos, escala e custos, e aplicação a um domínio específico.
+
+\subsection{Proposta original e formação técnica}
+
+\subsubsection{Viabilidade de sistemas especialistas}
+
+A questão inicial era como construir sistemas de IA de baixo custo para equipes que dispõem de orçamento e infraestrutura limitados. Para isso, a proposta definiu como caminho principal partir de modelos pré-treinados com pesos abertos, que a organização pode obter e executar conforme a licença, e investigar sua adaptação a um domínio específico, com ênfase na execução local. A formação técnica e a comparação econômica serviriam para determinar quais partes do sistema uma pequena organização poderia operar por conta própria e quais poderia contratar. O contexto acadêmico delimitava os recursos para experimentar; pequenas empresas e, na etapa seguinte, startups foram consideradas como possíveis usuárias das soluções estudadas \cite{tccproposta,tccprimeiro,tccsegundo}.
+
+Para dimensionar uma placa de vídeo, a equipe precisaria calcular quanta memória (VRAM) seria ocupada pelos pesos e pelo estado da inferência, considerando que a quantidade de parâmetros e a precisão numérica determinam o espaço dos pesos, enquanto o contexto, o atendimento simultâneo e o ajuste fino impõem requisitos adicionais de memória. A potência de cálculo da GPU e a largura de banda da memória influenciam o tempo de processamento da entrada e a quantidade de tokens gerados por segundo. Embora a redução da precisão dos pesos ou o uso de memória unificada ajudassem a acomodar o modelo, a escolha do equipamento dependeria também da latência aceitável e do volume de consultas.
+
+O dimensionamento preliminar separou o espaço dos pesos do restante da memória usada na execução. Em primeira aproximação, armazenar $N$ parâmetros a $b$ bits por parâmetro requer $Nb/8$ bytes para os pesos, de modo que a redução de 16 para 4 bits diminui essa parcela a um quarto na representação ideal. O formato dos pesos pode acrescentar informações de quantização, e o ambiente de execução precisa reservar espaço para operações intermediárias e para o contexto. Foi com esse tipo de estimativa que o Relatório~2 examinou configurações com 24 e 32~GB de VRAM e com 64~GB de memória unificada \cite{tccsegundo}. A memória unificada é compartilhada com o restante do sistema, razão pela qual, na seleção do equipamento, interessa quanto desse espaço fica disponível para a inferência.
+
+A análise econômica deveria relacionar a capacidade necessária ao investimento e ao volume de uso. Na instalação própria, adquirir mais memória pode significar mudar de classe de equipamento, elevando o investimento inicial, ao qual se somam, ao longo da operação, os custos de energia, manutenção e tempo de equipe. Na nuvem, o aluguel de uma configuração com mais memória eleva o custo de manter a capacidade disponível, enquanto uma API cobra conforme as unidades de consumo previstas pelo fornecedor. As assinaturas oferecem outra forma de acesso, com preço recorrente, canais e franquias próprios. A comparação deveria mostrar quando cada arranjo faria sentido sob diferentes volumes de consultas e requisitos de atendimento. O estudo técnico-econômico examinou os cenários de API e infraestrutura própria descritos na Seção~\ref{sec:historico-custos}; o uso de assinaturas seria retomado na bancada experimental.
+
+A hipótese de especialização era que um modelo menor, se adaptado à tarefa e apoiado por informação pertinente, poderia atender aos requisitos a um custo inferior ao de um modelo generalista maior. Para examinar essa hipótese, o tamanho do modelo entrava no dimensionamento, e a adequação das respostas seria medida no domínio. A proposta previa combinar o ajuste fino com exemplos, a consulta a documentos técnicos e rotinas determinísticas de cálculo: o modelo interpretaria o pedido, escolheria a regra aplicável e explicaria o resultado obtido com a rotina. O projeto precisaria, portanto, de exemplos para adaptação, de fontes que pudessem ser consultadas durante o uso e de casos separados para medir o desempenho.
+
+A proposta reservou o primeiro semestre ao estudo dos fundamentos dos modelos, dos efeitos da escala, dos custos e das técnicas de adaptação, com o objetivo de definir o protótipo. Para o segundo semestre, previa escolher o modelo e o ambiente de execução, implementar a consulta documental e as rotinas de cálculo e, por fim, comparar o sistema construído com alternativas comerciais. A Tabela~\ref{tab:trajetoria}, ao fim desta seção, confronta esse planejamento com as atividades realizadas.
+
+\subsubsection{Estudo dos fundamentos de LLMs}
+
+Nesta etapa, procurou-se investigar como uma LLM transforma a entrada em resposta e quais componentes podem ser modificados para especializá-la. Para isso, o Relatório~1 abordou a evolução das arquiteturas recorrentes até o Transformer e estudou quatro conceitos centrais para a adaptação: (i) tokenização e representação vetorial; (ii) arquitetura Transformer e autoatenção; (iii) treinamento e geração autorregressiva; e (iv) janela de contexto \cite{tccprimeiro,vaswani2017attention}.
+
+\paragraph{Tokenização e representação vetorial.} O tokenizador divide o texto em unidades de um vocabulário, que podem corresponder a palavras, fragmentos ou sinais. O estudo examinou a codificação por pares de bytes (BPE), que reúne unidades frequentes para formar esse vocabulário. A cada token associa-se um vetor aprendido no treinamento, e o modelo também incorpora a posição dos tokens na sequência.
+
+\paragraph{Arquitetura Transformer e autoatenção.} As redes recorrentes propagam um estado de uma posição para a seguinte, enquanto a autoatenção do Transformer permite combinar diretamente informações de posições distintas. Na arquitetura original, mostrada na Figura~\ref{fig:historico-transformer}, o codificador processa a sequência de entrada, e o decodificador consulta essa representação ao gerar a saída. Em um modelo de linguagem que usa apenas o decodificador, o enunciado e os tokens já produzidos compõem a mesma sequência, e uma máscara impede o acesso a posições futuras.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{transformer_alammar.png}
+\caption{Transformer com codificador (à esquerda) e decodificador (à direita). O esquema mostra onde ocorrem a autoatenção e a atenção do decodificador à saída do codificador. Fonte: Alammar \cite{alammar2018illustrated}, referência usada no Relatório~1.}
+\label{fig:historico-transformer}
+\end{figure}
+
+Em uma camada de autoatenção, a representação de cada posição é projetada em consultas, chaves e valores. O produto entre consultas e chaves determina os pesos de associação utilizados para combinar os valores. A operação pode ser escrita como
+\[
+  \operatorname{Atenção}(Q,K,V)
+  =\operatorname{softmax}\!\left(\frac{QK^\mathsf{T}}{\sqrt{d_k}}\right)V ,
+\]
+em que $d_k$ é a dimensão das chaves. Cabeças diferentes usam projeções distintas para combinar a informação disponível, e a saída da atenção passa por blocos de transformação não linear, com conexões residuais e normalização.
+
+O Relatório~1 examinou a codificação posicional usada na arquitetura original, na qual um vetor de posição é somado à representação de entrada, de modo que as camadas de atenção recebam informação sobre a ordem da sequência. As saídas das cabeças de atenção são concatenadas e projetadas para a dimensão usada no bloco; a rede de transformação não linear é aplicada a cada posição e as conexões residuais conservam um caminho direto para a informação da camada anterior \cite{tccprimeiro,vaswani2017attention}. As projeções do bloco foram estudadas também porque são pontos em que se pode aplicar um ajuste de baixo posto.
+
+\paragraph{Treinamento e geração autorregressiva.} No pré-treinamento de um modelo autorregressivo, a rede aprende a prever o próximo token, e a retropropagação permite calcular, a partir dos erros de previsão, os gradientes usados para ajustar os parâmetros. Na geração, os parâmetros permanecem fixos: o modelo acrescenta um token à sequência e usa o contexto resultante para prever o seguinte. Essa diferença permitiu distinguir duas intervenções: ajustar parâmetros com exemplos da tarefa ou manter os pesos fixos e fornecer, na entrada, a cláusula aplicável ao caso.
+
+Para uma sequência de tokens $x_1,\ldots,x_T$, o primeiro relatório apresentou a perda de treinamento como a soma do logaritmo negativo da probabilidade atribuída a cada token observado:
+\[
+  \mathcal{L} = -\sum_{t=1}^{T} \log P(x_t\mid x_1,\ldots,x_{t-1}).
+\]
+Quando o modelo atribui baixa probabilidade ao token observado, essa parcela contribui mais para a perda. O ajuste dos pesos usa a informação de muitas sequências e permite aproveitar exemplos do domínio para orientar o comportamento do modelo \cite{tccprimeiro}, o que, para o projeto, implicava preparar dados de adaptação e reservar casos de avaliação distintos. Uma convenção sujeita a mudanças, como uma regra definida pela edição de um manual, também poderia ser fornecida no momento do uso.
+
+\paragraph{Janela de contexto.} Uma chamada precisa acomodar o enunciado, o material de consulta e a resposta dentro do limite de tokens do modelo. Para consultar manuais extensos, a equipe estudou como enviar apenas as passagens pertinentes, e a bancada passou a guardar o material enviado por tentativa para permitir a conferência posterior.
+
+\subsubsection{Adaptação sem treinamento completo}
+
+Treinar um modelo de grande porte do início foi considerado incompatível com a infraestrutura disponível, por isso o trabalho passou a examinar formas de utilizar pesos pré-treinados. Uma das alternativas estudadas foi a adaptação de baixo posto, LoRA: em vez de atualizar uma matriz de pesos inteira, mantém-se a matriz original e aprende-se uma atualização representada pelo produto de duas matrizes menores \cite{hu2021lora}, o que reduz o número de parâmetros treináveis. O método poderia ser usado para ajustar formato, vocabulário ou comportamento, mas a eventual melhora em tarefas financeiras precisaria ser verificada em dados separados dos usados no ajuste.
+
+Para uma matriz $W$ de dimensões $d\times k$, o estudo escreveu a atualização como $W'=W+BA$, com $B$ de dimensões $d\times r$ e $A$ de dimensões $r\times k$, de modo que se treinam $r(d+k)$ parâmetros nessa atualização. No exemplo numérico do Relatório~1, $d=k=4\,096$ e $r=8$: a matriz original tem cerca de 16,8 milhões de entradas e o par de matrizes acrescenta 65.536 parâmetros treináveis \cite{tccprimeiro}. A comparação diz respeito a uma projeção. A memória para carregar o modelo base continua necessária, além dos recursos de treinamento dos adaptadores. A técnica permaneceu como alternativa de especialização; a avaliação final empregou modelos disponíveis sem treinamento adicional pelo grupo.
+
+A segunda alternativa foi fornecer informação no momento da consulta, por geração aumentada por recuperação (RAG), em que um recuperador localiza passagens em uma coleção e o gerador recebe os trechos selecionados junto com a pergunta \cite{lewis2020rag}. Em uma aplicação que precisa acompanhar revisões de manuais, esse desenho permite atualizar o acervo sem treinar novamente o modelo. Sua qualidade depende da preparação do texto, da escolha dos trechos e da capacidade de interpretar a evidência. A decisão de colocar passagens selecionadas em uma condição e recuperação automática em outra decorre dessa decomposição.
+
+A análise de implantação considerou pesos quantizados em quatro bits para estimar quais equipamentos locais poderiam acomodar os modelos, uma vez que a redução do espaço ocupado pelos pesos deixa mais memória para o estado associado ao contexto. O cálculo serviu à triagem de equipamentos, mas, para escolher uma configuração de operação, ainda seria preciso medir a velocidade e o desempenho nas tarefas com o modelo quantizado.
+
+\subsubsection{Escolha da aplicação financeira}
+
+Para aplicar o estudo de arquitetura, memória e adaptação a um problema delimitado, a equipe escolheu o mercado financeiro brasileiro, familiar aos autores, e propôs começar pela precificação de ativos \cite{tccproposta,tccprimeiro}. Nesse domínio, uma rotina pode calcular corretamente com os dados que recebeu e ainda assim produzir um preço errado por usar o indexador, o calendário ou a versão da regra inadequados. Em uma debênture, por exemplo, a escritura define o calendário de amortizações, enquanto um manual pode estabelecer a atualização do valor nominal, combinação que permite testar se o sistema interpreta condições contratuais e convenções locais, além de executar a aritmética.
+
+As avaliações em português brasileiro já incluem perguntas de matemática financeira, risco e regulação, bem como a geração de comentários sobre fatos relevantes \cite{hopfptbrfinance,assis2026financialcommentaries}. Neste projeto, a precificação foi o ponto de partida para propor tarefas operacionais e quantitativas que exigissem aplicar convenções brasileiras, com a exigência adicional de que o valor calculado, a regra adotada e a decisão pudessem ser conferidos a partir do dossiê.
+
+\subsection{Alternativas de implantação e estudo de custos}
+\label{sec:historico-custos}
+
+\subsubsection{Estratégias examinadas}
+
+O estudo econômico comparou três arranjos de operação. Na estratégia S1, uma API dá acesso a modelos proprietários, ficando a infraestrutura de inferência a cargo do fornecedor e a equipe paga pelo serviço, com controle limitado sobre pesos e execução. Essa estratégia fornecia uma referência para comparar a qualidade obtida com alternativas abertas. Na estratégia S2, o serviço também é gerenciado, mas disponibiliza modelos com pesos acessíveis sob suas licenças, o que permite testar diferentes famílias sem instalar um servidor e, quando licença e implementação permitirem, considerar outro provedor ou uma implantação própria.
+
+Na estratégia S3, a equipe opera o modelo em equipamento sob seu controle, o que dá mais autonomia sobre os dados e os pesos, mas transfere à equipe a aquisição, a instalação, a manutenção e a responsabilidade pela disponibilidade do sistema. A análise dimensionou a memória necessária para carregar os modelos e estimou os custos de operação, mas, para equiparar o serviço local ao contratado, ainda seria necessário medir a vazão, a latência e a capacidade de atender a solicitações simultâneas.
+
+A distinção entre execução gerenciada e aluguel de hardware foi importante no planejamento. O provedor de S2 mantém o servidor de inferência e expõe uma interface de chamadas, enquanto, para aproveitar o mesmo modelo em infraestrutura própria ou numa GPU alugada, a equipe precisa configurar o ambiente que carrega os pesos, distribui as solicitações e acompanha o uso da memória. Na execução gerenciada, preservar o histórico de uma consulta e decidir que referências enviar continuam sendo tarefas da aplicação, conforme o serviço usado, responsabilidades que afetam tanto a estimativa de custo quanto o tempo que a equipe tem para desenvolver a aplicação \cite{tccsegundo}.
+
+\subsubsection{Premissas e cálculo do custo}
+
+O Relatório~2 reuniu tarifas de API em um catálogo de ofertas e comparou o custo de uso com o de adquirir e operar equipamentos próprios \cite{tccsegundo}. A Tabela~\ref{tab:historico-economia} reproduz as premissas da análise. Para um volume mensal $v$, em milhões de tokens, a despesa mensal de API em dólares foi calculada como $v(0{,}70p_e+0{,}30p_s)$, em que $p_e$ e $p_s$ são os preços por milhão de tokens de entrada e de saída. Na simulação, as tarifas foram convertidas para reais a um câmbio fixo de R\$~5,50 por dólar.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Premissas econômicas principais do estudo de implantação. Fonte: Relatório~2 \cite{tccsegundo}.}
+\label{tab:historico-economia}
+\begin{tabularx}{\textwidth}{@{}L{6.0cm}Y@{}}
+\toprule
+\textbf{Parâmetro} & \textbf{Valor adotado} \\
+\midrule
+Moeda principal & Real brasileiro (R\$) \\
+Conversão de custos em dólar & Taxa de câmbio de referência mantida constante na simulação \\
+Energia local & R\$ 0,80/kWh \\
+Horizonte econômico & 5 anos \\
+Volumes simulados & 10M, 30M, 100M e 300M tokens/mês \\
+Mix de tokens para API & 70\% input e 30\% output \\
+Uso local modelado & 8 horas/dia, 21 dias úteis/mês \\
+Taxa de desconto para fluxos em R\$ & 14,25\% a.a., alinhada à Selic usada como referência \cite{bcb2026} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nos cenários locais, a simulação calculou o consumo de energia usando a potência do equipamento e a jornada fixa de uso da tabela, enquanto a manutenção foi estimada como proporção do investimento inicial. A projeção a valor presente também incluiu a substituição do equipamento no quarto ano, abatido o valor residual estimado na troca.
+
+\subsubsection{Comparação de custos e escolha da estratégia de execução}
+
+A Figura~\ref{fig:historico-tco} compara as medianas das APIs proprietárias (S1) e gerenciadas de pesos abertos (S2) com três configurações locais (S3). As medianas de S2 permaneceram abaixo das de S1 e, nos dois menores volumes simulados, também abaixo dos três cenários locais, enquanto, no maior volume, o custo projetado dos três equipamentos ficou abaixo de ambas as medianas de API. Para interpretar esse cruzamento como ponto de equilíbrio operacional, seria necessário demonstrar que o equipamento atende à demanda e oferece qualidade de resposta comparável. No gráfico original, o fluxo de API foi descontado em dólares a 5\% ao ano e convertido para reais, enquanto o fluxo de hardware em reais foi descontado a 14,25\% ao ano.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_tco_sensitivity.png}
+\caption{Valor presente em cinco anos por estratégia e volume. As configurações locais são RTX~4090 (\textit{mid}), RTX~5090 (\textit{high}) e Mac mini M4 Pro com 64\,GB. À direita, mínimos, medianas e máximos das tarifas de API por volume, convertidos em valor presente. Fonte: gráfico original do Relatório~2 \cite{tccsegundo}.}
+\label{fig:historico-tco}
+\end{figure}
+
+A Figura~\ref{fig:historico-s3} detalha os desembolsos de S3, entre os quais a compra do equipamento constitui a maior parcela em todas as configurações exibidas. Para a equipe, o investimento inicial e o esforço de manter a infraestrutura tornavam a execução local impraticável como primeira bancada. Para empresas pequenas, o mesmo investimento imobiliza capital com demanda ainda incerta e, se os requisitos de memória e processamento dos modelos mudarem antes da amortização do equipamento, a substituição pode antecipar novos gastos. Enquanto houver tarifas de API baixas em relação a esse desembolso, a contratação por uso permite testar mais modelos e ajustar a despesa conforme a demanda.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_infra_custo_total.png}
+\caption{Composição do custo acumulado da infraestrutura própria em cinco anos: aquisição inicial (CapEx), energia e manutenção. O gráfico decompõe esses gastos e não corresponde ao cálculo de valor presente da Figura~\ref{fig:historico-tco}, que incorpora desconto e reposição. Fonte: gráfico original do Relatório~2 \cite{tccsegundo}.}
+\label{fig:historico-s3}
+\end{figure}
+
+Na simulação, o gasto de API cresce com a demanda e a capacidade instalada é mantida fixa. Caso a procura supere a vazão de um equipamento, a instalação própria pode exigir uma nova aquisição, enquanto um uso menor do que o previsto deixa parte da capacidade ociosa. A análise ajudou a identificar esse risco de dimensionamento e a justificar por que a escolha do equipamento deveria ser retomada depois de medir a demanda e o desempenho na tarefa \cite{tccsegundo}.
+
+A análise indicou o uso de APIs gerenciadas de modelos de pesos abertos como primeira opção para a bancada, mas ainda faltava saber se os modelos mais baratos usavam as convenções brasileiras corretamente e quais tarefas justificavam pagar mais por outro sistema. Para responder a isso, o trabalho passou a medir a qualidade das entregas em tarefas de domínio e a compará-la com o custo das chamadas.
+
+\subsection{Desenho do benchmark financeiro}
+
+\subsubsection{Mudança de ordem e de escopo}
+
+O desenho do benchmark manteve a precificação de títulos como uma família de tarefas e incorporou atividades como reconciliar posições, aplicar normas e identificar pendências. Em uma tarefa de liquidação, por exemplo, passou a interessar se o modelo identifica o documento ou a confirmação que falta para encerrar o evento, enquanto, nos problemas de cálculo, a seleção da convenção aplicável passou a fazer parte do pedido.
+
+A proposta previa avaliar o sistema de precificação depois de escolher um modelo, implementá-lo e integrar a consulta aos manuais, ordem que o Relatório~2 inverteu: a equipe prepararia casos de referência antes de escolher o modelo. Com o mesmo caso, era possível repetir a consulta por outras formas de acesso e mudar apenas o material documental entre condições. Um preço divergente poderia, então, ser investigado a partir da convenção citada, do trecho recebido e da rotina de cálculo usada na resposta.
+
+O SWE-bench foi estudado como medida de resolução de problemas em repositórios de código, e o MMLU-Pro, como avaliação de múltipla escolha em diferentes áreas \cite{jimenez2024swebench,wang2024mmlupro}. Na elaboração das tarefas financeiras, o grupo usou referências mais próximas dos procedimentos que pretendia testar: FinanceBench para vincular a evidência à resposta, FinQA para registrar as operações de cálculo e LegalBench-RAG para localizar a passagem pertinente dentro do documento \cite{islam2023financebench,chen2021finqa,pipitone2024legalbenchrag}.
+
+O aproveitamento dessas referências ocorreu na construção de cada item: uma pergunta baseada em documento precisava indicar onde a evidência podia ser encontrada e em que medida sustentava a resposta, enquanto, em cálculo, a equipe precisava poder refazer as operações a partir dos mesmos dados. Em um problema de precificação, por exemplo, olhar apenas o valor final dificultaria saber se a resposta adotou a data-base errada ou errou a conta depois de escolher a data correta. Registrar a convenção e as operações intermediárias no gabarito facilitou a comparação com a memória de cálculo entregue pelo modelo, e o enunciado passou a fornecer os dados da operação e a pedir os resultados necessários à correção.
+
+\subsubsection{Itens, fontes e condições documentais}
+
+A Tabela~\ref{tab:historico-exemplos} reproduz os exemplos usados no Relatório~2 para especificar os itens da bancada. Na precificação, o gabarito podia ser obtido por um programa de referência; em uma recomendação ao cliente, era preciso identificar quais elementos da justificativa seriam avaliados, enquanto o caso de informação insuficiente já previa avaliar se o modelo indicava o dado necessário para concluir. Os cinco exemplos documentam o desenho inicial, anterior aos ensaios com modelos.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Exemplos do conjunto demonstrativo de especificação do benchmark. Fonte: Relatório~2 \cite{tccsegundo}.}
+\label{tab:historico-exemplos}
+\begin{tabularx}{\textwidth}{@{}L{2.35cm}L{2.35cm}YL{2.3cm}@{}}
+\toprule
+\textbf{Fonte} & \textbf{Tipo de tarefa} & \textbf{Pergunta resumida} & \textbf{Modo de avaliação} \\
+\midrule
+ANBIMA & Convenção operacional & Distinguir suitability, perfil e adequação de produto em uma recomendação. & Rubrica humana \\
+Cálculo financeiro & Precificação & Precificar uma debênture simplificada com yield e tabela de amortização. & Script determinístico \\
+Cálculo financeiro & Fixing & Aplicar CDI ou IPCA segundo a convenção definida no enunciado. & Script determinístico \\
+ANBIMA + B3 & Multi-contexto & Integrar material de distribuição e convenção operacional anexados. & Rubrica + contexto \\
+Contexto insuficiente & Abstenção & Explicitar a lacuna documental e indicar evidência adicional necessária. & Abstenção verificada \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O grupo preferiu perguntas abertas, inclusive quando materiais de certificação inspiravam o tema, pois, nesse formato, o candidato tem de formular a decisão e demonstrar como chegou a ela. Nos itens numéricos, a especificação passou a registrar resultado, unidade, tolerância e memória de cálculo, enquanto, para as respostas qualitativas, a equipe identificou os fatos, as referências e as decisões esperadas. Os critérios precisavam admitir formulações equivalentes e se concentrar no conteúdo pedido.
+
+O material de certificação ajudou a identificar conhecimentos esperados de profissionais, como adequação de produtos e deveres de informação, mas a transformação de um tema em caso aberto exigia explicitar quem toma a decisão, quais documentos estão disponíveis e qual informação precisa constar na resposta. Na Tabela~\ref{tab:historico-exemplos}, isso aparece na recomendação de produto e na abstenção: a correção precisa verificar, respectivamente, a justificativa da recomendação e a indicação da lacuna documental. Para a precificação e a aplicação de CDI ou IPCA, o Relatório~2 já previa o uso de uma rotina de referência. Nessa etapa, os exemplos demonstravam a estrutura pretendida para os itens \cite{tccsegundo}.
+
+O desenho inicial previa três formas de preparar a entrada: sem passagens externas, com passagens selecionadas pela equipe ou com passagens obtidas por busca no acervo. Os casos de informação insuficiente foram preparados para avaliar uma ação específica: indicar qual dado faltava e identificar a fonte que permitiria concluir. A busca, quando usada, teria de conservar a lista de passagens enviadas, para que a correção pudesse examinar a evidência efetivamente disponível.
+
+O CRAG foi uma referência para examinar busca e geração como etapas do mesmo experimento \cite{yang2024crag}. Para o benchmark financeiro, a equipe especificou a passagem esperada e os critérios de correção da resposta: a primeira especificação servia para inspecionar o material recuperado, enquanto a segunda cobria a aplicação da regra ao caso, o cálculo e a decisão solicitada.
+
+\subsubsection{Da regra de priorização à medição por questão}
+
+Verificabilidade, cálculo, abstenção e formato entraram no desenho preliminar com pesos fixos, mas, durante a elaboração das questões, a equipe passou a definir os critérios diretamente a partir do enunciado: numa conciliação de caixa, por exemplo, a rubrica deveria discriminar o cálculo do saldo e a decisão de pagamento. O custo permaneceu fora da nota técnica.
+
+O plano de execução previa avaliar a Fireworks como provedora de modelos gerenciados e comparar opções de indexação. Para ensaiar a montagem das entradas, as chamadas e a inspeção dos registros, a equipe integrou primeiro o Gemini, ao qual já tinha acesso.
+
+\subsection{Construção da bancada e primeiros ensaios}
+\label{sec:ensaio-historico}
+
+\subsubsection{Organização da execução e dos registros}
+
+A primeira implementação carregava dois arquivos: o conjunto de questões e a configuração da rodada. Cada questão registrava o enunciado, a resposta de referência, a indicação de suficiência, o método de correção e, quando cabível, o documento e a página esperados, enquanto a configuração definia o modelo, as condições e os limites da chamada. Antes de preparar o contexto, a bancada conferia a presença e os tipos dos campos exigidos.
+
+Para cada questão, o executor preparava uma chamada independente, cabendo ao adaptador enviar o pedido no formato aceito pelo provedor e devolver a resposta e os dados de consumo disponíveis. Ao armazenar essas informações no SQLite, a bancada vinculava a saída à questão, ao contexto enviado e à configuração da tentativa, e a interface local consultava esses registros mesmo quando a tentativa terminava sem uma entrega utilizável.
+
+A rodada podia ser configurada por linha de comando ou pela interface web local. A tela de comparação reunia contagens, duração e consumo e, a partir dela, era possível abrir a resposta e inspecionar os trechos encontrados na busca e o contexto enviado ao modelo.
+
+O Relatório~3 descreve o mesmo executor para as duas interfaces, escolha que evitava manter dois caminhos de execução e permitia retomar pelo terminal uma rodada previamente configurada na interface. A camada do provedor tinha uma responsabilidade mais estreita: traduzir a chamada e devolver os campos recebidos. Foram preparados adaptadores para Gemini, OpenAI e Fireworks, sendo o Gemini o serviço exercitado de ponta a ponta naquela entrega. A resposta estruturada dessa etapa guardava o texto principal, a indicação de informação insuficiente, as fontes mencionadas e a memória de cálculo quando aplicável \cite{tccterceiro}.
+
+\subsubsection{Aquisição, conversão e segmentação do acervo}
+
+O acervo inicial reuniu 61 documentos: 13 da ANBIMA e 48 da B3. A equipe preservou os PDFs e organizou o texto extraído por títulos, parágrafos e páginas para indexação, atribuindo a cada documento um identificador, um endereço de origem e uma data de acesso. Um resumo criptográfico vinculava a versão inspecionada ao arquivo registrado, o que era necessário quando a questão dependia da edição vigente do manual.
+
+A extração automática podia perder fórmulas, cabeçalhos de tabela ou datas de vigência. Para encontrar páginas que mereciam inspeção no PDF, o controle inicial sinalizava caracteres de substituição, letras separadas por espaços e linhas pontilhadas extensas.
+
+A conversão produziu 10.501 trechos, isto é, blocos textuais obtidos pela divisão dos documentos para permitir a busca e o envio seletivo ao modelo, cada um com o identificador do arquivo e a página de origem \cite{tccterceiro}. No primeiro ensaio, usou-se tamanho-alvo de aproximadamente 2.400 caracteres e sobreposição de cerca de 300 caracteres para conservar regras e exceções que pudessem cair em lados opostos do corte.
+
+Na inspeção de um trecho, o vínculo com a página permitia voltar ao PDF para verificar uma tabela ou equação transcrita, e esse controle servia também à autoria: ao indicar uma referência para o gabarito, a equipe podia conferir os dados que de fato estavam disponíveis no texto indexado. A estrutura por páginas facilitou corrigir os vínculos quando o conteúdo estava em outra página ou aparecia dividido entre dois trechos. O conjunto inicial e a versão de trabalho dos documentos ficaram disponíveis para repetir essas conferências.
+
+\subsubsection{Recuperadores e material experimental}
+
+A implementação ofereceu recuperação lexical, densa e híbrida. O BM25, adotado na configuração inicial, ordena trechos pela correspondência com os termos da consulta, reduzindo o peso de repetições e corrigindo o efeito do comprimento do texto \cite{robertson2009bm25}, enquanto a busca densa representa consulta e trechos como vetores e usa proximidade para recuperar passagens mesmo quando as palavras diferem \cite{karpukhin2020dpr}. A opção híbrida reuniu as duas ordenações por \textit{Reciprocal Rank Fusion}, que combina posições nos rankings em vez de somar pontuações de escalas diferentes \cite{cormack2009rrf}.
+
+Das 24 perguntas iniciais, oito tratavam de conhecimento de mercado, cinco de consulta documental, quatro de regulação e três de cálculo; outras três exigiam combinar documentos e uma pedia que o modelo identificasse a informação que faltava. A equipe registrou 37 referências de evidência, e a inspeção dos vínculos levou à correção de três indicações de página.
+
+Nas questões documentais, o vínculo de referência indicava a página ou passagem esperada, enquanto, nas numéricas, a especificação registrava valor, unidade e tolerância quando definidos. Para a pergunta de abstenção, a referência indicava o dado ausente e o que não era possível concluir. Esses campos permitiam montar a chamada de teste e inspecionar a saída. A coleção permanecia preliminar: poucas questões exigiam várias etapas de cálculo e nem todas haviam passado por revisão independente.
+
+\subsubsection{Integração com o provedor e registro de consumo}
+
+O primeiro ensaio com o Gemini na modalidade gratuita completou doze chamadas: quatro perguntas nas três condições documentais. A Tabela~\ref{tab:historico-integracao} reproduz o registro da entrega. Na rodada com busca automática, o volume de entrada foi de aproximadamente 30 mil tokens, ante 4,2 mil com passagens selecionadas, o que tornou visível, desde a integração, a necessidade de registrar o consumo de entrada junto ao material enviado. O ensaio serviu para verificar a montagem das chamadas, o retorno no formato pedido, a persistência das respostas e a consulta pela interface \cite{tccterceiro}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Chamadas concluídas no ensaio de integração. Fonte: Relatório~3 \cite{tccterceiro}.}
+\label{tab:historico-integracao}
+\begin{tabularx}{\textwidth}{@{}L{1.7cm}L{1.9cm}L{2.8cm}Y@{}}
+\toprule
+\textbf{Condição} & \textbf{Chamadas} & \textbf{Entrada total} & \textbf{Componente verificado} \\
+\midrule
+C0 & 4 & 998 tokens & Envio isolado e registro da resposta. \\
+C1 & 4 & 4.247 tokens & Inclusão do trecho correto e registro das fontes. \\
+C2 & 4 & 29.989 tokens & Montagem automática do contexto e envio ao modelo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Uma rodada posterior, com as 24 perguntas, atingiu a cota diária gratuita na primeira chamada, levando o executor a interromper a rodada e preservar as outras 71 combinações como chamadas ainda não enviadas. O registro indicava de onde retomar a rodada e quais chamadas já tinham uma resposta disponível para correção \cite{tccterceiro}.
+
+Em cada chamada concluída, a bancada guardava o enunciado, as passagens enviadas e a entrega original, enquanto o provedor informava os tokens de entrada e de saída separadamente. Ao consultar a tentativa, a equipe podia examinar os trechos entregues junto com a resposta e verificar, por exemplo, se a edição do manual usada pelo modelo correspondia à vigência da operação.
+
+\subsection{Ampliação do conjunto e infraestrutura de cálculo}
+
+\subsubsection{Do conjunto demonstrativo às tarefas profissionais}
+
+A revisão intermediária comparou uma coleção de 100 perguntas já revisadas com 96 rascunhos elaborados em seis lotes. Entre os rascunhos, 32 foram classificados como cálculo, 24 como aplicação e 12 como integração; os demais tratavam de consulta, explicação ou delimitação. O inventário dessa etapa reunia 458 critérios, entre três e dez por questão, e 15 casos com documentos sintéticos separados.
+
+Parte dos rascunhos derivava da coleção anterior e, ao revisá-los, o grupo distinguiu alterações nos valores de entrada de mudanças no problema em si: trocar os valores de uma posição pode conservar tanto o procedimento de cálculo quanto a convenção necessária para aplicá-lo.
+
+A ampliação do conjunto abrangeu produtos e precificação, risco de mercado, crédito, fundos, operações, adequação e tributação, e a equipe passou a elaborar dossiês com registros de operações, cláusulas e limites. Na precificação, os dados permitiam reconstruir agendas e calcular o financeiro de uma posição, enquanto, em operações, situações de liquidação passaram a pedir decisões como encerrar uma pendência ou solicitar a confirmação que faltava.
+
+Para os cálculos, a equipe preparou programas de referência e tolerâncias de acordo com a unidade. A preferência por conservar resultados intermediários também se apoia no FinanceReasoning, que explora problemas financeiros com múltiplas operações \cite{tang2025financereasoning}. Quando o enunciado pedia uma ação, a rubrica incluía a decisão tomada e sua justificativa, pois, em um enquadramento, por exemplo, a decisão pode mudar ao cruzar um limite mesmo quando a diferença numérica é pequena.
+
+A verificação numérica inicial usava uma margem absoluta ou relativa especificada por questão. No Relatório~3, a condição para o valor entregue $\hat{y}$ e o valor de referência $y$ foi expressa por
+\[
+  |\hat{y}-y|\leq \max\!\left(\delta_{\mathrm{abs}},\,\delta_{\mathrm{rel}}|y|\right).
+\]
+Uma margem absoluta permite aceitar diferenças como um centavo em uma saída monetária; a parcela relativa acompanha a escala do resultado. Para contagens em que se exigia igualdade, como dias úteis, as duas margens eram zero \cite{tccterceiro}. Com a ampliação do conjunto, a equipe precisou definir a tolerância por grandeza e explicitar as unidades aceitas. A tolerância de apresentação resolve diferenças numéricas admissíveis, mas a decisão de autorizar uma operação continua condicionada ao limite estabelecido no enunciado.
+
+A diferença entre preço limpo e preço sujo esteve entre os conhecimentos considerados na revisão dos enunciados. Uma das questões de desenvolvimento apresentava a cotação de uma debênture hipotética com juros corridos; outra pedia a taxa que reproduzia o preço e o efeito do arredondamento dessa taxa na remarcação de uma posição. Cobrar o valor financeiro da posição permitiu avaliar a convenção de preço e o cálculo no mesmo caso.
+
+Ao classificar a dificuldade, os autores consideraram o volume de informação, as regras que o candidato precisava identificar e as etapas de cálculo ou de decisão. As primeiras rodadas ajudaram a localizar itens fáceis ou mal especificados para revisão, mas a classificação foi atribuída pelas exigências do enunciado.
+
+\subsubsection{Integração da ferramenta de cálculo}
+
+O componente determinístico previsto na proposta foi implementado como ferramenta Python. O candidato decide quando acioná-la, escreve o programa e recebe a saída para continuar a resolução; nas tarefas em que o programa faz parte da entrega, a bancada também precisa guardar os arquivos produzidos ao longo dessa execução.
+
+O ambiente de cálculo foi separado das respostas e das referências privadas de correção, e cada tentativa passou a usar um contexto novo e um espaço de trabalho próprio. Os dados particulares da questão eram entregues como entrada, sem que o candidato recebesse o gabarito nem o programa de referência. O código produzido era executado em contêiner descartável, sem acesso à rede, a credenciais ou ao repositório. As tentativas registravam chamadas e artefatos, permitindo à bancada distinguir uma resposta final em texto de uma entrega que também exigia arquivos utilizáveis.
+
+A assinatura disponível à equipe deu acesso ao GPT pelo Codex, canal em que o cliente aciona a ferramenta exposta pela bancada, que executa o código e devolve a saída ao cliente. Para incluir o DeepSeek, a bancada precisou implementar a troca de mensagens da ferramenta pela API da Fireworks: ler o pedido feito pelo modelo, encaminhar o código ao mesmo ambiente de cálculo e devolver o resultado à API para solicitar a continuação. As duas integrações foram usadas nos ensaios do Relatório~4 \cite{tccquarto}.
+
+A recuperação de uma entrega interrompida mostrou por que os limites de geração e de tempo precisam constar no registro da tentativa. Na preparação da comparação final, fixaram-se o enunciado, os dados, as referências permitidas, o ambiente de cálculo e o formato de entrega, preservando-se também o canal usado por cada perfil. Com esses registros, era possível conferir o que o experimento controlou e identificar a configuração que produziu cada resposta.
+
+\subsubsection{Dados do caso e referências externas}
+
+A revisão das entradas sem referências revelou que alguns anexos também continham dados indispensáveis para resolver o caso. Em uma questão de debênture, o candidato precisa receber a posição, a agenda e a cláusula sintética para calcular o valor, enquanto o manual com a convenção de contagem de dias pode ser consultado à parte. A equipe corrigiu a montagem para manter os dados do caso em todas as condições e variar apenas as passagens externas. As entradas anteriores ficaram preservadas no registro das tentativas.
+
+\subsubsection{Cobertura de fontes e delimitação brasileira}
+
+Para cada vínculo documental, o inventário registrava a fonte indicada pelo autor, a obtenção do arquivo e a localização da passagem. A leitura final do trecho precisava confirmar a edição e a pertinência para a data do exercício.
+
+A coleção chegou a 94 documentos e 15.962 trechos. Das 96 posições examinadas no inventário intermediário, resultaram 130 vínculos documentais, dos quais 108 tinham a fonte disponível e 73 tiveram a passagem associada localizada automaticamente. Para a busca, a equipe usou apenas arquivos com permissão de transmissão e registrou as exclusões.
+
+Também foram examinadas as fontes de cada questão: instrumentos, operações e instituições deveriam pertencer ao mercado brasileiro. A literatura de avaliação e os textos de apoio à matemática serviram à autoria. Nos casos sintéticos, uma cláusula de contrato podia ser decisiva; a fonte institucional era indicada quando o julgamento dependia de uma convenção de mercado ou de uma regra externa ao dossiê.
+
+O inventário serviu para localizar fontes faltantes e identificar concentrações por seção. Uma medida de cobertura das atividades profissionais exigiria definir antes quais seções são pertinentes a cada competência, pois os manuais também incluem instruções administrativas, outros produtos e conteúdo repetido.
+
+\subsubsection{Correção por critérios e auditoria de respostas}
+
+Na correção das respostas abertas, a equipe passou a registrar o trecho que sustenta cada decisão. Para resultados numéricos, a leitura identifica o valor e a unidade usada, de modo que uma conversão explícita possa ser aceita. Quando um erro inicial é propagado, a correção verifica os passos seguintes com os dados informados pelo candidato e confere o resultado final com a referência da questão.
+
+O piloto de recuperação do DeepSeek relatado no Relatório~4 apresentou um caso desse tipo. A entrega identificou a agenda de vendas de menor perda e o déficit no cenário de estresse, mas omitiu um valor pedido e o encaminhamento para pagamento parcial foi inconsistente, de modo que a resposta atendeu a três dos cinco critérios. A contagem de entregas integrais passou a acompanhar a média para que resultados como esse pudessem ser identificados \cite{tccquarto}.
+
+A calibração usou respostas de referência e versões com alterações controladas de valor, regra ou decisão, e a equipe verificou se cada alteração incidia no critério correspondente antes de consolidar as notas. As reavaliações foram registradas separadamente.
+
+A rubrica passou a explicitar as restrições que precisam ser verificadas além do valor final; em tarefas de liquidez, a equipe passou a conferir a disponibilidade do dinheiro na data de pagamento, usando a agenda de liquidação entregue pelo candidato.
+
+\subsection{Revisão do instrumento e apuração de custo}
+
+As integrações com o Codex e a Fireworks passaram a preservar a tentativa sem entrega, a causa da falha e os registros de consumo. Uma resposta interrompida pelo limite de geração ficou registrada como falha de entrega, sem pontuação. Na recuperação, o modelo recebe os mesmos dados em uma conversa nova, e a bancada conserva a resposta e o consumo dessa tentativa junto ao registro anterior.
+
+A apuração econômica usou a tarifa da API nas rodadas cobradas por consumo, enquanto, nas rodadas por assinatura, os registros de entrada e saída serviram para calcular um equivalente pelas tarifas de API, como detalhado na Seção~\ref{sec:protocolo}. O registro por tentativa permite incluir o consumo de uma chamada interrompida no total da rodada.
+
+O Relatório~4 apresentou o custo por questão e por entrega integral em colunas separadas da nota. O primeiro divide o gasto da rodada pelo total de questões previstas, enquanto, para o segundo, divide-se o mesmo gasto pelo número de entregas que atenderam a todos os critérios. Uma reavaliação pode mudar esse denominador e, portanto, o custo por integral, mesmo sem repetir nenhuma chamada.
+
+A primeira apuração para o GPT mostrou a importância de informar a hipótese tarifária, pois o canal por assinatura fornecia dados de consumo que podiam ser avaliados com uma tarifa equivalente de API. No Relatório~4, descontar os tokens de entrada identificados como cache ou aplicar a tarifa comum alterava a relação entre o custo por entrega integral do GPT e do DeepSeek. Por isso, a comparação final declarou a convenção tarifária adotada e manteve o consumo vinculado à tentativa. A estimativa para uma consulta por assinatura segue sendo uma referência em valores de API; a assinatura tem cobrança e franquia próprias \cite{tccquarto}.
+
+\subsubsection{Especificidade brasileira e revisão da dificuldade}
+
+A revisão exigiu que o enunciado cobrasse uma convenção, uma regra ou uma decisão reconhecível no trabalho de um analista do mercado brasileiro, inclusive nos casos autocontidos em que a convenção está no contrato entregue e o objeto da questão passou a ser a aplicação dessa regra.
+
+A revisão dos casos de ajuste de futuros, resgate de COE e atualização de NTN-B examinou como uma mudança nos dados afeta a decisão. No primeiro caso, trocar o sinal da posição ou a data de referência deve alterar o caixa disponível e pode mudar o aporte exigido; no COE, a escolha da observação contratual deve determinar se a barreira foi atingida, enquanto, para a NTN-B, a escolha do boletim pode afetar o valor atualizado sem necessariamente mudar a decisão solicitada. O uso de variantes com alterações controladas segue a lógica de testes comportamentais do CheckList \cite{ribeiro2020checklist}. As variantes serviram à revisão dos enunciados e não compõem posições adicionais da bancada final.
+
+O painel intermediário reuniu seis casos por família: um caso-base e cinco variações. Antes de executar os candidatos, a equipe definiu os gabaritos e o efeito esperado das mudanças. Havia dois interesses práticos: uma mudança no sinal da posição pode inverter um débito e um crédito e exigir outra decisão de aporte, enquanto uma mudança pequena de apresentação pode alterar o valor arredondado sem exigir outra decisão. O Relatório~4 registra ambas as situações: em um cenário de DDI, a atualização incorreta provocou um aporte maior que o necessário; em quatro variantes de NTN-B, o GPT perdeu crédito por um centavo, sem que a diferença constituísse falha material. Esses casos ajudaram a examinar a dificuldade dos itens e o efeito da precisão exigida \cite{tccquarto}.
+
+Essa estratégia também permitiu revisar as fontes oferecidas na preparação. No COE, a referência relevante é a que determina a observação válida para o contrato; a existência de um valor intradiário ou de outro boletim não basta para estabelecer o resgate. Nas questões de títulos indexados, a data de publicação e a data de referência da informação precisam ser distinguidas, e mudar apenas uma delas é uma maneira de verificar se a escolha da fonte responde ao critério previsto. Como as variantes partiram de erros já encontrados, esse painel teve função diagnóstica: orientou a autoria, sem ser usado para estimar a frequência dessas falhas no mercado.
+
+Na revisão de dificuldade, a equipe suprimiu instruções que antecipavam o método de cálculo, preservando dados como as datas, as posições e o calendário de feriados, de modo que a identificação da convenção aplicável passou a fazer parte do pedido. Alguns itens curtos permaneceram no conjunto para verificar conhecimentos básicos de liquidação, enquanto os casos de maior dificuldade exigiam combinar documentos, regras e dados da operação.
+
+\subsection{Revisão do conjunto para a avaliação final}
+
+\subsubsection{Revisão de enunciados, referências e gabaritos}
+
+Foram revistas as questões cujo texto antecipava uma classificação, indicava a transformação decisiva ou resolvia uma escolha que caberia ao modelo, retirando-se as sugestões de método e preservando-se os dados necessários. Foram mantidos itens fundamentais com função de controle, como os que verificavam distinções básicas de liquidação, e também foram examinados os critérios que exigiam procedimentos ausentes do enunciado.
+
+Na comparação de propostas financeiras com bases temporais distintas, a revisão passou ao candidato a seleção das boletas vigentes e da data de cálculo. Na provisão de taxa de um fundo, o cálculo passou a exigir o cruzamento de vigências e bases diárias, além da identificação de um lançamento duplicado. No caso de aporte e liquidez, passou-se a conferir o menor saldo ao longo do período: um recebimento posterior podia tornar o saldo final positivo sem cobrir o déficit no dia do pagamento.
+
+Em um caso de liquidez, a rubrica exigia uma proposta de captação ou prorrogação além da decisão de pagamento. Como o enunciado pedia somente a decisão, a equipe restringiu a correção ao que havia sido solicitado.
+
+Além de conferir os valores de referência com as regras do instrumento, a equipe refez cálculos por outros procedimentos em casos selecionados: a atribuição de PnL da debênture foi confrontada com reprecificação direta e diferenças finitas e, na NTN-B, foram reconstruídos o calendário, a seleção de boletins e os fatores de atualização.
+
+Para a debênture, a reprecificação permite isolar a mudança causada por cada curva, mantendo a outra fixa, e uma nova reprecificação após mover as duas curvas permite obter a interação que sobra depois dos efeitos isolados. A aproximação de Taylor, apresentada adiante entre os exemplos do benchmark, usa as sensibilidades e o termo misto. O gabarito precisa guardar o valor obtido por cada método e os resíduos pedidos, pois a decomposição estimada a partir das sensibilidades pode diferir da reprecificação direta. O registro intermediário ajuda a localizar a diferença antes de atribuí-la a arredondamento ou a uma parcela ausente.
+
+A conferência numérica passou a registrar o campo entregue, a unidade e o arredondamento pedido, mas, nos casos com limites, o valor usado para decidir conserva a precisão de cálculo. Para tarefas que admitem diferentes agendas de operação, a equipe passou a testar as restrições de caixa, prazo e disponibilidade da agenda apresentada.
+
+\subsubsection{Contratos das tarefas com arquivos}
+
+Cada tarefa com arquivos exige um programa parametrizado, uma saída estruturada com os resultados e uma nota de análise, que permitem, durante a correção, reproduzir a conta e examinar a decisão apresentada.
+
+Na preparação da rodada final, a equipe examinou as nove interfaces de entrega e implementou verificações de presença e tipo dos campos. Nas tarefas de venda de ativos e constituição de garantias, mais de uma solução pode satisfazer as regras, por isso a conferência lê os lotes e horários informados para verificar se a operação usa ativos permitidos e gera recursos antes do vencimento. Essas verificações auxiliam a leitura dos critérios já definidos no enunciado.
+
+Para verificar se uma agenda proposta para cobrir uma saída de caixa é viável, a equipe reconstrói os valores por data de liquidação e examina a disponibilidade de cada lote, ainda que os ativos sejam diferentes dos escolhidos no gabarito. Quando a tarefa pede a menor perda, avalia-se também o custo da agenda. Se os resultados foram entregues em formato estruturado, os campos permitem localizar valores e horários; o memorando mostra a condição em que o candidato recomenda executar aquele plano. A tarefa é corrigida à luz dessas exigências, inclusive quando o programa apresenta os resultados em outra ordem admitida pelo enunciado.
+
+\subsubsection{Verificações incorporadas à bancada}
+
+A Tabela~\ref{tab:historico-controles} mostra onde a equipe verificava os principais insumos e registros. Associar esses controles à fase correspondente ajudou a rever gabaritos e critérios depois de uma rodada, usando as respostas já guardadas.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Controles incorporados ao longo do trabalho.}
+\label{tab:historico-controles}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}Y@{}}
+\toprule
+\textbf{Objeto} & \textbf{Verificação realizada} \\
+\midrule
+Questão e dossiê & Conferência do pedido, da presença dos dados e dos arquivos requeridos. \\
+Fonte externa & Registro da edição, da passagem e de sua função no caso. \\
+Gabarito & Recálculo de valores de referência em casos selecionados e conferência das restrições. \\
+Tentativa & Vinculação da entrada às saídas salvas e identificação de entregas incompletas. \\
+Correção & Vínculo entre critério, decisão e excerto ou campo entregue. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Na atribuição de resultado da debênture amortizante, a equipe verificou o gabarito por reprecificação dos fluxos, antes de enviar o dossiê ao candidato e, na correção, comparou as parcelas entregues com as sensibilidades e o movimento da posição, usando a memória de cálculo para inspecionar a amortização e a separação entre os efeitos de tempo e taxa.
+
+\subsubsection{Seleção final e preservação do histórico}
+
+Da montagem de qualificação para o conjunto final, o grupo manteve 83 questões e substituiu 13. Entre os novos casos, foram incluídos resgate de COE com barreira, CDB com taxa DI retificada, cobertura de posição por minicontrato de Ibovespa e comprovação da aposentadoria de crédito de descarbonização. As substituições preservaram a distribuição por competência e o total de nove tarefas com entrega de arquivos.
+
+O fechamento fixou enunciado, dados e rubrica por posição, e a equipe também revisou as referências de cada questão e preparou o conjunto de passagens de C1, enquanto, para C2, o executor guardou a ordenação do BM25 e o material enviado ao candidato.
+
+Quando a revisão alterou a interpretação de uma rubrica, a equipe voltou à entrega original e registrou o novo julgamento com a justificativa e o vínculo à avaliação anterior. Esse procedimento preservou a resposta produzida nas condições de execução registradas.
+
+\subsubsection{Padronização das entradas entre provedores}
+
+Com a ampliação da bancada, uma rodada podia ser preparada em um ambiente e executada em outro, e indicar apenas o nome da questão e da condição não bastava para conferir o material recebido pelo candidato. Se a busca fosse refeita sobre outra edição do acervo, a mesma questão poderia receber trechos diferentes, razão pela qual a equipe passou a distribuir um pacote comum com os enunciados, os dados do caso e as passagens na ordem de envio. Para cada modelo, o executor preparava suas chamadas a partir desse material, com o ambiente de cálculo e o contrato de entrega correspondentes \cite{tccrepositorio}.
+
+O fechamento do material documental exigiu distinguir as passagens que podiam ser repassadas de referências usadas apenas pelo grupo na autoria. Quando um excerto não podia integrar o pacote, a equipe produzia uma nota própria, vinculada à fonte, com as informações que podiam ser oferecidas naquela condição. Essas notas compuseram a seleção de C1. Para C2, foi preservada a coleção usada pela busca e foram fixados os trechos recuperados antes de enviá-los aos candidatos, de modo que um provedor não precisava manter o acervo completo nem refazer a recuperação para reproduzir a entrada. Cada condição tinha o mesmo material para todos os perfis.
+
+O manifesto do pacote identifica os arquivos e guarda seus resumos criptográficos, conferidos na preparação da rodada para detectar alterações nos dados, nas passagens e nas configurações que o projeto controla. Depois da execução, os registros associam a entrega ao pacote e ao perfil efetivamente usado, o que permite à equipe inspecionar uma tentativa interrompida, conferir a versão dos arquivos e retomar a questão sem substituir a tentativa anterior. Entregas feitas com material diferente ficaram fora da comparação final.
+
+Essa preparação foi especialmente útil para organizar a divisão de trabalho do grupo, pois um operador podia executar um modelo a partir dos arquivos da questão e devolver a resposta por um procedimento comum, enquanto os gabaritos, os critérios de correção e as respostas de outros candidatos permaneciam fora do pacote de execução. A equipe usava os registros da entrega para aplicar as mesmas rubricas e, quando necessário, voltar ao arquivo recebido pelo modelo. O procedimento evita que uma discrepância no contexto seja tratada como diferença de desempenho entre os perfis.
+
+\subsubsection{Inspeção de uma tarefa com arquivos}
+
+A Figura~\ref{fig:bancada-inspecao-tentativa} mostra uma entrega da bancada final em que o GLM recebeu dados sintéticos de uma posição em debêntures, sem passagens externas. A tela de inspeção mostra o pedido recebido e abre os arquivos entregues pelo candidato, enquanto o gabarito fica disponível apenas na correção.
+
+O programa reproduziu os valores do arquivo, mas, ao somar as parcelas de interação de DI e spread, a correção encontrou R\$\,192,50, contra um total declarado de zero. A Figura~\ref{fig:bancada-inspecao-criterio} mostra os campos associados à decisão, incluindo as duas parcelas de R\$\,96,25.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{bancada_inspecao_tentativa.png}
+\caption{Recorte da visão de inspeção da bancada final para uma tarefa de atribuição de PnL. A interface mostra a condição aplicada, um trecho do enunciado e os arquivos entregues. Fonte: tentativa registrada do GLM em C0.}
+\label{fig:bancada-inspecao-tentativa}
+\par\medskip
+\includegraphics[width=\textwidth]{bancada_inspecao_criterio.png}
+\caption{Inspeção de um critério da mesma entrega. A decisão aponta os valores incompatíveis no arquivo de resultados e registra a justificativa da correção. Fonte: correção assistida vinculada à tentativa.}
+\label{fig:bancada-inspecao-criterio}
+\end{figure}
+\FloatBarrier
+
+A Figura~\ref{fig:percurso-pnl} reúne os insumos e os registros necessários para acompanhar essa tarefa, dos fluxos de caixa ao critério usado para julgar a decomposição.
+
+\begin{figure}[!htbp]
+\centering\small
+\setlength{\fboxsep}{8pt}
+\fbox{\begin{minipage}{0.93\linewidth}
+\begin{tabularx}{\linewidth}{@{}L{2.45cm}Y@{}}
+\textcolor{navy}{\textbf{Entrada}} & Fluxos da debênture, posição, curvas DI e de spread, eventos de caixa e convenções de cálculo. \\
+\addlinespace[0.45em]
+\textcolor{navy}{\textbf{Entrega}} & Programa em Python, arquivo com preços e parcelas de PnL e nota que interpreta o resultado da posição. \\
+\addlinespace[0.45em]
+\textcolor{navy}{\textbf{Correção}} & Reproduzir os valores entregues; verificar se as parcelas reconciliam com o resultado; conferir se a nota distingue o efeito de cada curva e as limitações da aproximação. \\
+\end{tabularx}
+\end{minipage}}
+\caption{Inspeção de uma tarefa de PnL: dados da posição, arquivos entregues e verificações de correção. Fonte: enunciado e critérios da bancada final.}
+\label{fig:percurso-pnl}
+\end{figure}
+
+\subsubsection{O que foi preservado da proposta}
+
+A Tabela~\ref{tab:trajetoria} confronta o cronograma da proposta com as atividades realizadas. O componente determinístico foi implementado como ferramenta de cálculo e como referência de correção, e a base de conhecimento foi incorporada ao protocolo de duas formas: passagens escolhidas previamente e passagens recuperadas pela busca. A escolha definitiva do modelo e a aquisição de equipamento deixaram de ser requisitos para iniciar os ensaios.
+
+\noindent\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Planejamento da proposta e execução do trabalho até a bancada congelada.}
+\label{tab:trajetoria}
+\begin{tabularx}{\textwidth}{@{}L{2.35cm}YY@{}}
+\toprule
+\textbf{Etapa} & \textbf{Proposta} & \textbf{Execução}\\
+\midrule
+Primeiro semestre & Fundamentos, escala, custo e definição do protótipo. &
+Estudo dos modelos, comparação de implantação e especificação da avaliação de domínio. \\
+Segundo semestre: preparação & Seleção de modelo e implementação da consulta documental. &
+Preparação de acervo e questões iniciais; integração, inspeção e ensaio do percurso completo. \\
+Integração e ensaios & Integração de cálculos e avaliação técnica. &
+Ferramenta Python isolada, ampliação do corpus, rodadas comparativas e revisão de resultados e rubricas. \\
+Avaliação final & Comparação com sistemas comerciais e consolidação. &
+Qualificação de 96 questões; comparação de seis perfis nas três condições documentais e revisão das correções. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+Com os enunciados e as regras de correção fixados, a equipe aplicou o protocolo das três condições ao conjunto que será descrito na seção seguinte.

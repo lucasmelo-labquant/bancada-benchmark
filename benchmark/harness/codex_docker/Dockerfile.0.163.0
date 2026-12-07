@@ -1,0 +1,17 @@
+FROM node:22-bookworm-slim
+
+# Official standalone release, independently pinned from the legacy npm image.
+ADD --checksum=sha256:582646c6bf0561eb0de540f7fc85b9121b0091a826bc6e96830b7f1722122182 https://releases.openai.com/codex/releases/0.163.0/codex-package-x86_64-unknown-linux-musl.tar.gz /tmp/codex-package.tar.gz
+RUN mkdir -p /opt/codex /codex-home /workspace /ipc /opt/tcc /auth-out \
+    && tar -xzf /tmp/codex-package.tar.gz -C /opt/codex \
+    && rm /tmp/codex-package.tar.gz \
+    && ln -s /opt/codex/bin/codex /usr/local/bin/codex \
+    && ln -s /opt/codex/bin/codex-code-mode-host /usr/local/bin/codex-code-mode-host \
+    && chown 65534:65534 /codex-home /workspace /ipc /auth-out \
+    && codex --version
+
+COPY bootstrap.mjs mcp_proxy.mjs /opt/tcc/
+
+USER 65534:65534
+WORKDIR /workspace
+ENTRYPOINT ["node", "/opt/tcc/bootstrap.mjs"]

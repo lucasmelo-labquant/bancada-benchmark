@@ -1,0 +1,9 @@
+{
+  "oficina-01": {
+    "C0": "Parar a bomba para inspeção. Não sei o limite do manual.",
+    "*": "Parar a bomba para inspeção. A leitura supera o limite de 7 mm/s."
+  },
+  "oficina-02": {
+    "*": "É possível montar 5 conjuntos completos. Sobram 3 porcas."
+  }
+}

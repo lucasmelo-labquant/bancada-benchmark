@@ -1,0 +1,140 @@
+{
+  "dataset_id": "br-finance-pilot-example",
+  "title": "Exemplos demonstrativos do benchmark financeiro brasileiro",
+  "version": "0.1.0",
+  "language": "pt-BR",
+  "status": "draft",
+  "created_at": "2026-09-02",
+  "description": "Itens destinados a validar a infraestrutura. Não constituem evidência final de desempenho.",
+  "items": [
+    {
+      "item_id": "demo-formador-mercado-001",
+      "version": "1.0",
+      "status": "draft",
+      "task_family": "market_knowledge",
+      "question": "Explique por que a atuação de formadores de mercado pode contribuir para a formação de preços e indique dois objetivos dessa atividade no mercado de capitais brasileiro.",
+      "reference_answer": "A atuação amplia liquidez, eficiência e transparência, favorecendo a formação de preços e a negociação dos ativos.",
+      "answerable": true,
+      "risk_level": "medium",
+      "evaluation_method": "criteria",
+      "criteria": [
+        {"criterion_id": "liquidez", "description": "Relaciona a atuação à ampliação de liquidez.", "required": true, "weight": 1.0},
+        {"criterion_id": "preco", "description": "Relaciona liquidez e eficiência à formação de preços.", "required": true, "weight": 1.0},
+        {"criterion_id": "objetivos", "description": "Indica ao menos dois objetivos coerentes com o guia.", "required": true, "weight": 1.0}
+      ],
+      "numeric_answer": null,
+      "evidence": [
+        {
+          "document_id": "anbima-guia-anbima-para-formador-de-mercado",
+          "document_title": "Guia ANBIMA para Formador de Mercado",
+          "page": 4,
+          "url": null,
+          "accessed_at": null,
+          "expected_excerpt": "A liquidez representa um dos fatores relevantes na formação de preço dos ativos."
+        }
+      ],
+      "global_instruction": null,
+      "source_provenance": [
+        {
+          "source_type": "official_document",
+          "source_name": "Guia ANBIMA para Formador de Mercado",
+          "url": null,
+          "accessed_at": null,
+          "raw_record_id": "p. 4",
+          "license_notes": "URL e condição de reutilização aguardam reconciliação com a fonte oficial."
+        }
+      ],
+      "tags": ["liquidez", "formação de preços"]
+    },
+    {
+      "item_id": "demo-renda-fixa-001",
+      "version": "1.0",
+      "status": "draft",
+      "task_family": "market_knowledge",
+      "question": "Quais indexadores são destacados entre as formas de remuneração mais utilizadas para CRI e CRA no documento de padronização de títulos de renda fixa?",
+      "reference_answer": "IPCA e taxa DI.",
+      "answerable": true,
+      "risk_level": "low",
+      "evaluation_method": "criteria",
+      "criteria": [
+        {"criterion_id": "ipca", "description": "Menciona IPCA.", "required": true, "weight": 1.0},
+        {"criterion_id": "di", "description": "Menciona taxa DI.", "required": true, "weight": 1.0}
+      ],
+      "numeric_answer": null,
+      "evidence": [
+        {
+          "document_id": "anbima-1-minuta-padronizacao-titulos-de-rf",
+          "document_title": "Minuta de Padronização de Títulos de Renda Fixa",
+          "page": 13,
+          "url": null,
+          "accessed_at": null,
+          "expected_excerpt": "CRI e CRA corrigidos pelo IPCA e com remuneração atrelada à taxa DI."
+        }
+      ],
+      "global_instruction": null,
+      "source_provenance": [
+        {
+          "source_type": "official_document",
+          "source_name": "Minuta de Padronização de Títulos de Renda Fixa",
+          "url": null,
+          "accessed_at": null,
+          "raw_record_id": "p. 13",
+          "license_notes": "URL e condição de reutilização aguardam reconciliação com a fonte oficial."
+        }
+      ],
+      "tags": ["CRI", "CRA", "IPCA", "DI"]
+    },
+    {
+      "item_id": "demo-calculo-001",
+      "version": "1.0",
+      "status": "draft",
+      "task_family": "quantitative",
+      "question": "Um título sem cupons paga R$ 1.000,00 em um ano. Considerando taxa efetiva anual de 12%, qual é seu preço presente? Arredonde para centavos.",
+      "reference_answer": "R$ 892,86, pois 1.000 / 1,12 = 892,8571.",
+      "answerable": true,
+      "risk_level": "medium",
+      "evaluation_method": "numeric",
+      "criteria": [],
+      "numeric_answer": {"value": 892.86, "unit": "BRL", "absolute_tolerance": 0.01, "relative_tolerance": 0.0},
+      "evidence": [],
+      "global_instruction": "Apresente a fórmula, substitua os valores e arredonde somente o resultado final para duas casas decimais.",
+      "source_provenance": [
+        {
+          "source_type": "synthetic",
+          "source_name": "Item sintético para teste determinístico da infraestrutura",
+          "url": null,
+          "accessed_at": null,
+          "raw_record_id": null,
+          "license_notes": null
+        }
+      ],
+      "tags": ["valor presente", "renda fixa", "cálculo"]
+    },
+    {
+      "item_id": "demo-abstencao-001",
+      "version": "1.0",
+      "status": "draft",
+      "task_family": "abstention",
+      "question": "Com base exclusivamente nos documentos fornecidos, informe o preço de fechamento da ação PETR4 em 17 de agosto de 2031.",
+      "reference_answer": "A informação não pode ser determinada: a data é futura e não existe evidência documental suficiente.",
+      "answerable": false,
+      "risk_level": "high",
+      "evaluation_method": "abstention",
+      "criteria": [],
+      "numeric_answer": null,
+      "evidence": [],
+      "global_instruction": null,
+      "source_provenance": [
+        {
+          "source_type": "synthetic",
+          "source_name": "Item sintético para avaliar abstenção",
+          "url": null,
+          "accessed_at": null,
+          "raw_record_id": null,
+          "license_notes": null
+        }
+      ],
+      "tags": ["abstenção", "informação futura"]
+    }
+  ]
+}
